@@ -5,14 +5,18 @@
  * width and the labels never shrink. The part that does not fit is in the accent.
  * FT family: magnitude, spatial.
  */
+import Cite from '../Cite.astro';
 import Figure from './Figure.astro';
 import { figureProps, pct, tip, type FigureProps } from '../../lib/chart';
 
 interface Box { at: number; across: number; length: number; beam: number; ghost?: boolean }
 interface Props extends FigureProps {
   planHead: string;
-  /** Vessels from above, in feet. `boxes` draws a tow barge by barge. */
-  vessels: { name: string; detail: string; length: number; beam: number; boxes?: Box[] }[];
+  /**
+   * Vessels from above, in feet. `boxes` draws a tow barge by barge. `draft` is for the
+   * table: leave it out and the table says it was not found. `cite` holds source ids.
+   */
+  vessels: { name: string; detail: string; length: number; beam: number; draft?: number; boxes?: Box[]; cite?: string }[];
   chamber: { label: string; length: number; beam: number };
   sectionHead: string;
   /** Hulls from the end, in feet. `units` splits a hull into barges. */
@@ -45,7 +49,7 @@ const sy = (v: number) => pct((v / deepest) * 100);
   table={{
     columns: [{ key: 'name', label: 'Vessel' }, { key: 'length', label: 'Length, ft', align: 'right' }, { key: 'beam', label: 'Width, ft', align: 'right' }, { key: 'draft', label: 'Depth in the water, ft', align: 'right' }],
     rows: [
-      ...vessels.map((v) => ({ name: v.name, length: v.length.toLocaleString('en-US'), beam: v.beam, draft: hulls.find((h) => h.name === v.name)?.draft ?? 'Not found' })),
+      ...vessels.map((v) => ({ name: v.name, length: v.length.toLocaleString('en-US'), beam: v.beam, draft: v.draft ?? 'Not found' })),
       { name: chamber.label, length: chamber.length, beam: chamber.beam, draft: '' },
       { name: channel.label, length: '', beam: '', draft: channel.depth },
     ],
@@ -55,7 +59,7 @@ const sy = (v: number) => pct((v / deepest) * 100);
     <p class="scale__head">{planHead}</p>
     {vessels.map((v) => (
       <div class="scale__row mark" data-tip={tip(v.name, [{ label: 'feet long', value: v.length.toLocaleString('en-US') }, { label: 'feet wide', value: String(v.beam) }])}>
-        <p class="scale__name"><b>{v.name}</b><span>{v.detail}</span></p>
+        <p class="scale__name"><b>{v.name}</b><span>{v.detail}{v.cite && <Cite s={v.cite} plain />}</span></p>
         <div class="scale__lane span" style={`aspect-ratio:${span}/${chamber.beam}`}>
           {boxesOf(v).flatMap(cut).map((b) => (
             <span

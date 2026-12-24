@@ -20,9 +20,9 @@ const boat = { at: 5 * barge.length, across: barge.beam, length: tow.length - 5 
   planHead="From above, against a 600-foot lock (dashed)"
   chamber={{ label: 'Lock chamber', length: std.length, beam: std.width }}
   vessels={[
-    { name: 'Largest lake freighter', detail: '1,000 ft long. Upper lakes only', ...laker },
-    { name: 'Seaway-size ship', detail: '740 ft long. Lakes and ocean', ...ship },
-    { name: 'Tow of 15 barges', detail: 'Just under 1,200 ft long with its towboat. Passes in 2 halves', ...tow, boxes: [...barges, boat] },
+    { name: 'Largest lake freighter', detail: '1,000 ft long. Upper lakes only', ...laker, cite: 'crs-2016, lakers' },
+    { name: 'Seaway-size ship', detail: '740 ft long. Lakes and ocean', ...ship, cite: 'seaway-mlo' },
+    { name: 'Tow of 15 barges', detail: 'Just under 1,200 ft long with its towboat. Passes in 2 halves', ...tow, boxes: [...barges, boat], cite: 'crs-2018' },
     { name: 'River barge', detail: '195 ft long', ...barge },
   ]}
   sectionHead="From the end, against a 9-foot channel (dashed)"

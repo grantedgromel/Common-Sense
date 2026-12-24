@@ -6,6 +6,7 @@
  */
 import { scaleLinear } from 'd3-scale';
 import { line as d3line } from 'd3-shape';
+import Cite from '../Cite.astro';
 import Figure from './Figure.astro';
 import Plot from './Plot.astro';
 import { digits, figureProps, pct, tip, type FigureProps } from '../../lib/chart';
@@ -17,6 +18,8 @@ interface Panel {
   points?: (Point & { estimate?: boolean })[];
   /** Years to print the value of. */
   label: number[];
+  /** Source ids for this panel, printed after its unit. */
+  cite?: string;
   /** Labels that read better under the mark. */
   below?: number[];
 }
@@ -48,7 +51,7 @@ const find = (p: Panel, year: number) => [...p.run, ...(p.points ?? [])].find((d
   <div class="panels">
     {drawn.map(({ p, all, y, ticks, cols, path }, n) => (
       <div>
-        <p class="panels__head"><b>{p.name}</b><span>{p.unit}</span></p>
+        <p class="panels__head"><b>{p.name}</b><span>{p.unit}{p.cite && <Cite s={p.cite} plain />}</span></p>
         <Plot height={TOP + H + 28} left={32} right={10} alt={`${p.name}, ${p.unit}. ${alt}`}>
           {ticks.map((t) => (
             <g>

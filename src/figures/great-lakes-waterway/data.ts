@@ -6,6 +6,7 @@ import { parseCsv } from '../../lib/csv';
 import { VERDICTS, type Verdict } from '../../lib/test';
 import candidatesCsv from '../../../research/great-lakes-waterway/data/article-2-candidates.csv?raw';
 import comparablesCsv from '../../../research/great-lakes-waterway/data/article-2-comparables.csv?raw';
+import studiesCsv from '../../../research/great-lakes-waterway/data/article-2-lock-studies.csv?raw';
 import costsCsv from '../../../research/great-lakes-waterway/data/article-2-lock-costs.csv?raw';
 import locksCsv from '../../../research/great-lakes-waterway/data/locks.csv?raw';
 import tonnageCsv from '../../../research/great-lakes-waterway/data/tonnage.csv?raw';
@@ -48,8 +49,10 @@ export const series = (system: string, from: number, to = from) => {
 };
 
 export const comparables = parseCsv(comparablesCsv).map((r) => ({
-  name: r.waterway!, opened: r.opened!, forecast: num(r.forecast, r.waterway!), actual: num(r.actual, r.waterway!), unit: r.unit!,
+  name: r.project!, opened: r.opened!, measure: r.measure!, expected: num(r.expected, r.project!), actual: num(r.actual, r.project!), basis: r.actual_basis!,
 }));
+/** Published results on the longer barge locks, in date order. */
+export const lockStudies = parseCsv(studiesCsv).map((r) => ({ year: r.year!, source: r.source!, finding: r.finding!, points: r.points!, cite: r.cites! }));
 export const costs = parseCsv(costsCsv).map((r) => ({
   name: r.lock!, river: r.river!, status: r.status!, startYear: r.authorized_year!, endYear: r.latest_year!,
   start: num(r.authorized_usd, r.lock!) / 1e9, end: num(r.latest_usd, r.lock!) / 1e9,
@@ -60,6 +63,9 @@ const verdict = (v: string | undefined, what: string): Verdict => {
   return v as Verdict;
 };
 export const candidates = parseCsv(candidatesCsv).map((r) => ({
-  letter: r.letter!, name: r.candidate!, reason: r.reason!,
+  letter: r.letter!, name: r.candidate!, reason: r.reason!, cite: r.cites!,
   verdicts: Object.fromEntries(['defect', 'fix', 'prior-art', 'cost', 'payback', 'risk', 'means'].map((k) => [k, verdict(r[k], `${r.letter} ${k}`)])) as Record<string, Verdict>,
 }));
+/** The ideas with no failed point. The article's text names them, so a change here must be a change there. */
+export const survivors = candidates.filter((c) => !Object.values(c.verdicts).includes('not met'));
+if (candidates.length !== 11 || survivors.map((c) => c.letter).join('') !== 'AEFK') throw new Error('Article II data: the ideas that survive have changed. Rewrite the end of "11 ideas, tested" to match');

@@ -4,12 +4,13 @@
  * reason in words. The marks are the scorecard's: full, half, empty. On a narrow
  * figure each row opens into its own strip of labeled marks.
  */
+import Cite from '../Cite.astro';
 import Figure from './Figure.astro';
 import { figureProps, type FigureProps } from '../../lib/chart';
 import type { Verdict } from '../../lib/test';
 interface Props extends FigureProps {
   points: { key: string; label: string }[];
-  rows: { label: string; reason: string; verdicts: Record<string, Verdict>; focus?: boolean }[];
+  rows: { label: string; reason: string; verdicts: Record<string, Verdict>; focus?: boolean; /** Source ids for this row's reason. */ cite?: string }[];
   itemHead: string;
 }
 const { points, rows, itemHead } = Astro.props;
@@ -33,7 +34,7 @@ const get = (r: Props['rows'][number], k: string) => {
     <tbody role="rowgroup">
       {rows.map((r) => (
         <tr role="row" class:list={[r.focus && 'is-focus']}>
-          <th scope="row" role="rowheader">{r.label}<span class="matrix__detail">{r.reason}</span></th>
+          <th scope="row" role="rowheader">{r.label}<span class="matrix__detail">{r.reason}{r.cite && <Cite s={r.cite} plain />}</span></th>
           {points.map((p) => (
             <td class="vgrid__v" role="cell">
               <span class="vgrid__p" aria-hidden="true">{p.label}</span>
