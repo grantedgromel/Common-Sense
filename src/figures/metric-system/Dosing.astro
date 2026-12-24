@@ -1,0 +1,24 @@
+---
+/** Both dosing studies, with their intervals. Printing 1 without the other would mislead. */
+import IntervalPlot from '../../components/charts/IntervalPlot.astro';
+import { count } from '../../lib/chart';
+import { study } from './data';
+interface Props { cite?: string }
+const a = study('units-2014'), b = study('units-2016'), c = study('tool-2016');
+---
+<IntervalPlot
+  id="dosing"
+  title="Spoon units go with more dosing errors, but a cup instead of a syringe matters more"
+  subtitle="Adjusted odds ratio of a parent measuring a wrong dose of liquid medicine, log scale. Lines are 95% confidence intervals"
+  source="Yin and others, Pediatrics, 2014 and 2016"
+  cite={Astro.props.cite}
+  note="The 2014 study was cross-sectional and cannot show cause. The 2016 study was a randomized experiment. An odds ratio is not a ratio of risks."
+  alt="Three odds ratios. Spoon units against milliliters: 2.3 in 2014 and 1.2 in 2016. Dosing cup against oral syringe: 4.6 in 2016. All 3 intervals lie above 1."
+  domain={[0.95, 6]} ticks={[1, 2, 3, 4, 5, 6]}
+  reference="No difference" valueHead="Odds ratio"
+  rows={[
+    { label: 'Spoon units, against milliliters only', detail: `2014, observational, ${count(a.n)} parents`, ...a, focus: true },
+    { label: 'Teaspoon-only label, against milliliter-only label and tool', detail: `2016, randomized, ${count(b.n)} parents`, ...b, focus: true },
+    { label: 'Dosing cup, against oral syringe', detail: `2016, randomized, ${count(c.n)} parents`, ...c },
+  ]}
+/>

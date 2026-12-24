@@ -1,0 +1,21 @@
+---
+/** Struck words: current U.S. Code. Inserted words: NIST's 2018 proposal, Appendix A, verbatim. */
+import Redline from '../../components/Redline.astro';
+interface Props { cite?: string }
+---
+<Redline
+  id="label-redline"
+  title="1 clause of the U.S. Code keeps metric from standing alone on a label"
+  subtitle="Proposed change to the Fair Packaging and Labeling Act"
+  citation="15 U.S.C. 1453(a)(2)"
+  source="U.S. Code, current through December 12, 2026; NIST, Expand Labeling Options to Benefit U.S. Exports (2018), Appendix A"
+  cite={Astro.props.cite}
+  wording="The inserted words are NIST’s, from its 2018 proposal. No bill in Congress is shown here."
+  note="NIST’s proposal also edits paragraphs (a)(3)(A) and (a)(6). This publication would keep the exemption in (a)(3)(A)(ii) that NIST’s edits remove."
+  parts={[
+    { keep: '(2) The net quantity of contents (in terms of weight or mass, measure, or numerical count) shall be separately and accurately stated in a uniform location upon the principal display panel of that label,' },
+    { strike: 'using the most appropriate units of both the customary inch/pound system of measure, as provided in paragraph (3) of this subsection, and, except as provided in paragraph (3)(A)(ii) or paragraph (6) of this subsection, the SI metric system;' },
+    { sub: true, insert: '(A) using units of the metric system of measurement and equivalent units of the customary inch-pound system measurement, except as provided in paragraph (6) of this subsection; or' },
+    { sub: true, insert: '(B) using only units of the metric system of measurement.' },
+  ]}
+/>

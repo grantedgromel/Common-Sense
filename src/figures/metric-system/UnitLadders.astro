@@ -1,28 +1,35 @@
 ---
-/** Article I signature figure. Every factor is exact by definition. */
+/** Article I signature figure. Every factor is read from unit-ladders.csv and is exact by definition. */
 import UnitLadder from '../../components/charts/UnitLadder.astro';
+import { fullCustomary, ladder } from './data';
 interface Props { cite?: string }
+// The everyday set. Rods, chains, furlongs and hundredweight are left out and their factors carried across.
+const length = ladder('US customary', 'length', ['rod', 'chain', 'furlong']);
+const weight = ladder('US customary', 'mass', ['hundredweight (short)']);
+const volume = ladder('US customary', 'volume (liquid)');
+const all = [...length, ...weight, ...volume];
+const distinct = new Set(all).size;
 ---
 <UnitLadder
   id="unit-ladders"
-  title="Customary units climb by 8 different numbers, metric units by powers of 10"
+  title={`Everyday customary units take ${all.length} steps and ${distinct} different multipliers; metric steps are all powers of 10`}
   subtitle="Size of each unit relative to the smallest shown on its ladder, log scale. The number on each step is the factor between 2 units"
   source="NIST Handbook 44 (2026), Appendix C"
   cite={Astro.props.cite}
-  note="Avoirdupois weight, U.S. liquid volume and the short ton. All factors are exact by definition."
+  note={`Avoirdupois weight, U.S. liquid volume and the short ton. All factors are exact by definition. With rods, chains, furlongs, hundredweight and dry measure included, the count is ${fullCustomary.steps} steps and ${fullCustomary.multipliers} multipliers.`}
   alt="Three pairs of ladders. The metric rungs all land on powers of 10. The customary rungs step by 12, 3 and 1,760 for length, 16 and 2,000 for weight, and 3, 2, 8, 2, 2 and 4 for volume."
   groups={[
     { name: 'Length', ladders: [
-      { name: 'Customary', units: ['inch', 'foot', 'yard', 'mile'], factors: [12, 3, 1760], focus: true },
-      { name: 'Metric', units: ['mm', 'cm', 'meter', 'kilometer'], factors: [10, 100, 1000] },
+      { name: 'Customary', units: ['inch', 'foot', 'yard', 'mile'], factors: length, focus: true },
+      { name: 'Metric', units: ['mm', 'cm', 'meter', 'kilometer'], factors: ladder('metric', 'length') },
     ] },
     { name: 'Weight', ladders: [
-      { name: 'Customary', units: ['ounce', 'pound', 'ton'], factors: [16, 2000], focus: true },
-      { name: 'Metric', units: ['gram', 'kilogram', 'metric ton'], factors: [1000, 1000] },
+      { name: 'Customary', units: ['ounce', 'pound', 'ton'], factors: weight, focus: true },
+      { name: 'Metric', units: ['gram', 'kilogram', 'metric ton'], factors: ladder('metric', 'mass').slice(1) /* from the gram up */ },
     ] },
     { name: 'Volume', ladders: [
-      { name: 'Customary', units: ['tsp', 'tbsp', 'fl oz', 'cup', 'pint', 'quart', 'gallon'], factors: [3, 2, 8, 2, 2, 4], focus: true },
-      { name: 'Metric', units: ['mL', 'liter'], factors: [1000] },
+      { name: 'Customary', units: ['tsp', 'tbsp', 'fl oz', 'cup', 'pint', 'quart', 'gallon'], factors: volume, focus: true },
+      { name: 'Metric', units: ['mL', 'liter'], factors: ladder('metric', 'volume').slice(0, 1) /* to the liter */ },
     ] },
   ]}
 />

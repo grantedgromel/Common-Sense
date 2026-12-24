@@ -1,0 +1,95 @@
+---
+/**
+ * Dated acts on a vertical time axis, each on 1 of 2 sides. FT families: change
+ * over time, and deviation. Wide: the scale is true; a label that has no room moves
+ * down and keeps a leader to its date. Narrow: a list in date order, not to scale,
+ * where each entry names its side in words.
+ */
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { figureProps, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Event { at: number; when: string; side: 'toward' | 'away'; label: string; detail?: string; focus?: boolean }
+interface Props extends FigureProps {
+  events: Event[];
+  domain: [number, number];
+  ticks: number[];
+  /** What each side means. Heads the 2 columns, and leads each label on narrow screens. */
+  sides: { away: string; toward: string };
+  detailHead?: string;
+}
+const { domain, ticks, sides, detailHead = 'Detail' } = Astro.props;
+const events = [...Astro.props.events].sort((a, b) => a.at - b.at);
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const short = (e: Event) => (e.side === 'toward' ? 'Toward' : 'Away');
+
+const measure = (e: Event, width: number) => {
+  const lines = wrap(e.label, width), detail = e.detail ? wrap(e.detail, width, 12) : [];
+  return { lines, detail, h: (lines.length + detail.length + 1) * 16 };
+};
+const PER_YEAR = 15, TOP = 46;
+const y = (v: number) => TOP + (v - domain[0]) * PER_YEAR;
+const free = { away: 0, toward: 0 };
+const rows = events.map((e) => {
+  const m = measure(e, 270);
+  const t = Math.max(y(e.at) - 8, free[e.side]);
+  free[e.side] = t + m.h + 12;
+  return { e, ...m, t };
+});
+const wide = { y, rows, height: Math.max(y(domain[1]) + 8, free.away, free.toward) };
+// Narrow: a list in date order. There is no room for a scale and its leaders.
+let narrowH = 4;
+const list = events.map((e) => {
+  const m = measure(e, 290), t = narrowH;
+  narrowH += m.h + 14;
+  return { e, ...m, t };
+});
+const data = (e: Event) => tip(e.when, [{ label: `${e.label}. ${sides[e.side]}`, value: '' }]);
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'when', label: 'Date' }, { key: 'side', label: 'Direction' }, { key: 'label', label: 'Act' }, { key: 'detail', label: detailHead }],
+    rows: events.map((e) => ({ when: e.when, side: short(e), label: e.label, detail: e.detail ?? '' })),
+  }}
+>
+  <Plot at="wide" height={wide.height} alt={alt}>
+    <text class="t-head" x="50%" dx="-46" y="14" text-anchor="end">{sides.away}</text>
+    <text class="t-head" x="50%" dx="46" y="14">{sides.toward}</text>
+    <line class="axis" x1="50%" x2="50%" y1={wide.y(domain[0])} y2={wide.y(domain[1])} />
+    {wide.rows.map((r, i) => {
+      const s = r.e.side === 'away' ? -1 : 1;
+      const y = wide.y(r.e.at);
+      return (
+        <g class:list={['mark', 'draw-late', r.e.focus && 'is-focus']} style={`--i:${i}`} data-tip={data(r.e)}>
+          <svg x="50%" y="0" overflow="visible">
+            <polyline class="stem" fill="none" points={`0,${y} ${s * 16},${y} ${s * 32},${r.t + 8} ${s * 40},${r.t + 8}`} />
+            <circle class:list={['dot', 'event', r.e.side === 'away' && 'event--open']} cx={s * 9} cy={y} r="5.5" />
+            <rect class="hit" x={s > 0 ? 0 : -330} width="330" y={r.t - 4} height={r.h + 8} />
+          </svg>
+          {/* 1 text element per line: a space after a tspan would shift lines set to the end. */}
+          {[{ c: 't-label t-when', l: r.e.when }, ...r.lines.map((l) => ({ c: 't-label', l })), ...r.detail.map((l) => ({ c: 't-detail', l }))].map(({ c, l }, k) => (
+            <text class={c} x="50%" dx={s * 46} y={r.t + 13 + k * 16} text-anchor={s > 0 ? 'start' : 'end'}>{l}</text>
+          ))}
+        </g>
+      );
+    })}
+    {ticks.map((t) => <text class="t-tick t-tick--halo" x="50%" y={wide.y(t) + 4} text-anchor="middle">{t}</text>)}
+  </Plot>
+  <Plot at="narrow" height={narrowH} alt={alt}>
+    <line class="axis" x1="8" x2="8" y1={list[0]!.t + 8} y2={list[list.length - 1]!.t + 8} />
+    {list.map((r, i) => (
+      <g class:list={['mark', 'draw-late', r.e.focus && 'is-focus']} style={`--i:${i}`} data-tip={data(r.e)}>
+        <circle class:list={['dot', 'event', r.e.side === 'away' && 'event--open']} cx="8" cy={r.t + 8} r="5.5" />
+        <text class="t-label" y={r.t + 13}>
+          <tspan class="t-when" x="26">{`${r.e.when}, ${short(r.e).toLowerCase()}`}</tspan>
+          {r.lines.map((l) => <tspan x="26" dy="16">{l}</tspan>)}
+          {r.detail.map((l) => <tspan class="t-detail" x="26" dy="16">{l}</tspan>)}
+        </text>
+        <rect class="hit" x="0" y={r.t - 4} width="100%" height={r.h + 8} />
+      </g>
+    ))}
+  </Plot>
+</Figure>

@@ -8,7 +8,7 @@
 .key { flex: none; display: inline-block; width: 11px; height: 11px; }
 .key--line { width: 18px; height: 3px; }
 .fig__foot { margin-top: var(--space-4); }
-.fig__source { font: 400 var(--text-caption) / 18px var(--font-sans); color: var(--muted); max-width: 60em; }
+.fig__source { font: 400 var(--text-caption) / 18px var(--font-sans); color: var(--muted); max-width: 38em; }
 .fig__source .cite { vertical-align: 0.4em; }
 
 /* Plots: 2 layouts, chosen by the width of the figure, not of the window. */
@@ -39,6 +39,10 @@
 .fig .t-factor { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
 .fig .t-factor--focus { fill: var(--ink); font-weight: 700; }
 
+.fig .t-head { font-weight: 700; fill: var(--ink-2); }
+.fig .t-detail { font-size: 12px; font-weight: 400; fill: var(--muted); }
+.fig .t-tick--halo { paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: round; }
+
 .grid { stroke: var(--grid); stroke-width: 1; }
 .grid--base, .axis { stroke: var(--border-strong); stroke-width: 1; }
 .band { fill: var(--surface-2); }
@@ -53,8 +57,14 @@
 .dot { stroke: var(--ground); stroke-width: 2; }
 .ring { fill: var(--ground); stroke: var(--ink); stroke-width: 1.5; }
 .event { fill: var(--series-rest); }
+.fig .event--open { fill: var(--ground); stroke: var(--series-rest); stroke-width: 2.5; }
+.fig .is-focus > .event--open, .fig .is-focus > svg > .event--open { stroke: var(--accent); }
 .span { fill: var(--series-rest); }
-.is-focus > .event, .is-focus > .span { fill: var(--accent); }
+.interval { stroke: var(--series-rest); stroke-width: 2.5; }
+.is-focus > .interval { stroke: var(--accent); }
+.bar--open { fill: var(--ground); stroke: var(--series-rest); stroke-width: 2; }
+.gate { stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.is-focus > .event:not(.event--open), .is-focus > svg > .event:not(.event--open), .is-focus > .span { fill: var(--accent); }
 .rail { stroke: var(--series-rest); stroke-width: 2; }
 .rung { stroke: var(--series-rest); stroke-width: 2; }
 .ladder.is-focus .rail, .ladder.is-focus .rung { stroke: var(--accent); stroke-width: 2.5; }
@@ -109,6 +119,29 @@
 .table tbody tr > :first-child { padding-left: 8px; }
 .table thead tr > :first-child { padding-left: 8px; }
 .table tbody tr:last-child > * { border-bottom-color: var(--border-strong); }
+
+/* Redline: a change to statute text */
+.redline { max-width: var(--measure); padding-block: var(--space-4); border-block: 1px solid var(--ink); }
+.redline__cite { font-style: italic; font-size: 1rem; color: var(--ink-2); }
+.redline__text { margin-top: var(--space-3); font-size: var(--text-body); line-height: 1.6; font-variant-numeric: oldstyle-nums; }
+.redline__text--sub { padding-left: 1.4em; }
+.redline del { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.redline ins { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.redline__key { margin-top: var(--space-4); font: 400 var(--text-data) / 20px var(--font-sans); color: var(--ink-2); }
+.redline__key del, .redline__key ins { margin-right: var(--space-3); font-weight: 700; }
+
+/* Status matrix: 1 mark per row, on a short ordered scale */
+.matrix__state { width: 6.5rem; text-align: center; }
+.table.matrix thead .matrix__state, .table.matrix td.matrix__state { padding-inline: 6px; vertical-align: middle; }
+.table.matrix thead .matrix__state { vertical-align: bottom; }
+.matrix__detail { display: block; font: 400 var(--text-data) / 18px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); }
+.matrix__mark { display: inline-block; width: 14px; height: 14px; background: var(--series-rest); vertical-align: middle; }
+.matrix__mark.is-focus { background: var(--accent); }
+@container fig (max-width: 559.98px) {
+  .matrix__state { width: 3.5rem; }
+  .table.matrix thead th { letter-spacing: 0; }
+  .table.matrix thead .matrix__state, .table.matrix td.matrix__state { padding-inline: 3px; }
+}
 
 /* Draw once */
 .will-draw .draw-bar { transform: scaleX(0); }

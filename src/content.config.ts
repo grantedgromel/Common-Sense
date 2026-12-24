@@ -30,13 +30,17 @@ const articles = defineCollection({
       dek: z.string(),
       subject: z.string().max(40),
       authority: z.object({ citation: z.string(), /** Words the clause hangs from, set in lighter ink above it. */ stem: z.string().optional(), quote: z.string(), url: z.url().optional() }),
+      /** When the debt was opened: the year, and what happened in it. Shown in the status line. */
+      open: z.object({ since: z.number().int(), event: z.string() }).optional(),
+      /** How the sources were chosen and what could not be established. Printed above the source list. */
+      method: z.array(z.string()).default([]),
       status: z.enum(['draft', 'published']),
       published: z.coerce.date().optional(),
       updated: z.coerce.date().optional(),
-      /** Verdicts against the 7 points. Required to publish. */
+      /** Verdicts on the 7 points of the review. Required to publish. */
       scorecard: z.array(point).default([]),
       sources: z.array(source).default([]),
-      /** Set when a subject has become a partisan wedge and is under review. */
+      /** Set when a published article is being reviewed again. Says why, in 1 sentence. */
       review: z.string().optional(),
     })
     .superRefine((a, ctx) => {

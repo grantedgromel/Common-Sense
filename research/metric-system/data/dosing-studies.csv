@@ -1,0 +1,4 @@
+key,year,design,parents,comparison,odds_ratio,ci_low,ci_high,entry,source_url
+units-2014,2014,cross-sectional,287,"Used teaspoon or tablespoon units, against milliliters only; intended dose",2.3,1.2,4.4,B-010,https://pmc.ncbi.nlm.nih.gov/articles/PMC4187234
+units-2016,2016,randomized,2110,"Teaspoon-only label with a milliliter and teaspoon tool, against milliliter-only label and tool",1.2,1.01,1.4,B-012,https://pmc.ncbi.nlm.nih.gov/articles/PMC5051204
+tool-2016,2016,randomized,2110,"Dosing cup, against oral syringe",4.6,4.2,5.1,B-012,https://pmc.ncbi.nlm.nih.gov/articles/PMC5051204

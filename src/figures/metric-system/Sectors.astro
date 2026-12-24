@@ -1,0 +1,31 @@
+---
+/** Where each part of American life stands. Status is read from sector-status.csv, except rows marked with an entry id. */
+import StatusMatrix from '../../components/charts/StatusMatrix.astro';
+import { sector } from './data';
+interface Props { cite?: string }
+const rows = [
+  { label: 'Inch and pound', detail: 'Legal definitions, derived from metric standards since 1893', state: sector('Legal definition of the foot and pound') },
+  { label: 'Wine and spirits', detail: 'Metric bottle sizes required since 1979 and 1980', state: sector('Wine containers') },
+  { label: 'Cars and tractors', detail: 'Converted in the 1970s and 1980s', state: sector('Automobile manufacturing') },
+  { label: 'Prescription liquids', detail: 'Milliliters are the professional standard; some labels still say teaspoon', state: sector('Pharmacy: prescription oral liquids') },
+  { label: 'Packaged goods', detail: 'Both systems required on most labels since 1994', state: sector('Packaged consumer goods labels') },
+  { label: 'NASA', detail: 'Metric required on paper, with exceptions granted', state: sector('NASA') },
+  { label: 'Defense manufacturing', detail: 'Metric not fully adopted, as of 2010', state: sector('Defense aerospace procurement') },
+  { label: 'School mathematics', detail: 'Common Core teaches both, in grades 4 and 5', state: sector('School mathematics') },
+  { label: 'Road signs', detail: 'Metric signs dropped from the federal manual in 2009', state: sector('Highway signs') },
+  { label: 'Public weather reports', detail: 'Fahrenheit and miles per hour', state: sector('Public weather reports') },
+  { label: 'Gasoline', detail: 'Sold by the gallon', state: sector('Retail fuel') },
+];
+---
+<StatusMatrix
+  id="sectors"
+  title="Bottles and cars are metric. Road signs, weather reports and gasoline are not"
+  subtitle="Units in use in 11 parts of American life, latest year documented"
+  source="Federal rules and agency reports, listed in the article’s notes"
+  cite={Astro.props.cite}
+  note="The classification is ours. A mixed case is entered under both."
+  itemHead="Part of American life"
+  focus="metric"
+  states={[{ key: 'metric', label: 'Metric' }, { key: 'dual', label: 'Both' }, { key: 'customary', label: 'Custom\u00adary' }]}
+  rows={rows}
+/>

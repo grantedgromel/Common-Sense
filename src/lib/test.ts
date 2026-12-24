@@ -1,49 +1,49 @@
 /**
- * The 7 admission points, in order. The home page shows `name`, the scorecard
- * shows `name`, and the standard page adds `check` and `fails`.
+ * The 7 points of the review, in order. The home page and the scorecard show `name`;
+ * the standard page adds `check`. Keys are used in article frontmatter.
  */
 export const TEST = [
   {
-    key: 'both-parties',
-    name: 'Both parties have backed it.',
+    key: 'defect',
+    name: 'The defect is measured.',
     check:
-      'We look for signatures, sponsors, recorded votes and platform language from Republicans and from Democrats, and we name them with their years. A quote in an interview does not count.',
+      'There is a number for what the status quo costs or breaks, and it comes from a source that is not selling the fix: primary law, official statistics, GAO, CBO, CRS, NIST, inspectors general, the National Academies, investigation reports or peer-reviewed research.',
   },
   {
-    key: 'no-party-cause',
-    name: 'Neither party has made opposing it a cause.',
+    key: 'fix',
+    name: 'The fix is specified.',
     check:
-      'We read both current platforms and the most recent floor votes. The opposition has to be inertia, transition cost or a narrow interest. If it is a plank, the subject is out.',
+      'The article proposes a concrete change to a named statute, rule or program, short enough to quote. An aspiration is not a fix.',
   },
   {
-    key: 'referees',
-    name: 'The evidence comes from referees, not advocates.',
+    key: 'prior-art',
+    name: 'It already runs in production.',
     check:
-      'Primary law, GAO, CBO, CRS, NIST, the National Academies, inspectors general, peer-reviewed research and official statistics. An advocacy group may be cited for what it says, never as proof that it is right.',
+      'Another country, a state or a sector of the American economy made the change, and the result is known. A pilot that has not reported yet is not a result.',
   },
   {
-    key: 'costs',
-    name: 'The costs are on the page.',
+    key: 'cost',
+    name: 'The migration is priced.',
     check:
-      'Transition costs, and who pays them, are counted with the same care as the benefits. Where nobody has produced a sound estimate, the article says that instead of supplying one.',
+      'The article gives the one-time cost, who pays it and how long it takes. Where nobody has produced a sound estimate, it says so instead of supplying one.',
   },
   {
-    key: 'objection',
-    name: 'The strongest objection is stated at full strength.',
+    key: 'payback',
+    name: 'It pays back.',
     check:
-      'We write the case against so that the people who hold it would sign it. Then we answer it or concede it, in the same section.',
+      'On the evidence, the recurring saving or the harm avoided outweighs the one-time cost. If that cannot be shown yet, the verdict says so and the patch starts with the measurement.',
   },
   {
-    key: 'done',
-    name: 'It has been done.',
+    key: 'risk',
+    name: 'The failure modes are named.',
     check:
-      'Another country, a state or a sector of the American economy already did it, and the result is known. A pilot that has not reported yet is not a result.',
+      'The strongest objection and the transition risks are written so that the people who hold them would sign them, with what the plan does about each.',
   },
   {
     key: 'means',
-    name: 'It asks no one to change their values.',
+    name: 'It changes how, not what.',
     check:
-      'The dispute has to be about means. If 2 reasonable people could agree on every fact and still disagree about the goal, the subject belongs somewhere else.',
+      'The change alters how the system runs, not what the system is for. If 2 reasonable people could agree on every fact and still disagree about the goal, the subject belongs somewhere else.',
   },
 ] as const;
 

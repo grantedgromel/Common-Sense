@@ -1,0 +1,77 @@
+---
+/**
+ * Stages on a scale of years from a start, with 1 gate. FT family: change over
+ * time (Gantt). An open-ended stage is drawn as an outline.
+ */
+import { scaleLinear } from 'd3-scale';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { figureProps, pct, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Props extends FigureProps {
+  stages: { label: string; detail: string; from: number; to: number; open?: boolean; focus?: boolean }[];
+  years: number;
+  ticks: number[];
+  gate: { at: number; label: string };
+  /** Prefix for years in the table and the tooltip. */
+  unit?: string;
+}
+const { stages, years, ticks, gate } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const x = scaleLinear([0, years], [0, 100]);
+const span = (s: Props['stages'][number]) => (s.open ? `From year ${s.from}, no end date` : `Year ${s.from} to year ${s.to}`);
+const LEFT = 320, TOP = 28;
+let y = TOP;
+const wide = stages.map((s) => {
+  const lines = wrap(s.label, LEFT - 30, 13, true), detail = wrap(s.detail, LEFT - 30, 12);
+  const h = (lines.length + detail.length) * 16 + 24, top = y;
+  y += h;
+  return { s, lines, detail, top, cy: top + h / 2, bar: 22 };
+});
+const wideH = y;
+y = TOP + 4;
+const narrow = stages.map((s) => {
+  const lines = wrap(s.label, 300, 13, true), detail = wrap(s.detail, 300, 12);
+  const top = y, cy = top + (lines.length + detail.length) * 16 + 20;
+  y = cy + 30;
+  return { s, lines, detail, top: top - 8, cy, bar: 18 };
+});
+const layouts = [
+  { at: 'wide' as const, left: LEFT, base: wideH, items: wide },
+  { at: 'narrow' as const, left: 0, base: y - 8, items: narrow },
+];
+/** Narrow labels sit in the plot, so vertical lines are drawn only beside the bars. */
+const bands = (l: (typeof layouts)[number]): [number, number][] => (l.left ? [[TOP - 6, l.base]] : l.items.map((r) => [r.cy - 14, r.cy + 14]));
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'label', label: 'Stage' }, { key: 'detail', label: 'What it does' }, { key: 'when', label: 'When' }],
+    rows: stages.map((s) => ({ label: s.label, detail: s.detail, when: span(s) })),
+  }}
+>
+  {layouts.map((l) => (
+    <Plot at={l.at} height={l.base + 26} left={l.left} right={12} alt={alt}>
+      {ticks.map((t) => (
+        <g>
+          {bands(l).map(([a, b]) => <line class:list={['grid', t === 0 && 'grid--base']} x1={pct(x(t))} x2={pct(x(t))} y1={a} y2={b} />)}
+          <text class="t-tick" x={pct(x(t))} y={l.base + 18} text-anchor={t === 0 && !l.left ? 'start' : 'middle'}>{t}</text>
+        </g>
+      ))}
+      {bands(l).map(([a, b]) => <line class="gate" x1={pct(x(gate.at))} x2={pct(x(gate.at))} y1={a} y2={b} />)}
+      <text class="t-note" x={l.left ? pct(x(gate.at)) : 0} dx={l.left ? -3 : 0} y="12">{l.left ? gate.label : `Dashed line, year ${gate.at}: ${gate.label}`}</text>
+      {l.items.map(({ s, lines, detail, top, cy, bar }, i) => (
+        <g class="mark" data-tip={tip(s.label, [{ label: span(s), value: '' }])} style={`--i:${i}`}>
+          <rect class="hit" x={-l.left} width="100%" y={top} height={cy - top + 24} />
+          <text class="t-label t-tick--halo" y={top + 24}>
+            {lines.map((t, k) => <tspan class="t-when" x={-l.left} dy={k ? 16 : 0}>{t}</tspan>)}
+            {detail.map((t) => <tspan class="t-detail" x={-l.left} dy="16">{t}</tspan>)}
+          </text>
+          <rect class:list={['bar', s.open ? 'bar--open' : s.focus ? 'bar--focus' : 'bar--rest', 'draw-bar']} x={pct(x(s.from))} width={pct(x(s.to) - x(s.from))} y={cy - bar / 2} height={bar} />
+        </g>
+      ))}
+    </Plot>
+  ))}
+</Figure>

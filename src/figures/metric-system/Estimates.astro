@@ -1,0 +1,26 @@
+---
+/** Every official U.S. cost figure the dossier found. A ledger, because the rows cannot be compared. */
+import Ledger from '../../components/charts/Ledger.astro';
+import { digits } from '../../lib/chart';
+import { estimate } from './data';
+interface Props { cite?: string }
+const m = (v: number) => (v >= 1e9 ? `$${digits(v % 1e9 ? 1 : 0)(v / 1e9)} billion` : `$${digits(v % 1e6 ? 1 : 0)(v / 1e6)} million`);
+const mfg = estimate('B-023'), def = estimate('B-027'), dual = estimate('B-024'), gao = estimate('B-067'), sign = estimate('B-068'), nasa = estimate('B-028');
+---
+<Ledger
+  id="estimates"
+  title={`No official estimate covers the whole country after ${mfg.year}`}
+  subtitle="Published U.S. cost figures, dollars of the year stated, not adjusted for inflation"
+  source="National Bureau of Standards (1971); GAO (1995); Congressional Research Service (1997); NASA Office of Inspector General (2010)"
+  cite={Astro.props.cite}
+  note="The rows measure different things and cannot be added or ranked. GAO called its 2 figures ballpark estimates; they come from 2 methods and are not the ends of 1 range."
+  columns={[{ key: 'covers', label: 'What it covers' }, { key: 'year', label: 'Year' }, { key: 'cost', label: 'Estimate' }, { key: 'by', label: 'Made by' }]}
+  rows={[
+    { covers: 'Converting manufacturing, over 10 years', year: mfg.year, cost: `${m(mfg.low)} to ${m(mfg.high)}`, by: 'National Bureau of Standards' },
+    { covers: 'Converting defense, over 30 years', year: def.year, cost: m(def.low), by: 'Reported by the same study' },
+    { covers: 'Keeping 2 sets of standard parts, manufacturing', year: dual.year, cost: `${m(dual.low)} a year`, by: 'The same study' },
+    { covers: 'Converting state and local road signs', year: gao.year, cost: `${m(gao.low)} or ${m(gao.high)}`, by: 'General Accounting Office' },
+    { covers: 'Converting road signs, as they wear out or all at once with dual signs', year: sign.year, cost: `${m(sign.low)} to ${m(sign.high)}`, by: 'Battelle, for the Federal Highway Administration' },
+    { covers: 'Running NASA’s Constellation program in metric, over 7 years', year: nasa.year, cost: m(nasa.low), by: 'NASA, reported by its inspector general' },
+  ]}
+/>

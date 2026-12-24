@@ -23,8 +23,8 @@ Astro.locals.citations = new Citations(data.sources);
 const { Content, headings } = await render(article);
 const sections = [
   ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text })),
-  ...(data.scorecard.length ? [{ id: 'the-test', title: 'The test' }] : []),
-  ...(data.sources.length ? [{ id: 'sources', title: 'Sources' }] : []),
+  ...(data.scorecard.length ? [{ id: 'the-review', title: 'The review' }] : []),
+  ...(data.sources.length ? [{ id: 'sources', title: 'Sources and method' }] : []),
 ];
 const name = articleName(article);
 ---

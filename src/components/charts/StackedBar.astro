@@ -12,7 +12,8 @@ type Tone = 'for-strong' | 'for' | 'neither' | 'against' | 'against-strong' | 'a
 interface Props extends FigureProps {
   /** In reading order, left to right. */
   answers: { key: string; label: string; tone: Tone; side?: 'left' | 'right' | 'apart' }[];
-  groups: { label: string; values: Record<string, number> }[];
+  /** `heading` opens a named set of rows above this one. */
+  groups: { label: string; values: Record<string, number>; heading?: string }[];
   mode?: 'stacked' | 'diverging';
   format?: (v: number) => string;
   groupHead?: string;
@@ -80,17 +81,20 @@ const modes = [
   }}
 >
   {modes.map((m) => {
-    const height = groups.length * m.row;
+    let next = 0;
+    const tops = groups.map((g, i) => { if (g.heading) next += i ? 46 : 26; const t = next; next += m.row; return t; });
+    const height = next;
     return (
       <Plot at={m.mode} height={height} left={m.left} right={right} alt={alt}>
         {segs.map(({ g, parts }, i) => {
-          const top = i * m.row + m.labelTop + (m.mode === 'wide' ? (m.row - BAR) / 2 : 0);
+          const top = tops[i]! + m.labelTop + (m.mode === 'wide' ? (m.row - BAR) / 2 : 0);
           const lines = wrap(g.label, m.mode === 'wide' ? 170 : 300);
           return (
             <g>
+              {g.heading && <text class="t-head" x={-m.left} y={tops[i]! - 10}>{g.heading}</text>}
               {m.mode === 'wide'
                 ? <text class="t-label" text-anchor="end" y={top + BAR / 2 + 4.5 - (lines.length - 1) * 8}>{lines.map((t, k) => <tspan x="-12" dy={k ? 16 : 0}>{t}</tspan>)}</text>
-                : <text class="t-label" x="0" y={i * m.row + 14}>{g.label}</text>}
+                : <text class="t-label" x="0" y={tops[i]! + 14}>{g.label}</text>}
               {parts.map((s) => (
                 <g class="mark" data-tip={tip(g.label, [{ label: s.q.label, value: format(s.v), color: FILL[s.q.tone] }])}>
                   <rect class="hit" x={pct(s.x)} width={pct(s.w)} y={top - 5} height={BAR + 10} />
@@ -106,8 +110,13 @@ const modes = [
             </g>
           );
         })}
-        {div && <line class="axis" x1={pct(zero)} x2={pct(zero)} y1="0" y2={height} />}
-        {div && maxA > 0 && <line class="grid" x1={pct(apart)} x2={pct(apart)} y1="0" y2={height} />}
+        {/* Narrow labels sit in the plot, so the baselines are drawn only beside the bars. */}
+        {div && (m.mode === 'wide' ? [[0, height]] : tops.map((t) => [t + m.labelTop - 4, t + m.labelTop + BAR + 4])).map(([a, b]) => (
+          <Fragment>
+            <line class="axis" x1={pct(zero)} x2={pct(zero)} y1={a} y2={b} />
+            {maxA > 0 && <line class="grid" x1={pct(apart)} x2={pct(apart)} y1={a} y2={b} />}
+          </Fragment>
+        ))}
       </Plot>
     );
   })}

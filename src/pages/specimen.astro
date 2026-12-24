@@ -8,6 +8,11 @@ import Timeline from '../components/charts/Timeline.astro';
 import StackedBar from '../components/charts/StackedBar.astro';
 import Ledger from '../components/charts/Ledger.astro';
 import UnitLadders from '../figures/metric-system/UnitLadders.astro';
+import Dosing from '../figures/metric-system/Dosing.astro';
+import LabelRedline from '../figures/metric-system/LabelRedline.astro';
+import Log from '../figures/metric-system/Log.astro';
+import Sectors from '../figures/metric-system/Sectors.astro';
+import Stages from '../figures/metric-system/Stages.astro';
 import Verdict from '../components/Verdict.astro';
 import { digits, percent } from '../lib/chart';
 
@@ -60,6 +65,11 @@ const ages = [['18 to 29', 19, 71, 10], ['30 to 39', 18, 74, 8], ['40 to 49', 32
 
     <h2 id="charts">Charts</h2>
     <UnitLadders />
+    <Dosing />
+    <Log />
+    <Stages />
+    <Sectors />
+    <LabelRedline />
 
     <BarChart
       title="A U.S. cup is 236.6 milliliters, 1 part in 16 of a gallon"
