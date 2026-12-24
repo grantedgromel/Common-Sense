@@ -41,15 +41,25 @@ sources:
     url: https://www.wisconsindot.gov/Pages/safety/safety-eng/roundabouts/faq.aspx
     short: Wisconsin DOT
 ---
+{/*
+HELD BACK on December 24, 2026. Not built: this folder is outside src/content/articles.
+Why: the headline, the tile and the opening rest on a count of 10 states at the end of 2019, and that count has been superseded.
+A search result shows EDC News of April 4, 2024, from the Federal Highway Administration, giving 15 states with formal policies.
+The page returned HTTP 500 on every attempt, so the newer count is unconfirmed: https://www.fhwa.dot.gov/innovation/everydaycounts/edcnews/20240404.cfm
+To release: open that page and confirm the number and the date. Then rebuild the title, key, opening and needs list on the newer count, dated,
+with 10 states at the end of 2019 as the earlier point. Move the file back to src/content/articles/ and delete this comment.
+Findings I2 to I5 of research/backlog/fact-check-infrastructure.md are already applied below. Only I1 is open.
+*/}
+
 import Cite from '../../components/Cite.astro';
 
-By the end of 2019, 10 states had a policy of comparing designs before choosing one for an intersection, and many more were writing one, the Federal Highway Administration (FHWA) reported. Intersections account for 1 in 4 traffic deaths and half of traffic injuries.<Cite s="fhwa-ice" />
+By the end of 2019, 10 states had a policy of comparing designs before choosing one for an intersection, and many more were writing one, the Federal Highway Administration (FHWA) reported. It put intersections at about 1 in 4 traffic deaths and half of traffic injuries in its 2020 fact sheet.<Cite s="fhwa-ice" />
 
 ## What appears to be wrong
 
-The section of federal law on highway safety money, 23 U.S.C. 148, lists a roundabout among the projects that can be paid for. We found nothing in that section that requires a comparison of designs first.<Cite s="usc-148" />
+The section of federal law on highway safety money, 23 U.S.C. 148, lists a roundabout among the projects that can be paid for. The section requires states to analyze crash data and set priorities. We found nothing in it that requires a comparison of designs first.<Cite s="usc-148" />
 
-The choice can matter. In Carmel, Indiana, a study with control sites found 47% fewer injury crashes than expected without the change to roundabouts.<Cite s="carmel" /> Before-and-after counts can look larger: Minnesota’s 2017 evaluation reported an 86% drop in the rate of fatal crashes, a different measure.<Cite s="mndot" /> Both are evidence about roundabouts. Neither shows that a rule requiring a comparison changes what gets built.
+The choice can matter. In Carmel, Indiana, a study with control sites found 47% fewer injury crashes than expected without the change to roundabouts. At multi-lane roundabouts the changes were not statistically significant.<Cite s="carmel" /> Before-and-after counts can look larger: Minnesota’s 2017 evaluation reported an 86% drop in the rate of fatal crashes, a different measure.<Cite s="mndot" /> Both are evidence about roundabouts. Neither shows that a rule requiring a comparison changes what gets built.
 
 ## What the fix would be
 
@@ -59,5 +69,5 @@ FHWA promotes a method called intersection control evaluation, which screens the
 
 - Evidence that states with a policy build different intersections, or have fewer deaths, because of it.
 - A current count of states. This one is from 2019.
-- The cost of an evaluation. We have only a construction range, $500,000 to $3 million for a roundabout, from Wisconsin.<Cite s="wisdot" />
+- The cost of an evaluation. We have only construction costs, from Wisconsin: $500,000 to $3 million for a roundabout, generally comparable with signals.<Cite s="wisdot" />
 - Text for a rule, with a size below which small projects are exempt.

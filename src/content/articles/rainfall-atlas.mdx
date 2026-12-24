@@ -1,10 +1,10 @@
 ---
-title: Federal rainfall estimates for 2 states still come from a 1973 atlas
+title: As of December 2026, federal rainfall estimates for 2 states still come from a 1973 atlas
 dek: The fix would be to finish the national replacement, Atlas 15, and to keep it on the 10-year update cycle that the law already sets.
 subject: Rainfall estimates for engineers
 key:
   value: "1973"
-  label: is the date of the federal rainfall atlas still listed for Oregon and Washington, for storms of 1 to 24 hours
+  label: is the date of the federal atlas listed for Oregon and Washington in December 2026, for storms of 1 to 24 hours
   sources: [noaa-current]
 disposition: research
 open:
@@ -24,6 +24,24 @@ sources:
     date: May 20, 2026
     url: https://www.weather.gov/media/owp/oh/hdsc/docs/202605_HDSC_PR.pdf
     short: Weather Service, May 2026
+  - id: oregon
+    title: Regional Precipitation-Frequency Analysis and Spatial Mapping of 24-Hour Precipitation for Oregon, SPR 656
+    publisher: Oregon Department of Transportation and Federal Highway Administration
+    date: January 2008
+    url: https://www.oregon.gov/ODOT/Programs/ResearchDocuments/SPR656_Rainfall_Analysis_Final_Report_web.pdf
+    short: Oregon DOT, 2008
+  - id: wallis
+    title: Regional precipitation-frequency analysis and spatial mapping for 24-hour and 2-hour durations for Washington State
+    publisher: Wallis, Schaefer, Barker and Taylor, Hydrology and Earth System Sciences
+    date: January 17, 2007
+    url: https://hess.copernicus.org/articles/11/415/2007/
+    short: Wallis and others, 2007
+  - id: atlas15
+    title: NOAA Atlas 15
+    publisher: National Oceanic and Atmospheric Administration
+    date: read December 2026
+    url: https://water.noaa.gov/about/atlas15
+    short: NOAA, Atlas 15 page
   - id: asce
     title: New NOAA precipitation atlas’ updated past data and future projections to reshape civil engineering
     publisher: Civil Engineering Source, American Society of Civil Engineers
@@ -51,23 +69,23 @@ sources:
 ---
 import Cite from '../../components/Cite.astro';
 
-For storms of 1 to 24 hours in Oregon and Washington, the National Weather Service still lists an atlas from 1973. For longer storms it lists a paper from 1964, and for shorter ones a study from 1986.<Cite s="noaa-current" /> Engineers use such estimates to size storm drains.<Cite s="lopez" />
+For storms of 1 to 24 hours in Oregon and Washington, the National Weather Service still listed an atlas from 1973 when we read its page in December 2026. For longer storms it listed a paper from 1964, and for shorter ones a study from 1986.<Cite s="noaa-current" /> Engineers use such estimates to size storm drains.<Cite s="lopez" />
 
 ## What appears to be wrong
 
-The other states of the old western atlas have newer estimates. Idaho, Montana and Wyoming got theirs in 2024. Illinois and Ohio are on estimates from 2004.<Cite s="hdsc-2026" />
+Newer work exists. Oregon’s transportation department published a study of 24-hour storms in 2008,<Cite s="oregon" /> and a 2007 paper updated the 2-hour and 24-hour estimates for Washington.<Cite s="wallis" /> The federal list still names the atlas. The other states of the old western atlas have newer federal estimates: Idaho, Montana and Wyoming got theirs in 2024.<Cite s="hdsc-2026" />
 
-Age matters in both directions. For a storm expected once in 25 years, a 2018 study found that newer estimates were at least 25% higher on average in Michigan than those of 1961, and at least 25% lower in West Virginia. Drains designed on the old numbers could be too small or too large.<Cite s="lopez" plain />
+Age matters in both directions. For a 24-hour storm expected once in 25 years, a 2018 study found newer estimates at least 25% higher on average in Michigan than those of 1961, and at least 25% lower in West Virginia. Drains designed on the old numbers could be too small or too large.<Cite s="lopez" plain />
 
-A single national replacement, Atlas 15, is late. In May 2026 the Weather Service expected preliminary estimates by September 2026.<Cite s="hdsc-2026" plain /> As of November 30, 2026, the draft was not available, and no cause had been given.<Cite s="asce" />
+A national replacement, Atlas 15, is late. Preliminary estimates were anticipated by September 2026.<Cite s="hdsc-2026" plain /> As of November 30, 2026, they were not available, and no cause had been given.<Cite s="asce" /> Final ones for the lower 48 states are due no earlier than September 2027.<Cite s="atlas15" />
 
 ## What the fix would be
 
-The National Oceanic and Atmospheric Administration (NOAA) proposes Atlas 15 itself: 1 national analysis in place of updates paid for by states and local partners.<Cite s="flyer" /> A law of December 2022 already calls for new estimates at least every 10 years, and authorizes $3.5 million a year through fiscal 2030.<Cite s="usc-9707" /> It states no consequence for missing the date.
+The National Oceanic and Atmospheric Administration proposes Atlas 15 itself: 1 national analysis in place of updates paid for by states and local partners.<Cite s="flyer" /> A law of December 2022 already calls for new estimates at least every 10 years, and authorizes $3.5 million a year through fiscal 2030.<Cite s="usc-9707" /> It states no consequence for missing the date.
 
 ## What the review still needs
 
-- What Oregon and Washington agencies use today. They may have newer data of their own.
-- A release date for the draft, and the reason for the delay.
+- Which estimates Oregon and Washington agencies require today.
+- The reason for the delay.
 - What has been spent under the 2022 law.
 - The cost of building to new numbers, and 1 priced case of a drain sized on old ones.
