@@ -1,14 +1,13 @@
 ---
-/** Publication line. A draft says so in words. */
+/** Publication line. A draft says so in words. The state of the item itself is in State. */
 import type { Article } from '../lib/articles';
 import { formatDate, isoDate } from '../lib/dates';
 interface Props { article: Article }
-const { status, open, published, updated, review } = Astro.props.article.data;
+const { status, published, updated, review } = Astro.props.article.data;
 ---
 <p class="status">
   {status === 'draft' && <Fragment><span class="status__tag">Draft</span>{' '}<span>Complete, and under editorial review. Not yet published.</span></Fragment>}
   {status === 'published' && published && <span>Published <time datetime={isoDate(published)}>{formatDate(published)}</time></span>}
   {updated && <span>Updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></span>}
-  {review && <span>Under review. {review}</span>}
-  {open && <span>Open since {open.since}, {open.event}.</span>}
+  {review && <span>Under review again. {review}</span>}
 </p>

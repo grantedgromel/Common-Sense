@@ -1,0 +1,17 @@
+---
+/**
+ * Where an item stands in the backlog, in words. A closed item is a completed review,
+ * so it is set in the same ink as an open one.
+ */
+import type { Article } from '../lib/articles';
+interface Props { article: Article; /** Link a closed item to its scorecard on the same page. */ link?: boolean }
+const { article, link } = Astro.props;
+const { disposition, open, closed, scorecard } = article.data;
+---
+<p class="state">
+  {disposition === 'closed'
+    ? <Fragment><b>Closed after review.</b> {closed!.reason}{link && scorecard.length > 0 && <Fragment>{' '}<a href="#the-review">See the review</a></Fragment>}</Fragment>
+    : open
+      ? <Fragment><b>Open since {open.since}</b>, {open.event}.</Fragment>
+      : <b>Open</b>}
+</p>

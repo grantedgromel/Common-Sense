@@ -16,12 +16,12 @@ interface Props {
   title: string;
   description: string;
   home?: boolean;
-  running?: { name: string; subject: string };
+  running?: string;
   noindex?: boolean;
   article?: boolean;
 }
 const { title, description, home, running, noindex, article } = Astro.props;
-const full = home ? 'Common Sense: settled questions, unsettled law' : `${title} | Common Sense`;
+const full = home ? 'Common Sense: a maintainer’s guide to the United States' : `${title} | Common Sense`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>

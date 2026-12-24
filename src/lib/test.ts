@@ -1,6 +1,6 @@
 /**
  * The 7 points of the review, in order. The home page and the scorecard show `name`;
- * the standard page adds `check`. Keys are used in article frontmatter.
+ * the review page adds `check`. Keys are used in article frontmatter.
  */
 export const TEST = [
   {

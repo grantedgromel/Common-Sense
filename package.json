@@ -2,7 +2,7 @@
   "name": "common-sense",
   "private": true,
   "version": "0.1.0",
-  "description": "Settled questions, unsettled law",
+  "description": "A maintainer's guide to the United States",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

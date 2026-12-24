@@ -11,5 +11,5 @@ const props = figureProps(Astro.props);
 ---
 
 <Figure {...props} bare>
-  <DataTable columns={columns} rows={rows} highlight={highlight} caption={props.title} />
+  <DataTable columns={columns} rows={rows} highlight={highlight} caption={props.title} stack={columns.length > 3} />
 </Figure>

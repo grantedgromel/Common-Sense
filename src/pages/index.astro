@@ -1,63 +1,69 @@
 ---
 import Base from '../layouts/Base.astro';
+import State from '../components/State.astro';
 import Status from '../components/Status.astro';
 import { allArticles, articleName } from '../lib/articles';
 import { href, paths } from '../lib/url';
 import { TEST } from '../lib/test';
 import { signature } from '../figures';
 
-const articles = await allArticles();
-// The newest article leads with its figure. The rest follow, newest first, as a plain roll.
-const [lead, ...rest] = [...articles].reverse();
-const Figure = lead && signature[lead.id];
-const description = 'A collection of public questions that the evidence has settled and the law has not.';
+// Open items first, then closed ones, each newest first.
+const articles = (await allArticles()).reverse();
+const open = articles.filter((a) => a.data.disposition === 'open');
+const closed = articles.filter((a) => a.data.disposition === 'closed');
+const items = [...open, ...closed];
+const tally = [open.length && `${open.length} open`, closed.length && `${closed.length} closed`].filter(Boolean).join(', ');
+// 1 figure is drawn in full, so that a long backlog stays a list. The others open on request.
+const lead = items.find((a) => signature[a.id])?.id;
+const description = 'A maintainer’s guide to the United States. Each article takes 1 item of technical debt, measures what it costs and writes the patch.';
 ---
 <Base title="Common Sense" description={description} home>
   <div class="sheet preamble">
     <p>
-      Some public questions are settled. The evidence is in, the cost is known, Republicans and Democrats have both put their names to the answer, and it has worked where it was tried.
-      Each article here takes 1 of them, sets out the record, the numbers and the strongest objection, and asks what is left to argue about.
+      The laws of the United States are kept in a book called the Code. Like any codebase that has been in production this long, it carries technical debt: decisions that made sense once and now cost more to keep than to fix.
+      Each article here takes 1 item, measures it and writes the patch.
     </p>
   </div>
 
-  <section id="articles" aria-label="Articles">
-    {lead && (
-      <article class="entry entry--lead">
-        <h2 class="lockup sheet">
-          <span class="lockup__n">{articleName(lead)}<span class="lockup__stop">.</span></span>{' '}
-          <a class="lockup__t" href={href(paths.article(lead.id))}>{lead.data.title}</a>
-        </h2>
-        <div class="sheet"><div class="col">
-          <p class="dek">{lead.data.dek}</p>
-          <Status article={lead} />
-          {Figure && <Figure />}
-          <p class="onward"><a href={href(paths.article(lead.id))}>Read {articleName(lead)}, {lead.data.subject.toLowerCase()}</a></p>
-        </div></div>
-      </article>
-    )}
-    {rest.length > 0 && (
-      <ol class="roll" role="list" reversed>
-        {rest.map((a) => (
+  <section id="backlog" aria-labelledby="backlog-title">
+    <div class="sheet part">
+      <h2 class="part__title" id="backlog-title">The backlog</h2>
+      <p class="col part__lead"><b>{tally}.</b> An item is open while its fix has not been made. It is closed when the proposal does not pass the review, and its page stays up with the reason.</p>
+    </div>
+    <ol class="roll" role="list">
+      {items.map((a) => {
+        const Figure = signature[a.id];
+        return (
           <li class="entry">
-            <h2 class="lockup lockup--roll sheet">
-              <span class="lockup__n">{articleName(a)}<span class="lockup__stop">.</span></span>{' '}
-              <a class="lockup__t" href={href(paths.article(a.id))}>{a.data.title}</a>
-            </h2>
-            <div class="sheet"><div class="col"><p class="roll__dek">{a.data.dek}</p>{a.data.status === 'draft' && <Status article={a} />}</div></div>
+            <div class="sheet entry__body">
+              <h3 class="lockup lockup--entry">
+                <span class="lockup__n">{articleName(a)}<span class="lockup__stop">.</span></span>{' '}
+                <a class="lockup__t" href={href(paths.article(a.id))}>{a.data.title}</a>
+              </h3>
+              <p class="col dek">{a.data.dek}</p>
+              <State article={a} />
+              <div class="col entry__rest">
+                <Status article={a} />
+                <p class="onward"><a href={href(paths.article(a.id))}>Read {articleName(a)}, {a.data.subject.toLowerCase()}</a></p>
+                {Figure && (a.id === lead
+                  ? <Figure />
+                  : <details class="entry__figure"><summary>Show the figure</summary><Figure /></details>)}
+              </div>
+            </div>
           </li>
-        ))}
-      </ol>
-    )}
+        );
+      })}
+    </ol>
   </section>
 
-  <section class="sheet brief" aria-labelledby="brief-title">
-    <h2 class="brief__title" id="brief-title">The test</h2>
+  <section class="sheet part part--last" aria-labelledby="review-title">
+    <h2 class="part__title" id="review-title">The review</h2>
     <div class="col">
-      <p class="brief__lead">A subject is admitted only if it passes all 7 points. Every article ends with a verdict on each one.</p>
+      <p class="part__lead">Every article ends with a verdict on the same 7 points. If 1 of them is not met, the fix is not recommended.</p>
       <ol class="points" role="list">
         {TEST.map((p, i) => <li><span class="points__n" aria-hidden="true">{i + 1}</span><span>{p.name}</span></li>)}
       </ol>
-      <p class="onward"><a href={href(paths.standard)}>Read the full standard</a></p>
+      <p class="onward"><a href={href(paths.review)}>Read how each point is checked</a></p>
     </div>
   </section>
 </Base>

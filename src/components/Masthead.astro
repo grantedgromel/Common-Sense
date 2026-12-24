@@ -3,24 +3,24 @@ import { href, paths } from '../lib/url';
 interface Props {
   /** The home page sets the wordmark large, as the title of the publication. */
   home?: boolean;
-  /** Article pages: the running head. */
-  running?: { name: string; subject: string };
+  /** Article pages: the subject, in plain words. */
+  running?: string;
 }
 const { home, running } = Astro.props;
 const here = Astro.url.pathname;
 const nav = [
-  { label: 'Articles', to: href(paths.articles), current: false },
-  { label: 'The test', to: href(paths.standard), current: here === href(paths.standard) },
+  { label: 'The backlog', to: href(paths.backlog), current: false },
+  { label: 'The review', to: href(paths.review), current: here === href(paths.review) },
 ];
 ---
 <header class:list={['masthead', home && 'masthead--home', running && 'masthead--running']}>
   <div class="masthead__in">
     {home
-      ? <h1 class="wordmark"><span class="wordmark__name">Common Sense</span>{' '}<span class="wordmark__desc">Settled questions, unsettled law</span></h1>
+      ? <h1 class="wordmark"><span class="wordmark__name">Common Sense</span>{' '}<span class="wordmark__desc">A maintainer’s guide to the United States</span></h1>
       : (
         <p class="wordmark">
           <a class="wordmark__name" href={href(paths.home)}>Common Sense</a>{' '}
-          {!running && <span class="wordmark__desc">Settled questions, unsettled law</span>}
+          {!running && <span class="wordmark__desc">A maintainer’s guide to the United States</span>}
         </p>
       )}
     <nav class="nav" aria-label="Main">
@@ -28,6 +28,6 @@ const nav = [
         {nav.map((n) => <li><a href={n.to} aria-current={n.current ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
     </nav>
-    {running && <p class="running"><span class="running__n">{running.name}</span>{' '}<span class="running__s">{running.subject}</span></p>}
+    {running && <p class="running">{running}</p>}
   </div>
 </header>

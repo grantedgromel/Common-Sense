@@ -4,27 +4,31 @@ interface Props extends TableData {
   caption: string;
   /** Row index to mark as the story. */
   highlight?: number;
+  /** On phones, set each row as a labeled entry. For tables too wide to shrink. */
+  stack?: boolean;
   /** The first column holds row headers. Default true. */
   rowHeaders?: boolean;
 }
-const { columns, rows, caption, highlight, rowHeaders = true } = Astro.props;
+// A stacked table is laid out as blocks, and some browsers then drop its table semantics.
+const role = <T extends string>(r: T): T | undefined => (Astro.props.stack ? r : undefined);
+const { columns, rows, caption, highlight, stack, rowHeaders = true } = Astro.props;
 ---
 
 <div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
-  <table class="table">
+  <table class:list={['table', stack && 'table--stack']} role={role('table')}>
     <caption class="visually-hidden">{caption}</caption>
-    <thead>
-      <tr>
-        {columns.map((c) => <th scope="col" class:list={[c.align === 'right' && 'num']}>{c.label}</th>)}
+    <thead role={role('rowgroup')}>
+      <tr role={role('row')}>
+        {columns.map((c) => <th scope="col" role={role('columnheader')} class:list={[c.align === 'right' && 'num']}>{c.label}</th>)}
       </tr>
     </thead>
-    <tbody>
+    <tbody role={role('rowgroup')}>
       {rows.map((row, i) => (
-        <tr class:list={[i === highlight && 'is-highlight']}>
+        <tr role={role('row')} class:list={[i === highlight && 'is-highlight']}>
           {columns.map((c, j) =>
             j === 0 && rowHeaders
-              ? <th scope="row" class:list={[c.align === 'right' && 'num']}>{row[c.key]}</th>
-              : <td class:list={[c.align === 'right' && 'num']}>{row[c.key]}</td>
+              ? <th scope="row" role={role('rowheader')} class:list={[c.align === 'right' && 'num']}>{row[c.key]}</th>
+              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num']}>{row[c.key]}</td>
           )}
         </tr>
       ))}

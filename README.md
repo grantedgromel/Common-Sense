@@ -1,6 +1,6 @@
 # Common Sense
 
-Settled questions, unsettled law. An editorial site about public questions that the evidence has settled and American law has not. Product rules are in `PRODUCT.md`, design rules in `DESIGN.md`.
+A maintainer's guide to the United States. An editorial site that treats the country as a codebase in production: each article takes 1 item of technical debt, measures it, writes the patch and prints its result on a 7-point review. Product rules are in `PRODUCT.md`, design rules in `DESIGN.md`.
 
 ## Run
 
@@ -26,6 +26,24 @@ Internal links in `.astro` files go through `href()` in `src/lib/url.ts`. Links 
 
 Create `src/content/articles/<slug>.mdx`. The file name is the address. The frontmatter is checked by `src/content.config.ts`: `number`, `title`, `dek`, `subject`, `authority`, `status`, `sources`, and, to publish, `published` and a `scorecard` with all 7 points. Drafts render with a Draft tag and are not indexed.
 
+Every item is open or closed, whatever its publication status:
+
+```yaml
+# An open item. `disposition: open` is the default.
+open:
+  since: 1975
+  event: when Congress began a voluntary changeover
+```
+
+```yaml
+# A closed item: reviewed, and not recommended. It needs a reason.
+disposition: closed
+closed:
+  reason: The reason, in 1 sentence.
+```
+
+The build stops if a published open item has a point that is `not met`, or a published closed item has none. `method` is a list of paragraphs printed above the sources. The 7 points and their keys are in `src/lib/test.ts`.
+
 ```mdx
 import Cite from '../../components/Cite.astro';
 import Note from '../../components/Note.astro';
@@ -39,7 +57,7 @@ The paragraph it belongs to.<Cite s="source-id">Page 12, table 3</Cite>
 ## A section heading
 ```
 
-- `##` headings get their § number and their place in the contents list. The test and the sources are added at the end from the frontmatter.
+- `##` headings get their § number and their place in the contents list. The review and the sources are added at the end from the frontmatter.
 - `<Cite s="a, b" />` cites by source id. The number is the source's place in `sources`. Add `plain` to leave the margin empty when the same source is cited again nearby.
 - An unknown source id stops the build.
 
@@ -60,4 +78,10 @@ import BarChart from '../../components/charts/BarChart.astro';
 />
 ```
 
-`/specimen/` shows every form with real data, and `src/pages/specimen.astro` shows the props. To put a figure on the home page, register it in `src/figures/index.ts`.
+`/specimen/` shows every form with real data, and `src/pages/specimen.astro` shows the props. To put a figure on the home page, register it in `src/figures/index.ts`. The first item in the backlog that has one shows it in full; the others open on request.
+
+`Redline` (in `src/components/`) shows a change to statute text. Give it the citation, the `parts` in reading order (`keep`, `strike`, `insert`) and a `wording` line that says whose words are inserted.
+
+## Copy rules the build enforces
+
+`scripts/check-copy.mjs` reads the built pages. It fails on any dash but the hyphen, straight quotes, words that name or allude to political parties, broken links and anchors, duplicate ids and requests to other origins.

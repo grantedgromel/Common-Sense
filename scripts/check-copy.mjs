@@ -3,6 +3,7 @@
  *   - an en dash, em dash, figure dash, horizontal bar or Unicode minus in rendered text,
  *     attributes a reader can hear or see, or JSON carried in data attributes;
  *   - a straight quotation mark or apostrophe in rendered text;
+ *   - a political party named or alluded to, in text, a title or a description;
  *   - an internal link, asset or #anchor that does not resolve;
  *   - a request to another origin (scripts, styles, images, fonts, frames).
  * Run after a build: node scripts/check-copy.mjs [dist]
@@ -13,6 +14,8 @@ import { join, relative } from 'node:path';
 const root = process.argv[2] ?? 'dist';
 const base = (process.env.BASE_PATH || '/').replace(/\/+$/, '');
 const DASH = /[\u2012-\u2015\u2212]|&(?:ndash|mdash|minus|horbar);|&#(?:821[0-3]|8722);|&#x(?:201[2-5]|2212);/gi;
+
+const PARTY = /\b(?:republicans?|democrats?|democratic\s+party|gop|(?:bi|non)?partisan)\b/gi;
 
 const files = readdirSync(root, { recursive: true }).map((f) => join(root, String(f))).filter((f) => statSync(f).isFile());
 const pages = files.filter((f) => f.endsWith('.html'));
@@ -26,6 +29,13 @@ for (const [page, source] of html) {
   for (const m of doc.matchAll(DASH)) {
     const around = doc.slice(Math.max(0, m.index - 50), m.index + 50).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
     problems.push(`${name}: dash "${m[0]}" near: ...${around}...`);
+  }
+  // Parties: text nodes, comments, and the attributes a reader or a search engine sees. Not URLs.
+  const seen = source.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ');
+  const attributes = [...seen.matchAll(/\s(?:content|title|alt|aria-label|aria-description|data-tip|data-label|placeholder)="([^"]*)"/g)].map((m) => m[1]);
+  const text = [seen.replace(/<!--|-->/g, ' ').replace(/<[^>]*>/g, ' '), ...attributes];
+  for (const t of text.map((x) => x.replace(/\s+/g, ' '))) for (const m of t.matchAll(PARTY)) {
+    problems.push(`${name}: party word "${m[0]}" near: ...${t.slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).trim()}...`);
   }
   // Straight quotes: text nodes only.
   for (const m of doc.replace(/<[^>]*>/g, '\u0000').matchAll(/[^\u0000]{0,30}(?:"|&quot;|[A-Za-z](?:'|&#39;)[a-z])[^\u0000]{0,30}/g)) problems.push(`${name}: straight quote near: ${m[0].trim()}`);
@@ -54,4 +64,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem${problems.length > 1 ? 's' : ''} in ${pages.length} pages.`);
   process.exit(1);
 }
-console.log(`${pages.length} pages: no dashes, no straight quotes, no broken links, no duplicate ids, no third-party requests.`);
+console.log(`${pages.length} pages: no dashes, no straight quotes, no party words, no broken links, no duplicate ids, no third-party requests.`);

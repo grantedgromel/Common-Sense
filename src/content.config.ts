@@ -34,13 +34,18 @@ const articles = defineCollection({
       open: z.object({ since: z.number().int(), event: z.string() }).optional(),
       /** How the sources were chosen and what could not be established. Printed above the source list. */
       method: z.array(z.string()).default([]),
+      /** Where the item stands in the backlog. Separate from `status`, which is about the page. */
+      disposition: z.enum(['open', 'closed']).default('open'),
+      /** Why a closed item is closed, in 1 sentence. Printed at the top of the page and in the backlog. */
+      closed: z.object({ reason: z.string() }).optional(),
+      /** Publication state. */
       status: z.enum(['draft', 'published']),
       published: z.coerce.date().optional(),
       updated: z.coerce.date().optional(),
       /** Verdicts on the 7 points of the review. Required to publish. */
       scorecard: z.array(point).default([]),
       sources: z.array(source).default([]),
-      /** Set when a published article is being reviewed again. Says why, in 1 sentence. */
+      /** Set while a published item goes through the 7 points again because the evidence changed. Says what changed, in 1 sentence. */
       review: z.string().optional(),
     })
     .superRefine((a, ctx) => {
@@ -50,7 +55,12 @@ const articles = defineCollection({
       for (const row of a.scorecard) {
         for (const id of row.sources) if (!ids.has(id)) issue('scorecard', `Unknown source "${id}"`);
       }
+      if (a.disposition === 'closed' && !a.closed) issue('closed', 'A closed item needs a reason');
+      if (a.disposition === 'open' && a.closed) issue('disposition', 'An item with a closing reason must be marked closed');
       if (a.status === 'published') {
+        const failed = a.scorecard.some((r) => r.verdict === 'not met');
+        if (failed && a.disposition === 'open') issue('disposition', 'A proposal with a point that is not met is closed, not recommended');
+        if (!failed && a.disposition === 'closed') issue('disposition', 'A closed item needs at least 1 point that is not met');
         if (!a.published) issue('published', 'A published article needs a publication date');
         const seen = a.scorecard.map((r) => r.point);
         if (seen.length !== TEST_KEYS.length || new Set(seen).size !== TEST_KEYS.length)

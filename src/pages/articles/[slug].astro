@@ -5,6 +5,7 @@ import ArticleBody from '../../components/ArticleBody.astro';
 import Contents from '../../components/Contents.astro';
 import Link from '../../components/Link.astro';
 import Scorecard from '../../components/Scorecard.astro';
+import State from '../../components/State.astro';
 import Status from '../../components/Status.astro';
 import { allArticles, articleName } from '../../lib/articles';
 import { Citations } from '../../lib/citations';
@@ -28,7 +29,7 @@ const sections = [
 ];
 const name = articleName(article);
 ---
-<Base title={data.title} description={data.dek} running={{ name, subject: data.subject }} noindex={data.status === 'draft'} article>
+<Base title={data.title} description={data.dek} running={data.subject} noindex={data.status === 'draft'} article>
   <article>
     <header class="opening">
       <h1 class="lockup sheet">
@@ -37,6 +38,7 @@ const name = articleName(article);
       </h1>
       <div class="sheet"><div class="col">
         <p class="dek">{data.dek}</p>
+        <State article={article} link />
         <Status article={article} />
       </div></div>
       <section class="authority sheet" aria-label="Authority">
@@ -56,7 +58,7 @@ const name = articleName(article);
       <div class="prose">
         <ArticleBody article={article}>
           <Content components={{ a: Link }} />
-          <Scorecard slot="test" rows={data.scorecard} />
+          <Scorecard slot="test" rows={data.scorecard} closed={data.disposition === 'closed'} />
         </ArticleBody>
       </div>
     </div>
@@ -65,7 +67,7 @@ const name = articleName(article);
       <ul class="col" role="list">
         {previous && <li><a href={href(paths.article(previous.id))} rel="prev"><span class="turn__n">{articleName(previous)}.</span> {previous.data.title}</a></li>}
         {next && <li><a href={href(paths.article(next.id))} rel="next"><span class="turn__n">{articleName(next)}.</span> {next.data.title}</a></li>}
-        {!previous && !next && <li><a href={href(paths.standard)}>The 7 points every article has to pass</a></li>}
+        <li><a href={href(paths.backlog)}>All items in the backlog</a></li>
       </ul>
     </nav>
   </article>

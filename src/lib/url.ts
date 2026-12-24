@@ -12,7 +12,7 @@ export function href(path: string): string {
 
 export const paths = {
   home: '/',
-  articles: '/#articles',
-  standard: '/standard/',
+  backlog: '/#backlog',
+  review: '/review/',
   article: (slug: string) => `/articles/${slug}/`,
 };

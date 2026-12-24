@@ -1,11 +1,17 @@
 ---
+/** A rail on wide screens. On narrow ones, 1 line that opens, so the text starts sooner. */
 interface Props { sections: { id: string; title: string }[] }
 const { sections } = Astro.props;
 ---
 <nav class="contents" aria-label="Contents" data-contents>
-  <ol role="list">
-    {sections.map((s, i) => (
-      <li><a href={`#${s.id}`}><span class="contents__n">§&nbsp;{i + 1}</span>{' '}<span>{s.title}</span></a></li>
-    ))}
-  </ol>
+  <details open>
+    <summary>Contents, {sections.length} sections</summary>
+    <ol role="list">
+      {sections.map((s, i) => (
+        <li><a href={`#${s.id}`}><span class="contents__n">§&nbsp;{i + 1}</span>{' '}<span>{s.title}</span></a></li>
+      ))}
+    </ol>
+  </details>
+  {/* Runs before first paint, so the page does not shift. Without scripts the list stays open. */}
+  <script is:inline>matchMedia('(min-width: 1200px)').matches || document.currentScript.previousElementSibling.removeAttribute('open');</script>
 </nav>

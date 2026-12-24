@@ -12,6 +12,8 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',
+  // The review page used to be called the standard.
+  redirects: { '/standard/': `${(process.env.BASE_PATH || '').replace(/\/+$/, '')}/review/` },
   compressHTML: true,
   integrations: [mdx()],
   build: { format: 'directory', inlineStylesheets: 'auto' },

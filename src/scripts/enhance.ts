@@ -116,15 +116,30 @@ for (const plot of document.querySelectorAll<HTMLElement>('[data-plot]')) {
   });
 }
 
+/* The contents list is a rail on wide screens, so it has to be open there. */
+const rail = matchMedia('(min-width: 1200px)');
+rail.addEventListener('change', () => {
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('[data-contents] details')) d.open = rail.matches;
+});
+
 /* Mark the section being read in the contents list. */
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-contents] a')];
-if (links.length && 'IntersectionObserver' in window) {
+if (links.length) {
   const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let queued = false;
   const update = () => {
+    queued = false;
     let current = -1;
     heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < innerHeight * 0.35) current = i; });
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   };
-  const io = new IntersectionObserver(update, { rootMargin: '0px 0px -65% 0px', threshold: [0, 1] });
-  heads.forEach((h) => h && io.observe(h));
+  // On scroll and not by observer: a jump can pass a heading without its ever being on screen.
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
 }

@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Written from the editorial brief and the design brief. No interview was held. Lines marked (inferred) were not stated in either brief and should be confirmed by the owner.
+Written from version 2 of the editorial brief and the design brief. No interview was held. Lines marked (inferred) were not stated in either brief and should be confirmed by the owner.
 
 ## Platform
 
@@ -14,48 +14,54 @@ Astro (static output), TypeScript, MDX in a content collection. Charts are SVG r
 
 ## Users
 
-An educated American taxpayer of any party, reading on a phone or a laptop (inferred), who wants to know why a sensible change has not been made. A second reader matters as much: the careful partisan of either side, looking for the sentence that shows the article is the other side's talking point.
+An educated American taxpayer, reading on a phone or a laptop (inferred), who has never written code and wants to know why something this fixable is not already fixed. A second reader matters as much: the specialist who knows the system, and checks the numbers, the sources and whether the strongest objection is stated fairly.
 
 ## Product Purpose
 
-Common Sense is a collection of deeply researched, plainly explained public-policy subjects that the evidence has settled and the law has not. Success is a reader of either party finishing an article and asking why this is not already law.
+Common Sense is a maintainer's guide to the United States. It treats the country's law, infrastructure, public systems and economy as 1 very large, very old codebase that is still in production. Each article takes 1 item of technical debt, a decision that made sense once and now costs more to keep than to fix, measures it, writes the patch and plans the migration. Success is a reader finishing an article and asking why this is not already fixed.
 
 ## Positioning
 
-Every subject has to pass 7 published points before it is admitted, and every article prints its verdict on each point, including the ones it only partly meets.
+Every proposal goes through the same published 7-point review, and every article prints its verdict on each point, including the ones it meets only partly. Popular proposals that do not pass are published too, closed, with the reason.
 
 ## Operating Context
 
-Articles are numbered with Roman numerals. Research dossiers live in `research/`. An article is an MDX file whose frontmatter holds its legal authority, its scorecard and its sources. Every figure traces to a source a reader can open, and datasets are kept in the repository.
+- The home page is the backlog. An item is **open** (since a year, and what happened in it) or **closed** (with the reason). A closed item is a completed review: at least 1 point is not met, the proposal is not recommended, and the page stays up. It is reopened when the evidence changes.
+- That state is separate from the publication state, which is draft or published.
+- The 7 points: the defect is measured; the fix is specified; it already runs in production; the migration is priced; it pays back; the failure modes are named; it changes how, not what. Verdicts are met, partly met or not met. The wording lives in `src/lib/test.ts`.
+- Articles are numbered with Roman numerals. An article is an MDX file whose frontmatter holds its legal authority, state, method, scorecard and sources. Every figure traces to a source a reader can open. Research dossiers and datasets live in `research/`.
 
 ## Capabilities and Constraints
 
-- Home page, the standard, article pages, a specimen page for the design system.
-- Everything reads and works without JavaScript. Scripts add tooltips, 1 chart draw and the contents marker.
+- Home page, the review, article pages, a specimen page for the design system.
+- Everything reads and works without JavaScript. Scripts add tooltips, 1 chart draw, the contents marker and a folded contents list on narrow screens.
 - No analytics, cookies, newsletter, accounts, comments or bylines.
-- `npm run check` fails on dashes other than the hyphen, straight quotes, broken links, duplicate ids and third-party requests.
+- `npm run check` fails on dashes other than the hyphen, straight quotes, words that name or allude to political parties, broken links, duplicate ids and third-party requests.
 - Undecided: the domain, the host, contact and corrections channels.
 
 ## Brand Commitments
 
-- Name: Common Sense. Descriptor: "Settled questions, unsettled law."
+- Name: Common Sense. Descriptor: "A maintainer's guide to the United States."
+- Political parties are excluded: not named, not used as a label for an official, a vote or a policy, and not analyzed. Officials are identified by office and year. The research dossiers predate this rule and keep what they recorded; none of it is carried into the site.
 - The words "no-brainer", "obviously" and "common sense" do not appear in article copy.
-- Voice: plain, dry, exact. Numerals always. Sentence case. No questions as titles, no exclamation marks, no emoji, no profanity.
+- Voice: a senior engineer's review of someone else's old code. Exact, unsentimental, respectful of the original decisions. Numerals always. Sentence case. No questions as titles, no exclamation marks, no emoji, no profanity.
+- Engineering words only where they map exactly and read naturally. No in-jokes, no fake terminal text.
 - No en dash, em dash or Unicode minus anywhere in site copy.
 - Design direction: a variation of the owner's Night Desk system. No logo, mark or monogram.
 
 ## Evidence on Hand
 
-- Article I, the metric system: a draft shell with only facts that are exact by legal definition. The dossier is being written in `research/metric-system/`.
+- Article I, weights and measures: complete draft, open since 1975, 4 points met and 3 partly met. Dossier in `research/metric-system/`, claims traced in `article-claims.md`.
+- Article II, the Great Lakes and the rivers: dossier in `research/great-lakes-waterway/`. Article in progress.
 - There are no testimonials, readership figures, contributors or partners. Do not invent any.
 
 ## Product Principles
 
-1. Neither party can claim an article, and neither is attacked by one.
+1. The question is never who is right. It is whether the system would run better, at what cost, and how to ship the change safely.
 2. Referees over advocates. Primary law and official statistics come first.
 3. The costs and the strongest objection get the same care as the benefits.
 4. Facts, estimates and judgments are kept apart and labeled.
-5. An honest "partly met" is worth more than a clean sweep.
+5. An honest "partly met" is worth more than a clean sweep, and a closed item is worth publishing.
 
 ## Accessibility & Inclusion
 

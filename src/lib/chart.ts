@@ -60,6 +60,26 @@ export function spread(ys: number[], gap: number, min: number, max: number): num
   return out;
 }
 
+/**
+ * Place labels of different heights as near as possible to where they want to be,
+ * in order and without overlap. `want` and the result are top edges. A crowded
+ * group is centered on its marks, so its leaders fan both ways and stay short.
+ */
+export function settle(items: { want: number; h: number }[], gap: number, min = 0): number[] {
+  // Take the heights out, and the task is to find the nearest rising sequence.
+  const offset: number[] = [];
+  items.reduce((sum, it, i) => ((offset[i] = sum), sum + it.h + gap), 0);
+  const blocks: { sum: number; n: number }[] = [];
+  items.forEach((it, i) => {
+    blocks.push({ sum: it.want - offset[i]!, n: 1 });
+    for (let b = blocks.length - 1; b > 0 && blocks[b - 1]!.sum / blocks[b - 1]!.n > blocks[b]!.sum / blocks[b]!.n; b--) {
+      const last = blocks.pop()!;
+      blocks[b - 1] = { sum: blocks[b - 1]!.sum + last.sum, n: blocks[b - 1]!.n + last.n };
+    }
+  });
+  return blocks.flatMap((b) => Array<number>(b.n).fill(Math.max(min, b.sum / b.n))).map((v, i) => v + offset[i]!);
+}
+
 export interface TipRow { label: string; value: string; color?: string }
 /** Serialized onto marks as data-tip and read by scripts/enhance.ts. */
 export const tip = (title: string, rows: TipRow[]) => JSON.stringify({ title, rows });

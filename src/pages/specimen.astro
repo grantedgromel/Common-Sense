@@ -27,7 +27,7 @@ const type = [
   ['--text-display', 600, 'normal', 'Display, 44 to 88px', 'Common Sense'],
   ['--text-headline', 600, 'normal', 'Headline, 34 to 56px', 'The inch is 25.4 millimeters'],
   ['--text-section', 600, 'normal', 'Section, 26 to 34px', '§ 1 The numbers in a ruler'],
-  ['--text-preamble', 400, 'normal', 'Preamble, 22 to 30px', 'Some public questions are settled.'],
+  ['--text-preamble', 400, 'normal', 'Preamble, 22 to 30px', 'The laws of the United States are kept in a book called the Code.'],
   ['--text-title', 600, 'normal', 'Title, 20 to 24px', 'A gallon holds 256 tablespoons'],
   ['--text-dek', 400, 'italic', 'Dek, 19 to 22px', 'The pound is 0.45359237 of a kilogram, also exactly.'],
   ['--text-body', 400, 'normal', 'Body, 18 to 19px', 'Since July 1, 1959, the yard has been 0.9144 meter.'],
@@ -176,5 +176,5 @@ const ages = [['18 to 29', 19, 71, 10], ['30 to 39', 18, 74, 8], ['40 to 49', 32
   .spec-color { max-width: var(--measure-wide) !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 32px; font: 400 var(--text-data) / 20px var(--font-sans); color: var(--ink-2); }
   .spec-color li { display: flex; gap: 10px; align-items: center; }
   .spec-color span { flex: none; width: 36px; height: 24px; border: 1px solid var(--border-strong); }
-  .spec-color b { color: var(--ink); }
+  .spec-color b { color: var(--ink); white-space: nowrap; }
 </style>
