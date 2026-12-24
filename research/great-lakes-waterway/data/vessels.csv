@@ -1,0 +1,8 @@
+vessel_class,length_ft,beam_ft,draft_ft,capacity_tons,where_it_operates,source_url
+"1,000-foot laker",1000,105,,70000,Upper Great Lakes only; Poe Lock required at the Soo; too long and wide for the Welland Canal and the Seaway,https://www.everycrsreport.com/files/20161026_R44664_34798a074d4a244d79ef4987c5001f56eddd549c.html
+Seaway-maximum ship,740,78,26.5,33000,"Great Lakes, Welland Canal, St. Lawrence Seaway, ocean",https://www.everycrsreport.com/files/20161026_R44664_34798a074d4a244d79ef4987c5001f56eddd549c.html
+Standard jumbo hopper barge,195,35,9,1570,Inland rivers; Lake Michigan only on approved fair-weather routes,https://www.everycrsreport.com/files/20180601_R45211_88eb8f026077f76d4c5d9044fcbc5f79678b2200.pdf
+"River tow, 15 barges (3 wide by 5 long) with towboat",1200,105,9,23550,Upper Mississippi and Illinois Waterway; must be split at any 600-foot lock,https://www.everycrsreport.com/files/20180601_R45211_88eb8f026077f76d4c5d9044fcbc5f79678b2200.pdf
+"Illinois Waterway tow, 17 barges",1118,105,9,,Illinois Waterway; passes a 600-foot lock in 2 cuts,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+"Largest tow that fits a 600-foot lock whole, 8 barges plus towboat",600,105,9,12560,Illinois Waterway as originally designed,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+"Lake Michigan river-barge tow, 3 barges maximum",,,,,"Milwaukee, St. Joseph and Muskegon routes; dry cargo; within 5 nautical miles of shore; weather limits",https://www.govinfo.gov/content/pkg/CFR-2006-title46-vol2/html/CFR-2006-title46-vol2-part45-subpartE.htm

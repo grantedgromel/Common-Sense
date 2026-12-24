@@ -1,0 +1,17 @@
+waterway,lock,river_mile,year_opened,chamber_length_ft,chamber_width_ft,lift_ft,has_1200ft_chamber,operator,source_url
+Chicago Area Waterway System (Illinois Waterway),Chicago Harbor Lock,327.0,1938,600,80,5,no,USACE Chicago District,https://en.wikipedia.org/wiki/Chicago_Harbor_Lock
+Chicago Area Waterway System (Illinois Waterway),Thomas J. O'Brien,326.0,1965,1000,110,4,no,USACE Chicago District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0933/data/il0933data.pdf
+Chicago Area Waterway System (Illinois Waterway),Lockport,291.0,1933,600,110,39,no,USACE Chicago District,https://water.usace.army.mil/cda/documents/wc/3363/Lockport%20WCM%202024_Redacted.pdf
+Illinois Waterway,Brandon Road,286,1933,600,110,34,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Illinois Waterway,Dresden Island,271,1933,600,110,21.75,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Illinois Waterway,Marseilles,245,1933,600,110,24.25,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Illinois Waterway,Starved Rock,231,1933,600,110,18.7,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Illinois Waterway,Peoria,157,1939,600,110,10,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Illinois Waterway,LaGrange,80,1939,600,110,10,no,USACE Rock Island District,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Upper Mississippi River,Lock and Dam 20,343.2,1936,600,110,10.5,no,USACE Rock Island District,https://npshistory.com/series/archeology/rmr/2/chap10b.htm
+Upper Mississippi River,Lock and Dam 21,324.9,1938,600,110,10.5,no,USACE Rock Island District,https://npshistory.com/series/archeology/rmr/2/chap10b.htm
+Upper Mississippi River,Lock and Dam 22,301.2,1938,600,110,10.5,no,USACE Rock Island District,https://npshistory.com/series/archeology/rmr/2/chap10b.htm
+Upper Mississippi River,Lock and Dam 24,273.4,1940,600,110,15,no,USACE St. Louis District,https://npshistory.com/series/archeology/rmr/2/chap10c.htm
+Upper Mississippi River,Lock and Dam 25,241.4,1939,600,110,15,no,USACE St. Louis District,https://npshistory.com/series/archeology/rmr/2/chap10c.htm
+Upper Mississippi River,Melvin Price Locks and Dam,200.8,1990,1200,110,24,yes,USACE St. Louis District,https://npshistory.com/series/archeology/rmr/2/chap9.htm
+Upper Mississippi River,Locks 27 (Chain of Rocks),185.5,1953,1200,110,21,yes,USACE St. Louis District,https://npshistory.com/series/archeology/rmr/2/chap10c.htm
