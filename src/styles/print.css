@@ -1,0 +1,14 @@
+@media print {
+  @page { margin: 18mm 16mm; }
+  html, body { background: #fff; }
+  body { font-size: 11pt; line-height: 1.45; }
+  .masthead { background: none; }
+  .masthead--running { position: static; }
+  p, li { orphans: 3; widows: 3; }
+  .nav, .skip, .contents, .turn, .onward, .tip, .fig__data { display: none !important; }
+  .fig, .authority, .scorecard > li, .sources li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .bar--focus, .bar--rest, .seg, .span, .tag, .key, .band { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sources cite a[href^='http']::after { content: ' (' attr(href) ')'; font-style: normal; font-size: 0.85em; word-break: break-all; }
+  a { color: inherit; }
+}

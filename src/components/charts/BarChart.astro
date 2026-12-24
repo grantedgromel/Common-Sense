@@ -1,0 +1,76 @@
+---
+/** Ranking: horizontal bars from 0, 1 highlighted. FT family: ranking, magnitude. */
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { count, figureProps, pct, textWidth, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Props extends FigureProps {
+  data: { label: string; value: number }[];
+  /** Label of the bar that carries the story. */
+  highlight?: string;
+  /** Formats a value for its label. Default: thousands separators. */
+  format?: (v: number) => string;
+  /** Column heads for the table view. */
+  labelHead?: string;
+  valueHead?: string;
+  /** Keep the given order instead of ranking. */
+  unsorted?: boolean;
+}
+const { data, highlight, format = count, labelHead = 'Item', valueHead = 'Value', unsorted } = Astro.props;
+if (data.some((d) => d.value < 0)) throw new Error('BarChart starts at 0. Use StackedBar with mode="diverging" for signed values.');
+const rows = unsorted ? data : [...data].sort((a, b) => b.value - a.value);
+const max = Math.max(...rows.map((d) => d.value));
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const right = Math.max(...rows.map((d) => textWidth(format(d.value), 13, true))) + 12;
+
+const wideLabels = rows.map((d) => wrap(d.label, 200));
+const left = Math.max(...wideLabels.flat().map((l) => textWidth(l))) + 14;
+const ROW = 36, BAR = 20;
+const narrowLabels = rows.map((d) => wrap(d.label, 280));
+let y = 0;
+const narrow = rows.map((d, i) => {
+  const lines = narrowLabels[i]!;
+  const top = y;
+  y += lines.length * 16 + 6 + 16 + 14;
+  return { d, lines, top };
+});
+const narrowHeight = y - 14;
+const tone = (label: string) => (label === highlight ? 'bar--focus' : 'bar--rest');
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'label', label: labelHead }, { key: 'value', label: valueHead, align: 'right' }],
+    rows: rows.map((d) => ({ label: d.label, value: format(d.value) })),
+  }}
+>
+  <Plot at="wide" height={rows.length * ROW} left={left} right={right} alt={alt}>
+    {rows.map((d, i) => {
+      const cy = i * ROW + ROW / 2;
+      const lines = wideLabels[i]!;
+      return (
+        <g class="mark" data-tip={tip(d.label, [{ label: valueHead, value: format(d.value) }])} style={`--i:${i}`}>
+          <rect x={-left} y={i * ROW} width="100%" height={ROW} class="hit" />
+          <text class="t-label" text-anchor="end" y={cy - (lines.length - 1) * 8 + 4.5}>
+            {lines.map((l, k) => <tspan x="-10" dy={k ? 16 : 0}>{l}</tspan>)}
+          </text>
+          <rect class={`bar ${tone(d.label)} draw-bar`} x="0" y={cy - BAR / 2} width={pct((d.value / max) * 100)} height={BAR} />
+          <text class:list={['t-value', d.label === highlight && 't-value--focus']} x={pct((d.value / max) * 100)} dx="8" y={cy + 4.5}>{format(d.value)}</text>
+        </g>
+      );
+    })}
+    <line class="axis" x1="0" x2="0" y1="0" y2={rows.length * ROW} />
+  </Plot>
+  <Plot at="narrow" height={narrowHeight} right={right} alt={alt}>
+    {narrow.map(({ d, lines, top }, i) => (
+      <g class="mark" data-tip={tip(d.label, [{ label: valueHead, value: format(d.value) }])} style={`--i:${i}`}>
+        <rect x="0" y={top - 4} width="100%" height={lines.length * 16 + 32} class="hit" />
+        <text class="t-label" y={top + 12}>{lines.map((l, k) => <tspan x="0" dy={k ? 16 : 0}>{l}</tspan>)}</text>
+        <rect class={`bar ${tone(d.label)} draw-bar`} x="0" y={top + lines.length * 16 + 4} width={pct((d.value / max) * 100)} height="16" />
+        <text class:list={['t-value', d.label === highlight && 't-value--focus']} x={pct((d.value / max) * 100)} dx="8" y={top + lines.length * 16 + 16.5}>{format(d.value)}</text>
+      </g>
+    ))}
+  </Plot>
+</Figure>

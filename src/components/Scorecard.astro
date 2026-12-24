@@ -1,0 +1,26 @@
+---
+/** The 7 points, each with its verdict and evidence. Order comes from the test, not the entry. */
+import { TEST, type Verdict as V } from '../lib/test';
+import Cite from './Cite.astro';
+import Verdict from './Verdict.astro';
+interface Props { rows: { point: string; verdict: V; evidence: string; sources: string[] }[] }
+const { rows } = Astro.props;
+const ordered = TEST.map((p, i) => ({ p, n: i + 1, row: rows.find((r) => r.point === p.key) })).filter((x) => x.row);
+const n = (v: V) => ordered.filter((x) => x.row!.verdict === v).length;
+const tally = [
+  `${n('met')} of ${TEST.length} points met`,
+  n('partly') && `${n('partly')} partly met`,
+  n('not met') && `${n('not met')} not met`,
+].filter(Boolean).join(', ');
+---
+<p class="scorecard__tally">{tally}.</p>
+<ol class="scorecard" role="list">
+  {ordered.map(({ p, n, row }) => (
+    <li>
+      <span class="scorecard__n" aria-hidden="true">{n}</span>
+      <h3 class="scorecard__point">{p.name}</h3>
+      <Verdict value={row!.verdict} />
+      <p class="scorecard__evidence">{row!.evidence}{row!.sources.length > 0 && <Cite s={row!.sources.join(' ')} plain />}</p>
+    </li>
+  ))}
+</ol>

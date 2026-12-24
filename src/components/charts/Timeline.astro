@@ -1,0 +1,129 @@
+---
+/**
+ * Events and spans on a long time axis, after Priestley. Wide: flags climb a
+ * staircase so that no stem crosses a label. Narrow: the axis turns vertical and
+ * keeps its scale, with leaders to labels that had to move.
+ */
+import { scaleLinear } from 'd3-scale';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { figureProps, pct, textWidth, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Event {
+  /** Year; decimals place a date within it. */
+  at: number;
+  /** End of a span. */
+  end?: number;
+  label: string;
+  /** Printed date. Defaults to the year or years. */
+  when?: string;
+  /** Extra sentence for the tooltip and the table. */
+  detail?: string;
+  focus?: boolean;
+}
+interface Props extends FigureProps {
+  events: Event[];
+  domain: [number, number];
+  ticks?: number[];
+  ticksNarrow?: number[];
+}
+const p = Astro.props;
+const props = figureProps(p);
+const alt = props.alt ?? props.title;
+const events = [...p.events].sort((a, b) => a.at - b.at);
+const when = (e: Event) => e.when ?? (e.end ? `${Math.floor(e.at)}-${Math.floor(e.end)}` : `${Math.floor(e.at)}`);
+
+// Wide. Lanes are solved at the narrowest width this layout is shown at.
+const MIN_W = 560, TEXT = 132;
+const flags = events.map((e) => {
+  const lines = wrap(e.label, TEXT);
+  return { e, lines, w: Math.max(textWidth(when(e), 13, true), ...lines.map((l) => textWidth(l))) + 14, h: (lines.length + 1) * 16 + 10, y: 0 };
+});
+const right = Math.max(40, flags[flags.length - 1]!.w - 10);
+const x = scaleLinear(p.domain, [0, 100]);
+const px = (v: number) => (x(v) / 100) * (MIN_W - right);
+// Right to left: a flag sits above every later flag that starts under its text.
+for (let i = flags.length - 1; i >= 0; i--) {
+  const f = flags[i]!;
+  let floor = 0;
+  for (let j = i + 1; j < flags.length; j++) {
+    const g = flags[j]!;
+    if (px(g.e.at) < px(f.e.at) + f.w) floor = Math.max(floor, g.y + g.h);
+  }
+  f.y = floor;
+}
+const stack = Math.max(...flags.map((f) => f.y + f.h));
+const axisY = stack + 18;
+const ticks = p.ticks ?? x.ticks(6);
+
+// Narrow. 1 pixel scale, labels pushed down only as far as they must be.
+const PER_YEAR = Math.max(1.4, 380 / (p.domain[1] - p.domain[0]));
+const vy = (v: number) => 10 + (v - p.domain[0]) * PER_YEAR;
+let free = 0;
+const rows = events.map((e) => {
+  const lines = wrap(e.label, 226);
+  const top = Math.max(vy(e.at) - 8, free);
+  free = top + (lines.length + 1) * 16 + 10;
+  return { e, lines, top };
+});
+const narrowH = Math.max(vy(p.domain[1]) + 10, free);
+const AX = 42;
+const ticksNarrow = p.ticksNarrow ?? ticks;
+const data = (e: Event) => tip(when(e), [{ label: e.detail ?? e.label, value: '' }]);
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'when', label: 'Date' }, { key: 'label', label: 'Event' }, ...(events.some((e) => e.detail) ? [{ key: 'detail', label: 'Detail' }] : [])],
+    rows: events.map((e) => ({ when: when(e), label: e.label, detail: e.detail ?? '' })),
+  }}
+>
+  <Plot at="wide" height={axisY + 34} right={right} alt={alt}>
+    <line class="axis" x1="0" x2="100%" y1={axisY} y2={axisY} />
+    {ticks.map((t) => (
+      <g>
+        <line class="axis" x1={pct(x(t))} x2={pct(x(t))} y1={axisY} y2={axisY + 6} />
+        <text class="t-tick" x={pct(x(t))} y={axisY + 21} text-anchor={x(t) < 2 ? 'start' : 'middle'}>{t}</text>
+      </g>
+    ))}
+    {flags.map((f, i) => {
+      const top = stack - f.y - f.h;
+      return (
+        <g class:list={['mark', 'draw-late', f.e.focus && 'is-focus']} style={`--i:${i}`} data-tip={data(f.e)}>
+          <line class="stem" x1={pct(x(f.e.at))} x2={pct(x(f.e.at))} y1={top + 2} y2={axisY} />
+          {f.e.end
+            ? <rect class="span" x={pct(x(f.e.at))} width={pct(x(f.e.end) - x(f.e.at))} y={axisY - 5} height="10" />
+            : <circle class="dot event" cx={pct(x(f.e.at))} cy={axisY} r="5" />}
+          <text class="t-label" y={top + 13}>
+            <tspan class="t-when" x={pct(x(f.e.at))} dx="7">{when(f.e)}</tspan>
+            {f.lines.map((l) => <tspan x={pct(x(f.e.at))} dx="7" dy="16">{l}</tspan>)}
+          </text>
+          <svg x={pct(x(f.e.at))} y={top} width={f.w} height={f.h} overflow="visible"><rect class="hit" x="-4" width={f.w} height={f.h} /></svg>
+        </g>
+      );
+    })}
+  </Plot>
+  <Plot at="narrow" height={narrowH} alt={alt}>
+    <line class="axis" x1={AX} x2={AX} y1={vy(p.domain[0])} y2={vy(p.domain[1])} />
+    {ticksNarrow.map((t) => (
+      <g>
+        <line class="axis" x1={AX - 5} x2={AX} y1={vy(t)} y2={vy(t)} />
+        <text class="t-tick" x={AX - 10} y={vy(t) + 4} text-anchor="end">{t}</text>
+      </g>
+    ))}
+    {rows.map((r, i) => (
+      <g class:list={['mark', 'draw-late', r.e.focus && 'is-focus']} style={`--i:${i}`} data-tip={data(r.e)}>
+        <polyline class="stem" fill="none" points={`${AX},${vy(r.e.at)} ${AX + 10},${vy(r.e.at)} ${AX + 18},${r.top + 8} ${AX + 24},${r.top + 8}`} />
+        {r.e.end
+          ? <rect class="span" x={AX - 5} width="10" y={vy(r.e.at)} height={Math.max(4, vy(r.e.end) - vy(r.e.at))} />
+          : <circle class="dot event" cx={AX} cy={vy(r.e.at)} r="5" />}
+        <text class="t-label" y={r.top + 13}>
+          <tspan class="t-when" x={AX + 30}>{when(r.e)}</tspan>
+          {r.lines.map((l) => <tspan x={AX + 30} dy="16">{l}</tspan>)}
+        </text>
+        <rect class="hit" x={AX - 8} y={r.top - 4} width="260" height={(r.lines.length + 1) * 16 + 8} />
+      </g>
+    ))}
+  </Plot>
+</Figure>

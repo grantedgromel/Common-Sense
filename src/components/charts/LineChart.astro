@@ -1,0 +1,172 @@
+---
+/**
+ * Change over time: 1 focus series in accent, context in grey, labels at the
+ * ends. `step` holds each value until the next point. x is a year, and may be
+ * a decimal.
+ */
+import { line as d3line, curveLinear, curveStepAfter } from 'd3-shape';
+import { scaleLinear } from 'd3-scale';
+import { bisector } from 'd3-array';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { count, figureProps, pct, spread, textWidth, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Point { x: number; y: number }
+interface Props extends FigureProps {
+  series: { name: string; points: Point[]; focus?: boolean }[];
+  step?: boolean;
+  /** Defaults to the span of the data. */
+  xDomain?: [number, number];
+  /** Defaults to 0 to the maximum. If it does not start at 0, say so in the subtitle. */
+  yDomain?: [number, number];
+  xTicks?: number[];
+  /** Ticks for narrow screens; defaults to every other tick. */
+  xTicksNarrow?: number[];
+  xFormat?: (v: number) => string;
+  format?: (v: number) => string;
+  /** Notes tied to a point on the focus series. dy is the offset of the text from it. */
+  annotations?: { x: number; text: string; dy?: number; side?: 'left' | 'right'; wideOnly?: boolean }[];
+  bands?: { from: number; to: number; label: string }[];
+  xHead?: string;
+}
+const p = Astro.props;
+const { series, step, annotations = [], bands = [], xFormat = String, format = count, xHead = 'Year' } = p;
+const props = figureProps(p);
+const alt = props.alt ?? props.title;
+const xs = [...new Set(series.flatMap((s) => s.points.map((d) => d.x)))].sort((a, b) => a - b);
+const xDomain = p.xDomain ?? [xs[0]!, xs[xs.length - 1]!];
+const yMax = Math.max(...series.flatMap((s) => s.points.map((d) => d.y)));
+const x = scaleLinear(xDomain, [0, 100]);
+const yBase = scaleLinear(p.yDomain ?? [0, yMax], [0, 1]).nice(5);
+const yTicks = yBase.ticks(5);
+const xTicks = (p.xTicks ?? x.ticks(6)).filter((t) => t >= xDomain[0] && t <= xDomain[1]);
+const xTicksNarrow = p.xTicksNarrow ?? xTicks.filter((_, i) => (xTicks.length - 1 - i) % 2 === 0);
+
+const bis = bisector((d: Point) => d.x);
+/** Value of a series at x: held on a step chart, exact points only on a line. */
+function at(s: Props['series'][number], v: number): number | undefined {
+  if (step) {
+    const i = bis.right(s.points, v) - 1;
+    return i >= 0 ? s.points[i]!.y : undefined;
+  }
+  return s.points.find((d) => d.x === v)?.y;
+}
+const focus = series.find((s) => s.focus) ?? series[0]!;
+const ordered = [...series].sort((a, b) => Number(a === focus) - Number(b === focus));
+const lastY = (s: Props['series'][number]) => s.points[s.points.length - 1]!.y;
+const lastX = (s: Props['series'][number]) => s.points[s.points.length - 1]!.x;
+
+const uid = props.id!;
+const TOP = 14, AXIS = 30;
+const layouts = (['wide', 'narrow'] as const).map((mode) => {
+  const wide = mode === 'wide';
+  const plotH = wide ? 300 : 250;
+  const y = yBase.copy().range([TOP + plotH, TOP]);
+  const labelMax = wide ? 150 : 78;
+  const labels = ordered.map((s) => ({ s, lines: [...wrap(s.name, labelMax, 13, s === focus)], v: format(lastY(s)) }));
+  const right = Math.max(...labels.flatMap((l) => [...l.lines, l.v].map((t) => textWidth(t, 13, l.s === focus)))) + 14;
+  const left = Math.max(...yTicks.map((t) => textWidth(format(t), 12))) + 10;
+  const tallest = Math.max(...labels.map((l) => (l.lines.length + 1) * 16)) + 6;
+  const ys = spread(labels.map((l) => y(lastY(l.s))), tallest, TOP, TOP + plotH);
+  // Paths live in a 0..100 wide, stretched viewport with strokes that do not scale.
+  const path = (s: Props['series'][number]) => {
+    const pts = step ? [...s.points, { x: Math.max(xDomain[1], lastX(s)), y: lastY(s) }] : s.points;
+    return d3line<Point>((d) => x(d.x), (d) => y(d.y)).curve(step ? curveStepAfter : curveLinear)(pts) ?? '';
+  };
+  return { mode, wide, plotH, y, labels, ys, right, left, path, height: TOP + plotH + AXIS, ticks: wide ? xTicks : xTicksNarrow };
+});
+// Hover columns split the plot halfway between neighbouring x values.
+const columns = xs.map((v, i) => {
+  const a = i ? (x(xs[i - 1]!) + x(v)) / 2 : 0;
+  const b = i < xs.length - 1 ? (x(v) + x(xs[i + 1]!)) / 2 : 100;
+  return { v, a: Math.max(0, a), w: Math.max(0, b - a) };
+});
+const color = (s: Props['series'][number]) => (s === focus ? 'var(--accent)' : 'var(--series-rest)');
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'x', label: xHead }, ...series.map((s) => ({ key: s.name, label: s.name, align: 'right' as const }))],
+    rows: xs.map((v) => ({
+      x: xFormat(v),
+      ...Object.fromEntries(series.map((s) => { const n = at(s, v); return [s.name, n === undefined ? '' : format(n)]; })),
+    })),
+  }}
+>
+  {layouts.map((l) => (
+    <Plot at={l.mode} height={l.height} left={l.left} right={l.right} alt={alt}>
+      {bands.map((b) => (
+        <g>
+          <rect class="band" x={pct(x(b.from))} width={pct(x(b.to) - x(b.from))} y={TOP} height={l.plotH} />
+          <text class="t-note" x={pct(x(b.from))} dx="6" y={TOP + 16}>{b.label}</text>
+        </g>
+      ))}
+      {yTicks.map((t) => (
+        <g>
+          <line class:list={['grid', t === yBase.domain()[0] && 'grid--base']} x1="0" x2="100%" y1={l.y(t)} y2={l.y(t)} />
+          <text class="t-tick" text-anchor="end" x="-8" y={l.y(t) + 4}>{format(t)}</text>
+        </g>
+      ))}
+      {l.ticks.map((t, i) => (
+        <g>
+          <line class="axis" x1={pct(x(t))} x2={pct(x(t))} y1={TOP + l.plotH} y2={TOP + l.plotH + 5} />
+          <text class="t-tick" x={pct(x(t))} y={TOP + l.plotH + 20} text-anchor={i === 0 && x(t) < 3 ? 'start' : 'middle'}>{xFormat(t)}</text>
+        </g>
+      ))}
+      <clipPath id={`${uid}-${l.mode}-clip`}>
+        <rect class="draw-wipe" x="-4" y="0" width="102%" height={l.height} />
+      </clipPath>
+      {ordered.map((s) => (
+        <g clip-path={s === focus ? `url(#${uid}-${l.mode}-clip)` : undefined}>
+          <svg x="0" y="0" width="100%" height={l.height} viewBox={`0 0 100 ${l.height}`} preserveAspectRatio="none" overflow="visible">
+            <path class={`line ${s === focus ? 'line--focus' : 'line--rest'}`} d={l.path(s)} vector-effect="non-scaling-stroke" />
+          </svg>
+        </g>
+      ))}
+      <g class="draw-late draw-last">
+        {l.labels.map(({ s, lines, v }, i) => {
+          const y0 = l.y(lastY(s));
+          const ly = l.ys[i]!;
+          return (
+            <g>
+              <circle class="dot" cx={pct(Math.min(100, x(step ? Math.max(xDomain[1], lastX(s)) : lastX(s))))} cy={y0} r="4" fill={color(s)} />
+              <text class:list={['t-end', s === focus && 't-end--focus']} y={ly - lines.length * 8 + 4.5}>
+                <tspan class="t-end__value" x="100%" dx="10">{v}</tspan>
+                {lines.map((t) => <tspan x="100%" dx="10" dy="16">{t}</tspan>)}
+              </text>
+            </g>
+          );
+        })}
+        {annotations.filter((a) => l.wide || !a.wideOnly).map((a) => {
+          const py = l.y(at(focus, a.x) ?? 0);
+          const dy = a.dy ?? -34;
+          const side = a.side ?? (x(a.x) > 60 ? 'left' : 'right');
+          const lines = wrap(a.text, l.wide ? 220 : 130, 13);
+          const ty = dy < 0 ? py + dy - (lines.length - 1) * 16 : py + dy;
+          return (
+            <g>
+              <line class="leader" x1={pct(x(a.x))} x2={pct(x(a.x))} y1={py + Math.sign(dy) * 6} y2={dy < 0 ? py + dy + 6 : py + dy - 12} />
+              <circle class="ring" cx={pct(x(a.x))} cy={py} r="4" />
+              <text class="t-note" y={ty} text-anchor={side === 'left' ? 'end' : 'start'}>
+                {lines.map((t, k) => <tspan x={pct(x(a.x))} dx={side === 'left' ? 2 : -2} dy={k ? 16 : 0}>{t}</tspan>)}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+      {columns.map((c) => (
+        <g
+          class="mark mark--column"
+          data-tip={tip(xFormat(c.v), [...ordered].reverse().flatMap((s) => { const n = at(s, c.v); return n === undefined ? [] : [{ label: s.name, value: format(n), color: color(s) }]; }))}
+        >
+          <rect class="hit" x={pct(c.a)} width={pct(c.w)} y="0" height={l.height - AXIS} />
+          <g class="cursor">
+            <line class="cursor__line" x1={pct(x(c.v))} x2={pct(x(c.v))} y1={TOP} y2={TOP + l.plotH} />
+            {ordered.map((s) => { const n = at(s, c.v); return n === undefined ? null : <circle class="dot" cx={pct(x(c.v))} cy={l.y(n)} r="4" fill={color(s)} />; })}
+          </g>
+        </g>
+      ))}
+    </Plot>
+  ))}
+</Figure>

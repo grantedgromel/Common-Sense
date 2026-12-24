@@ -1,0 +1,13 @@
+---
+/** Publication line. A draft says so in words. */
+import type { Article } from '../lib/articles';
+import { formatDate, isoDate } from '../lib/dates';
+interface Props { article: Article }
+const { status, published, updated, review } = Astro.props.article.data;
+---
+<p class="status">
+  {status === 'draft' && <Fragment><span class="status__tag">Draft</span>{' '}<span>Not yet published. Sections appear here as they are finished.</span></Fragment>}
+  {status === 'published' && published && <span>Published <time datetime={isoDate(published)}>{formatDate(published)}</time></span>}
+  {updated && <span>Updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></span>}
+  {review && <span>Under review. {review}</span>}
+</p>

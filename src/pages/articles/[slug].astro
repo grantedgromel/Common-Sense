@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import Contents from '../../components/Contents.astro';
+import Link from '../../components/Link.astro';
+import Scorecard from '../../components/Scorecard.astro';
+import Status from '../../components/Status.astro';
+import { allArticles, articleName } from '../../lib/articles';
+import { Citations } from '../../lib/citations';
+import { href, paths } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await allArticles();
+  return all.map((article, i) => ({
+    params: { slug: article.id },
+    props: { article, previous: all[i - 1], next: all[i + 1] },
+  }));
+}
+const { article, previous, next } = Astro.props;
+const { data } = article;
+Astro.locals.citations = new Citations(data.sources);
+const { Content, headings } = await render(article);
+const sections = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text })),
+  ...(data.scorecard.length ? [{ id: 'the-test', title: 'The test' }] : []),
+  ...(data.sources.length ? [{ id: 'sources', title: 'Sources' }] : []),
+];
+const name = articleName(article);
+---
+<Base title={data.title} description={data.dek} running={{ name, subject: data.subject }} noindex={data.status === 'draft'} article>
+  <article>
+    <header class="opening">
+      <h1 class="lockup sheet">
+        <span class="lockup__n">{name}<span class="lockup__stop">.</span></span>{' '}
+        <span class="lockup__t">{data.title}</span>
+      </h1>
+      <div class="sheet"><div class="col">
+        <p class="dek">{data.dek}</p>
+        <Status article={article} />
+      </div></div>
+      <section class="authority sheet" aria-label="Authority">
+        <p class="authority__name" aria-hidden="true">Authority</p>
+        <div class="col">
+          <blockquote cite={data.authority.url}>
+            {data.authority.stem && <p class="authority__stem">{data.authority.stem}</p>}
+            <p class="authority__quote">{data.authority.quote}</p>
+          </blockquote>
+          <p class="authority__cite"><span class="authority__in">Authority: </span>{data.authority.url ? <a href={data.authority.url}>{data.authority.citation}</a> : data.authority.citation}</p>
+        </div>
+      </section>
+    </header>
+
+    <div class="sheet sheet--body">
+      <Contents sections={sections} />
+      <div class="prose">
+        <ArticleBody article={article}>
+          <Content components={{ a: Link }} />
+          <Scorecard slot="test" rows={data.scorecard} />
+        </ArticleBody>
+      </div>
+    </div>
+
+    <nav class="sheet turn" aria-label="Other articles">
+      <ul class="col" role="list">
+        {previous && <li><a href={href(paths.article(previous.id))} rel="prev"><span class="turn__n">{articleName(previous)}.</span> {previous.data.title}</a></li>}
+        {next && <li><a href={href(paths.article(next.id))} rel="next"><span class="turn__n">{articleName(next)}.</span> {next.data.title}</a></li>}
+        {!previous && !next && <li><a href={href(paths.standard)}>The 7 points every article has to pass</a></li>}
+      </ul>
+    </nav>
+  </article>
+</Base>

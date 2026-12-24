@@ -1,0 +1,8 @@
+---
+/** Replaces <a> in MDX, so root-relative links respect the base path. */
+import type { HTMLAttributes } from 'astro/types';
+import { href as resolve } from '../lib/url';
+type Props = HTMLAttributes<'a'>;
+const { href = '', ...rest } = Astro.props;
+---
+<a href={resolve(String(href))} {...rest}><slot /></a>

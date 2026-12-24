@@ -1,0 +1,27 @@
+---
+/** The numbered source list. Render it after everything that cites. */
+import type { Source } from '../lib/citations';
+interface Props { sources: Source[] }
+const { sources } = Astro.props;
+const marks = Astro.locals.citations?.marks;
+const letter = (i: number) => String.fromCharCode(97 + (i % 26));
+---
+<ol class="sources" role="list">
+  {sources.map((s, i) => {
+    const back = marks?.get(s.id) ?? [];
+    return (
+      <li id={`source-${i + 1}`}>
+        <span class="sources__n" aria-hidden="true">{i + 1}</span>
+        <div>
+          <cite>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}</cite>. {s.publisher}, {s.date}.
+          {s.note && <Fragment>{' '}{s.note}</Fragment>}
+          {back.length > 0 && (
+            <span class="sources__back">Cited at{' '}
+              {back.map((id, k) => <Fragment>{k > 0 && ', '}<a href={`#${id}`} aria-label={`Back to citation ${k + 1} of source ${i + 1}`}>{letter(k)}</a></Fragment>)}
+            </span>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>

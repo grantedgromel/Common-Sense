@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, paths } from '../lib/url';
+---
+<Base title="Page not found" description="There is no page at this address." noindex>
+  <header class="opening">
+    <h1 class="lockup sheet"><span class="lockup__t">There is no page at this address</span></h1>
+    <div class="sheet"><div class="col"><p class="dek">The articles are listed on <a href={href(paths.home)}>the front page</a>.</p></div></div>
+  </header>
+</Base>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Contents from '../components/Contents.astro';
+import { TEST } from '../lib/test';
+const sections = [
+  { id: 'the-test', title: 'The 7 points' },
+  { id: 'not-here', title: 'What is not published here' },
+  { id: 'method', title: 'Method' },
+  { id: 'labels', title: 'Facts, estimates and judgments' },
+  { id: 'corrections', title: 'Corrections' },
+  { id: 'removal', title: 'Removal' },
+];
+---
+<Base title="The test" description="How a subject is admitted to Common Sense, how its figures are handled, and how it is removed.">
+  <header class="opening">
+    <h1 class="lockup sheet"><span class="lockup__t">A subject must pass 7 points to be published here</span></h1>
+    <div class="sheet"><div class="col">
+      <p class="dek">If Republicans or Democrats could claim an article as their own, it has failed. The points below are how we check before you do.</p>
+    </div></div>
+  </header>
+
+  <div class="sheet sheet--body">
+    <Contents sections={sections} />
+    <div class="prose">
+      <h2 id="the-test">The 7 points</h2>
+      <p>All 7 are required. When the evidence for a point is weak, the article says so in its scorecard, and a point that is only partly met is recorded as partly met.</p>
+      <ol class="standard" role="list">
+        {TEST.map((p, i) => (
+          <li>
+            <span class="standard__n" aria-hidden="true">{i + 1}</span>
+            <h3>{p.name}</h3>
+            <p>{p.check}</p>
+          </li>
+        ))}
+      </ol>
+
+      <h2 id="not-here">What is not published here</h2>
+      <p>Questions about values. Many of the largest arguments in American politics are about what the country should want, and no table of figures settles them. Those arguments are legitimate, and this is not the place for them.</p>
+      <p>We also leave out subjects where the evidence is good but 1 party has made opposition a cause, subjects that have never been tried anywhere, and subjects where the only available numbers come from people who are paid to want the answer.</p>
+
+      <h2 id="method">Method</h2>
+      <p>Sources are ranked. Primary law comes first: the Constitution, the Statutes at Large, the U.S. Code, executive orders, treaties and court opinions. Then come official statistics, reports from GAO, CBO, CRS, NIST, the National Academies and inspectors general, and peer-reviewed research. Press reports can show that something was said or done on a date. They do not prove that it was true.</p>
+      <p>A claim goes into an article only after we have opened the source and read it. A search result or a quotation of a quotation is a lead, and it stays out until the original has been found.</p>
+      <p>Every figure carries its unit, its period and its source. Every chart prints its source beneath the plot and offers its data as a table. Bars start at 0. When a line chart does not, its subtitle says so. The datasets are in the site’s repository, so you can check our arithmetic.</p>
+      <p>When 2 good sources disagree, the article gives both, says which one it uses and says why.</p>
+
+      <h2 id="labels">Facts, estimates and judgments</h2>
+      <p>The 3 are kept apart. A fact has a source you can open. An estimate names who made it and when. A judgment is ours, and it is written as “we think” or “in our judgment” so that you can discount it.</p>
+      <p>When a named official acted, the article gives the name, the party and the year, and moves on. In charts, parties are labeled in words and drawn in neutral ink.</p>
+
+      <h2 id="corrections">Corrections</h2>
+      <p>An error of fact is corrected in the text, and the article records what changed and when. A correction that alters a verdict in the scorecard is stated at the top of the article.</p>
+
+      <h2 id="removal">Removal</h2>
+      <p>A subject can stop qualifying. If it becomes a partisan wedge, the article says so at the top and the subject is reviewed against the 7 points again. If it no longer passes, it leaves the roll of articles. Its page stays up with the reason, because the record is the point.</p>
+    </div>
+  </div>
+</Base>

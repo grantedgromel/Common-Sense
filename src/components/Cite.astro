@@ -1,0 +1,20 @@
+---
+/**
+ * A source mark: <Cite s="fr-1959" /> or <Cite s="fr-1959, hb44" />.
+ * Links to the numbered source list, which links back. On wide screens the short
+ * form also sits in the margin. Add a child to print your own margin text, for
+ * example a page number. `plain` leaves the margin empty.
+ */
+import { parseIds, type Source } from '../lib/citations';
+interface Props { s: string; plain?: boolean }
+const { s, plain } = Astro.props;
+const registry = Astro.locals.citations;
+const cites = registry ? parseIds(s).map((id) => registry.cite(id, Astro.url.pathname)) : [];
+const short = (x: Source) => x.short ?? `${x.publisher}, ${x.date}`;
+const custom = Astro.slots.has('default');
+---
+{cites.map(({ n, markId, source }, i) => (
+  <Fragment><sup class="cite"><a id={markId} href={`#source-${n}`} aria-label={`Source ${n}: ${source.title}`}>{n}</a></sup>{!plain && (
+    <span class="margin-cite" aria-hidden="true"><span class="margin-cite__n">{n}</span>{custom && i === 0 ? <slot /> : <Fragment>{short(source)}</Fragment>}</span>
+  )}</Fragment>
+))}

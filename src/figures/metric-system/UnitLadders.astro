@@ -1,0 +1,28 @@
+---
+/** Article I signature figure. Every factor is exact by definition. */
+import UnitLadder from '../../components/charts/UnitLadder.astro';
+interface Props { cite?: string }
+---
+<UnitLadder
+  id="unit-ladders"
+  title="Customary units climb by 8 different numbers, metric units by powers of 10"
+  subtitle="Size of each unit relative to the smallest shown on its ladder, log scale. The number on each step is the factor between 2 units"
+  source="NIST Handbook 44 (2026), Appendix C"
+  cite={Astro.props.cite}
+  note="Avoirdupois weight, U.S. liquid volume and the short ton. All factors are exact by definition."
+  alt="Three pairs of ladders. The metric rungs all land on powers of 10. The customary rungs step by 12, 3 and 1,760 for length, 16 and 2,000 for weight, and 3, 2, 8, 2, 2 and 4 for volume."
+  groups={[
+    { name: 'Length', ladders: [
+      { name: 'Customary', units: ['inch', 'foot', 'yard', 'mile'], factors: [12, 3, 1760], focus: true },
+      { name: 'Metric', units: ['mm', 'cm', 'meter', 'kilometer'], factors: [10, 100, 1000] },
+    ] },
+    { name: 'Weight', ladders: [
+      { name: 'Customary', units: ['ounce', 'pound', 'ton'], factors: [16, 2000], focus: true },
+      { name: 'Metric', units: ['gram', 'kilogram', 'metric ton'], factors: [1000, 1000] },
+    ] },
+    { name: 'Volume', ladders: [
+      { name: 'Customary', units: ['tsp', 'tbsp', 'fl oz', 'cup', 'pint', 'quart', 'gallon'], factors: [3, 2, 8, 2, 2, 4], focus: true },
+      { name: 'Metric', units: ['mL', 'liter'], factors: [1000] },
+    ] },
+  ]}
+/>

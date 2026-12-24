@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Status from '../components/Status.astro';
+import { allArticles, articleName } from '../lib/articles';
+import { href, paths } from '../lib/url';
+import { TEST } from '../lib/test';
+import { signature } from '../figures';
+
+const articles = await allArticles();
+// The newest article leads with its figure. The rest follow, newest first, as a plain roll.
+const [lead, ...rest] = [...articles].reverse();
+const Figure = lead && signature[lead.id];
+const description = 'A collection of public questions that the evidence has settled and the law has not.';
+---
+<Base title="Common Sense" description={description} home>
+  <div class="sheet preamble">
+    <p>
+      Some public questions are settled. The evidence is in, the cost is known, Republicans and Democrats have both put their names to the answer, and it has worked where it was tried.
+      Each article here takes 1 of them, sets out the record, the numbers and the strongest objection, and asks what is left to argue about.
+    </p>
+  </div>
+
+  <section id="articles" aria-label="Articles">
+    {lead && (
+      <article class="entry entry--lead">
+        <h2 class="lockup sheet">
+          <span class="lockup__n">{articleName(lead)}<span class="lockup__stop">.</span></span>{' '}
+          <a class="lockup__t" href={href(paths.article(lead.id))}>{lead.data.title}</a>
+        </h2>
+        <div class="sheet"><div class="col">
+          <p class="dek">{lead.data.dek}</p>
+          <Status article={lead} />
+          {Figure && <Figure />}
+          <p class="onward"><a href={href(paths.article(lead.id))}>Read {articleName(lead)}, {lead.data.subject.toLowerCase()}</a></p>
+        </div></div>
+      </article>
+    )}
+    {rest.length > 0 && (
+      <ol class="roll" role="list" reversed>
+        {rest.map((a) => (
+          <li class="entry">
+            <h2 class="lockup lockup--roll sheet">
+              <span class="lockup__n">{articleName(a)}<span class="lockup__stop">.</span></span>{' '}
+              <a class="lockup__t" href={href(paths.article(a.id))}>{a.data.title}</a>
+            </h2>
+            <div class="sheet"><div class="col"><p class="roll__dek">{a.data.dek}</p>{a.data.status === 'draft' && <Status article={a} />}</div></div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <section class="sheet brief" aria-labelledby="brief-title">
+    <h2 class="brief__title" id="brief-title">The test</h2>
+    <div class="col">
+      <p class="brief__lead">A subject is admitted only if it passes all 7 points. Every article ends with a verdict on each one.</p>
+      <ol class="points" role="list">
+        {TEST.map((p, i) => <li><span class="points__n" aria-hidden="true">{i + 1}</span><span>{p.name}</span></li>)}
+      </ol>
+      <p class="onward"><a href={href(paths.standard)}>Read the full standard</a></p>
+    </div>
+  </section>
+</Base>

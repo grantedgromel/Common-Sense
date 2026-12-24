@@ -1,0 +1,60 @@
+---
+number: 1
+title: The inch has been exactly 25.4 millimeters since 1959
+dek: The pound is 0.45359237 of a kilogram, also exactly. The United States keeps its measures in metric and reads them in something else. Congress has the power to end the translation.
+subject: Weights and measures
+authority:
+  citation: U.S. Const. art. I, § 8, cl. 5
+  stem: The Congress shall have Power
+  quote: To coin Money, regulate the Value thereof, and of foreign Coin, and fix the Standard of Weights and Measures
+  url: https://www.archives.gov/founding-docs/constitution-transcript
+status: draft
+# TODO(article): set `published` and `status: published` when the scorecard is complete.
+scorecard: []
+sources:
+  - id: fr-1959
+    title: Refinement of Values for the Yard and the Pound
+    publisher: National Bureau of Standards, Federal Register Doc. 59-5442
+    date: effective July 1, 1959
+    url: https://www.ngs.noaa.gov/PUBS_LIB/FedRegister/FRdoc59-5442.pdf
+    short: National Bureau of Standards, 1959
+  - id: hb44-c
+    title: Handbook 44, Appendix C, General Tables of Units of Measurement
+    publisher: National Institute of Standards and Technology
+    date: 2026 edition
+    url: https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+    short: NIST Handbook 44, App. C, 2026
+---
+import Cite from '../../components/Cite.astro';
+import Note from '../../components/Note.astro';
+import UnitLadders from '../../figures/metric-system/UnitLadders.astro';
+
+{/*
+  Shell for Article I. Only claims that are exact by legal definition are written here.
+  Write each section as `## Heading`: the section number and the contents list are generated.
+  The test and the sources render themselves from the frontmatter.
+*/}
+
+{/* TODO(article): the opening. No heading. Leads with the number or the fact. */}
+
+An inch is 25.4 millimeters. That is the definition, with no rounding in it.<Cite s="fr-1959" />
+
+<Note>1 yard is 0.9144 meter, so 1 inch is 0.9144 / 36 = 0.0254 meter.</Note>
+
+Since July 1, 1959, the yard has been 0.9144 meter and the pound has been 0.45359237 kilogram, and the other customary lengths and weights have been multiples or fractions of those 2 numbers.<Cite s="fr-1959">Doc. 59-5442: "exact equivalents and appropriate multiples and submultiples"</Cite> Land surveying was the exception: it was left on the foot of 1893.
+
+{/* TODO(article): section 1, the evidence. 5 to 8 figures, each with a source line. The heading below is a working one. */}
+
+## Customary units take 8 different steps
+
+There are 12 inches in a foot, 3 feet in a yard and 1,760 yards in a mile. Weight has its own steps, 16 and 2,000. Volume, from the teaspoon to the gallon, goes 3, 2, 8, 2, 2, 4.<Cite s="hb44-c" /> The metric ladder uses 10, 100 and 1,000.
+
+<UnitLadders cite="hb44-c" />
+
+{/* TODO(article): section 2, the objections. The strongest case against, at full strength, then the answer or the concession. */}
+
+{/* TODO(article): section 3, why it is not law. Who decided what, when, with name, party and year. */}
+
+{/* TODO(article): section 4, the fix. Statutory text in plain terms, who holds the power, precedent, cost, timetable. */}
+
+{/* TODO(article): the test. Fill `scorecard` in the frontmatter, 7 rows. */}

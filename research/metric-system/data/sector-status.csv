@@ -1,0 +1,27 @@
+sector,status,detail,since,source_url
+Legal definition of the foot and pound,metric,Customary units are defined as exact fractions of metric units,1893,https://www.govinfo.gov/content/pkg/GOVPUB-C13-e4ebfdc3446aa55ca5b94ddf1ce10956/pdf/GOVPUB-C13-e4ebfdc3446aa55ca5b94ddf1ce10956.pdf
+Pharmacy: prescription oral liquids,metric,FDA-hosted professional call to action: mL as the only dosing unit; USP requires metric markings on packaged dosing devices,,https://www.fda.gov/media/88498/download
+Pediatric liquid dosing guidance,metric,"American Academy of Pediatrics recommends mL-only dosing (recommendation, not law)",2015,https://psnet.ahrq.gov/issue/metric-units-and-preferred-dosing-orally-administered-liquid-medications
+Science and medicine,metric,"NIST (1997, since withdrawn as out of date): metric used almost exclusively",,https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nistlettercircular1136r1997.pdf
+Wine containers,metric,Metric sizes mandatory,1979-01-01,https://www.govinfo.gov/content/pkg/FR-2019-07-01/html/2019-13768.htm
+Distilled spirits containers,metric,Metric sizes mandatory,1980-01-01,https://www.govinfo.gov/content/pkg/FR-2019-07-01/html/2019-13767.htm
+Soft drinks,dual,Large bottles sold in liters; cans in fluid ounces,1970 (first 2-liter bottle; secondary source),https://www.wral.com/why-america-wont-go-metric/20326895/
+Packaged consumer goods labels,dual,Both systems required by federal law; metric-only prohibited for goods under the FPLA,1994-02-14,https://www.law.cornell.edu/uscode/text/15/1453
+Nutrition Facts serving sizes,dual,Household measure plus grams or milliliters,,https://www.law.cornell.edu/cfr/text/21/101.9
+Automobile manufacturing,metric,GM converted from 1973 on; no source found for an industry-wide completion date,1973,https://www.nist.gov/node/1709826
+Army land navigation,metric,Map-reading manual works in meters,,https://armyrotc.mst.edu/media/academic/armyrotc/documents/manualsadpadrpfmetc/TC%203-25.26.pdf
+Defense aerospace procurement,dual,NASA inspector general: DoD has not fully embraced metric as its manufacturing standard,2010 (as of),https://www.oversight.gov/sites/default/files/oig-reports/IG-10-011.pdf
+NASA,dual,Policy requires metric; programs obtain exceptions,2007 (policy version reviewed),https://www.oversight.gov/sites/default/files/oig-reports/IG-10-011.pdf
+Federal procurement,dual,"Metric is the required default, with broad exceptions for cost and practicality",1988,https://www.acquisition.gov/far/11.002
+Federal construction,dual,Hard-metric block and lighting may be required only if cost tests are met,1996-10-11,https://www.govinfo.gov/content/pkg/COMPS-1851/pdf/COMPS-1851.pdf
+Highway signs,customary,Metric units and signs removed from the federal sign manual,2010-01-15,https://www.govinfo.gov/content/pkg/FR-2009-12-16/pdf/E9-28322.pdf
+"Interstate 19, Arizona",dual,"Distances in kilometers, speed limits in miles per hour",about 1980,https://www.kjzz.org/2019-04-05/content-853046-untold-arizona-how-arizonas-metric-highway-nearly-lost-its-unique-status
+Highway design,customary,Metric optional for states,1998,https://www.govinfo.gov/content/pkg/FR-1999-06-24/html/99-16027.htm
+Public weather reports,customary,Fahrenheit and miles per hour; METAR temperatures are in Celsius,1996-07 (METAR; secondary source),https://www.weather.gov/asos/InformationReporting.html
+Retail fuel,customary,Sold by the gallon; NIST says state and local law allows pumps calibrated in SI,,https://www.nist.gov/packaging-and-labeling
+Aviation altitude,customary,"Feet are the most widely used unit internationally, permitted by ICAO Annex 5 as a non-SI alternative",,https://www.skybrary.aero/articles/metric-altitude-reference
+College track and field,metric,NCAA outdoor championships metric from 1976; the indoor mile remains,1976,https://en.wikipedia.org/wiki/1500_meters_at_the_NCAA_Division_I_Outdoor_Track_and_Field_Championships
+Surveying,customary,Survey foot retired; the international foot remains in use,2022-12-31,https://www.nist.gov/pml/us-surveyfoot
+School mathematics,dual,Common Core grades 4 and 5 require both systems,,https://www2.cde.ca.gov/cacs/id/web/388
+Home cooking,customary,"Cups, spoons and ounces; NIST publishes metric equivalents",,https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies
+Everyday speech,customary,8 percent would give height in metric; 9 percent would give temperature in Celsius,2022-06 (as of),https://d3nkl3psvxxpe9.cloudfront.net/documents/tabs_Measurements_20220601.pdf

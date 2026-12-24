@@ -1,0 +1,11 @@
+---
+interface Props { sections: { id: string; title: string }[] }
+const { sections } = Astro.props;
+---
+<nav class="contents" aria-label="Contents" data-contents>
+  <ol role="list">
+    {sections.map((s, i) => (
+      <li><a href={`#${s.id}`}><span class="contents__n">§&nbsp;{i + 1}</span>{' '}<span>{s.title}</span></a></li>
+    ))}
+  </ol>
+</nav>

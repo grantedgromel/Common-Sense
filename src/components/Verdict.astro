@@ -1,0 +1,15 @@
+---
+/** A verdict in words, with a drawn mark: full, half or empty. */
+import type { Verdict } from '../lib/test';
+interface Props { value: Verdict }
+const { value } = Astro.props;
+const words = { met: 'Met', partly: 'Partly met', 'not met': 'Not met' } as const;
+---
+<span class="verdict">
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="10.5" height="10.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    {value === 'met' && <rect x="0.75" y="0.75" width="10.5" height="10.5" fill="currentColor" />}
+    {value === 'partly' && <path d="M0.75 11.25V0.75L11.25 11.25Z" fill="currentColor" />}
+  </svg>
+  {words[value]}
+</span>
