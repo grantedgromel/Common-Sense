@@ -2,7 +2,7 @@
   "name": "common-sense",
   "private": true,
   "version": "0.1.0",
-  "description": "A maintainer's guide to the United States",
+  "description": "An editorial site that treats the United States as a codebase carrying technical debt",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

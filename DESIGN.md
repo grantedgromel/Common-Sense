@@ -38,17 +38,11 @@ typography:
     fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.018em"
-  entry:
-    fontFamily: "Common Sense Serif, Georgia, serif"
-    fontSize: "clamp(1.75rem, 1.43rem + 1.43vw, 2.5rem)"
-    fontWeight: 600
-    lineHeight: 1.14
-    letterSpacing: "-0.014em"
   preamble:
     fontFamily: "Common Sense Serif, Georgia, serif"
-    fontSize: "clamp(1.375rem, 1.16rem + 0.95vw, 1.875rem)"
+    fontSize: "clamp(1.1875rem, 1.04rem + 0.64vw, 1.5rem)"
     fontWeight: 400
-    lineHeight: 1.38
+    lineHeight: 1.42
     letterSpacing: "-0.006em"
   section:
     fontFamily: "Common Sense Serif, Georgia, serif"
@@ -79,6 +73,19 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "onum, pnum"
+  tile-title:
+    fontFamily: "Common Sense Serif, Georgia, serif"
+    fontSize: "1.375rem"
+    fontWeight: 600
+    lineHeight: 1.22
+    letterSpacing: "-0.008em"
+  figure:
+    fontFamily: "Fira Sans, Arial, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+    fontFeature: "lnum, pnum"
   aside:
     fontFamily: "Fira Sans, Arial, sans-serif"
     fontSize: "0.9375rem"
@@ -128,6 +135,16 @@ components:
   state:
     textColor: "{colors.ink-2}"
     typography: "{typography.aside}"
+  tile:
+    textColor: "{colors.ink}"
+    typography: "{typography.tile-title}"
+    padding: "18px 20px 16px"
+  tile-hover:
+    backgroundColor: "{colors.surface-2}"
+  filter-selected:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.ink}"
+    padding: "11px 14px"
   tooltip:
     backgroundColor: "{colors.surface-2}"
     textColor: "{colors.ink-2}"
@@ -144,11 +161,11 @@ components:
 
 A statute book numbers everything, hangs its marginal titles beside the text and keeps the text itself plain. Common Sense takes that structure and sets it with Night Desk's grammar: serif speaks, sans counts, figures are the hero, color is rationed, rules are hairlines, every chart tells 1 story under a small gilt tag.
 
-The publication is a maintainer's guide that treats the country as a codebase carrying technical debt. That idea lives in structure and words, in forms that law and engineering already share: a backlog, an item with a state and an age, a redline, a review checklist. The Constitutional idea lives in the frame: Roman numerals for articles, § for sections, a preamble, an enacting clause, marginalia. Neither one is a costume, and the reading column stays calm.
+The publication treats the country as a codebase carrying technical debt. That idea lives in structure and words, in forms that law and engineering already share: a backlog, an item with a state and an age, a redline, a review checklist. The Constitutional idea lives in the frame: § for sections, a preamble, an enacting clause, marginalia. Neither one is a costume, and the reading column stays calm.
 
 **Key Characteristics:**
-- 1 cream ground, no cards, no dark mode, no images.
-- Numbers and states hang in the left rail on wide screens. On narrow ones the number runs into the title, as "Article I." does in a statute.
+- 1 cream ground, no dark mode, no images. The dashboard is a board of ruled cells, not a set of cards.
+- An item is known by its subject and its headline. The subject hangs in the left rail on wide screens and runs into the title everywhere else, as a caption does in a statute. Items are never numbered.
 - Old-style figures wherever the serif speaks, tabular lining figures wherever the sans counts.
 - Source notes sit in the right margin beside the claim they support.
 
@@ -196,19 +213,20 @@ The serif is a renamed Latin subset of Adobe's variable font (weights 400 to 600
 
 ### Hierarchy
 - **Display** (600, 44 to 88px): the wordmark on the home page.
-- **Headline** (600, 34 to 56px): the title of an article or a page.
-- **Entry** (600, 28 to 40px): a headline in the backlog.
+- **Headline** (600, 34 to 56px): the title of a page.
 - **Section** (600, 26 to 34px): § headings and part titles in the rail.
-- **Preamble** (400, 22 to 30px): the home page statement.
+- **Tile title** (600, 19, 22 or 28px by the size of the backlog): fixed steps, not fluid. The subject is in regular slate.
+- **Preamble** (400, 19 to 24px): the home page statement.
 - **Title** (600, 20 to 24px): figure titles, subheads. In regular weight, the authority clause.
 - **Dek** (400 italic, 19 to 22px).
 - **Body** (400, 18 to 19px, 1.6): 640px measure, about 70 characters. **Body small** (16px): evidence, sources, contents, footer.
+- **Figure** (sans 400, 28px; 44px on a roomy tile): the key figure of an item.
 - **Aside** (15px), **UI** (14px), **Data** (13px), **Caption** (12px), **Label** (11px, 700, uppercase): sans.
 
 ### Named Rules
 **The Figures Rule.** Serif figures are old-style and proportional. Sans figures are lining, and tabular in columns.
-**The Uppercase Rule.** Uppercase appears only in the label style: the descriptor, table heads, the Draft tag. Marginal titles use true small caps.
-**The No Eyebrow Rule.** Nothing sits above a heading. A number hangs beside it or runs into it.
+**The Uppercase Rule.** Uppercase appears only in the label style: table heads, the Draft tag. Marginal titles use true small caps.
+**The No Eyebrow Rule.** Nothing sits above a heading. A section number or a subject hangs beside it or runs into it.
 
 ## Layout
 
@@ -219,6 +237,8 @@ Spacing is a 4px grid: tight inside a figure (4 to 16px), generous between parts
 Nothing is fixed to the top of the window. A bar in view covers the legends of tall figures, and the contents rail already says where the reader is.
 
 In print the rail, navigation, contents, disclosures, back links and footer go, figures are set at 84% so that the tallest fits 1 page with its title, and source addresses are written out.
+
+From 1200px the dashboard uses the full 1136px, rail included, on the same left edge as the wordmark.
 
 ## Elevation & Depth
 
@@ -231,16 +251,36 @@ Square. A 2px radius on the Draft tag, the tooltip and folded notes. Rules are 1
 ## Components
 
 ### Masthead
-Name in serif 600, descriptor in label style behind a hairline. On article pages the subject, in plain words, takes the descriptor's place. It scrolls away with the page.
+The name alone in serif 600, with the navigation on the same baseline at the far edge. The home page sets it at display size over an ink rule; on a phone the navigation drops to a line under it. Other pages set it at 20px over a hairline. No descriptor or tagline. It scrolls away with the page.
 
 ### Title lockup (`.lockup`)
-"Article I" in regular slate, the headline in semibold ink. 1 heading element, 2 layouts.
+The subject in regular slate, the headline in semibold ink. 1 heading element, 2 layouts.
 
-### Backlog (`.roll`)
-Open items first, then closed ones, newest first in each group, with the count in words. Number and state hang in the rail; headline, dek, publication line, link and figure sit in the column. The first item that has a signature figure (`src/figures/index.ts`) prints it in full. The others keep theirs behind "Show the figure", so 12 items are still a list.
+### Dashboard (`.backlog`, `.board`)
+A bar, a board and the terms. The bar holds the title, the state filter and the order menu. The filter's options carry the counts, so the summary of the backlog is also its control; it is styled radio buttons and `:has()`, and works without scripts. The order menu needs a script, appears only above 4 items, and moves the tiles in the document so that tab order follows.
+
+The board sets itself for the number of items:
+
+| Items | Class | Columns from 1200px | Tile |
+| --- | --- | --- | --- |
+| 1 to 4 | `board--roomy` | 2 | 28px title, dek, 44px figure |
+| 5 to 18 | `board--board` | 3 | 22px title, 28px figure |
+| 19 and up | `board--dense` | 3 | 19px title, 28px figure, less padding |
+
+2 columns from 720px, without the dek; 1 on a phone. Each tile draws its own hairline edges, so the board stays ruled under any filter, and a short last row ends where its tiles do.
+
+There is no summary chart. With 1 open item a chart of ages is ornament. Look at it again when 8 or more are open.
+
+### Tile (`Tile`)
+3 rows, shared across the board by subgrid, in the order a reader needs them:
+1. Subject and headline, as 1 run-in heading. It is the link, and its hit area is the whole tile.
+2. A band between hairlines. Left: the state, then its age ("51 years"), "Not recommended", or "Dates from 1975". Right: the 7 marks in the order of the 7 points, never sorted, over the tally in words. An item in research says "Not yet reviewed" there and draws no marks, because an empty square means not met.
+3. The key figure, which begins a sentence ("**300** mix-ups of pounds ..."), and its source.
+
+Hover fills the tile with Vellum and underlines the title; pressed darkens its edge to ink; focus is the 2px outline around the tile. The Draft tag shows only when some items are published and some are not; otherwise 1 line under the board says it for all.
 
 ### State (`State`)
-A bold clause and a plain one: "**Open since 1975**, when Congress began a voluntary changeover." or "**Closed after review.**" and the reason. The same ink, size and place for both. No pill, icon or color: a closed item is a completed review and not a failure.
+A bold clause and a plain one: "**Open since 1975**, when Congress began a voluntary changeover." or "**Closed after review.**" and the reason; or "**In research.**" and a line that says it has not been reviewed. The same ink, size and place for all 3, at the head of the item's page. No pill, icon or color: a closed item is a completed review and not a failure.
 
 ### Status (`Status`)
 Publication only, 1 step quieter than the state: the outlined Draft tag with its sentence, or the dates.
@@ -264,7 +304,7 @@ A scope paragraph when the verdicts cover less than the whole plan, a tally in w
 Tag, title that states the finding, subtitle with unit and period, legend, plot, source line, note, and "Show the data". No frame. Sources that differ by row are cited in the row or in the data table, not in a run on the source line.
 
 ### Disclosure (`.disclose`)
-A drawn arrow that turns, and an underlined label that does not change. The same for "Show the data", "Show the figure" and the contents.
+A drawn arrow that turns, and an underlined label that does not change. The same for "Show the data" and the contents.
 
 ### Table (`DataTable`)
 1 table for ledgers and for the data behind a chart. Below 480px of figure width it becomes a list of labeled entries if it has more than 4 columns, 4 with words in them, or cells with a second line. A plain grid of numbers stays a grid.
@@ -299,7 +339,7 @@ A drawn arrow that turns, and an underlined label that does not change. The same
 ## Do's and Don'ts
 
 ### Do:
-- **Do** hang numbers in the rail and let them run into the title when there is no rail.
+- **Do** hang the subject in the rail and let it run into the title when there is no rail.
 - **Do** write a figure title as a sentence that a reader could dispute.
 - **Do** label series directly and in text colors.
 - **Do** print the value beside a segment that is too small to hold it.
@@ -309,7 +349,7 @@ A drawn arrow that turns, and an underlined label that does not change. The same
 - **Don't** use parchment, paper grain, torn edges, blackletter, script faces, quills, eagles, flags, stars, stripes, seals, scrolls, domes or founders.
 - **Don't** use terminal windows, command lines, version-control output, monospace type, syntax colors, editor chrome or glitch effects. If a device needs explaining, it is the wrong device.
 - **Don't** set red against blue.
-- **Don't** put a label above a heading, content in cards, or a big number over a small label.
+- **Don't** put a label above a heading, content in floating or rounded cards, or a big number over a small label. On a tile the number starts a sentence.
 - **Don't** use the tag color for text.
 - **Don't** add a logo, mark or monogram to the wordmark.
 
@@ -317,5 +357,6 @@ A drawn arrow that turns, and an underlined label that does not change. The same
 
 `npx impeccable detect` on source leaves 4 advisories, all intentional: the 3 metric-adjusted fallback font names in `fonts.css`, and the white page in `print.css`. On the served pages:
 - `cream-palette`: the owner pinned the cream ground.
+- The dashboard has no other finding at 1440 or 390px, with 2, 10 or 30 tiles.
 - `text-overflow` on article paragraphs: that is the marginal citation, which hangs 240px outside its paragraph and inside the 880px field.
 - On the specimen page at 390px, `tight-leading` and `straggler`: type samples, set to show the face.

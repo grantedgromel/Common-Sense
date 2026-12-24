@@ -1,4 +1,5 @@
 .opening { padding-top: clamp(32px, 5vw, 72px); }
+.opening .dek, .opening .state, .opening .status { margin-top: var(--space-4); }
 
 /* The clause that gives a legislature the power to act. */
 .authority { margin-top: clamp(36px, 4.5vw, 60px); align-items: baseline; }
@@ -107,4 +108,4 @@
 .turn li { border-top: 1px solid var(--hairline); }
 .turn a { display: block; padding-block: var(--space-4); font-size: var(--text-title); line-height: 1.3; color: var(--ink); text-decoration-color: transparent; }
 .turn a:hover { text-decoration-color: var(--accent); }
-.turn__n { color: var(--ink-2); }
+.turn__s { color: var(--ink-2); }

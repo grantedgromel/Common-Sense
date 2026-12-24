@@ -4,7 +4,7 @@
  *     attributes a reader can hear or see, or JSON carried in data attributes;
  *   - a straight quotation mark or apostrophe in rendered text;
  *   - a political party named or alluded to, in text, a title or a description;
- *   - an internal link, asset or #anchor that does not resolve;
+ *   - an internal link, asset, redirect or #anchor that does not resolve;
  *   - a request to another origin (scripts, styles, images, fonts, frames).
  * Run after a build: node scripts/check-copy.mjs [dist]
  */
@@ -55,6 +55,8 @@ for (const [page, source] of html) {
     }
     if (hash && html.has(target) && !html.get(target).includes(`id="${decodeURIComponent(hash)}"`)) problems.push(`${name}: no #${hash} in ${relative(root, target)}`);
   }
+  const moved = /<meta http-equiv="refresh" content="\d+;\s*url=([^"#?]+)/i.exec(source)?.[1];
+  if (moved && !(moved.startsWith(`${base}/`) && existsSync(join(root, moved.slice(base.length), 'index.html')))) problems.push(`${name}: redirects to "${moved}", which is not here`);
   const ids = [...doc.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of new Set(ids.filter((v, i) => ids.indexOf(v) !== i))) problems.push(`${name}: duplicate id "${id}"`);
 }

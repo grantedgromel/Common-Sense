@@ -14,5 +14,5 @@ export const paths = {
   home: '/',
   backlog: '/#backlog',
   review: '/review/',
-  article: (slug: string) => `/articles/${slug}/`,
+  item: (slug: string) => `/items/${slug}/`,
 };

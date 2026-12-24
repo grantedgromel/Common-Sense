@@ -1,5 +1,5 @@
 /**
- * Article I data. Every plotted number is read from `research/metric-system/data/`
+ * Metric data. Every plotted number is read from `research/metric-system/data/`
  * at build time. Wording for labels is written in the figures; values are not.
  * Each lookup stops the build when its row is missing, so a figure cannot drift
  * from the file in silence.
@@ -15,7 +15,7 @@ import timelineCsv from '../../../research/metric-system/data/article-1-log.csv?
 type Row = Record<string, string>;
 const one = (rows: Row[], test: (r: Row) => boolean, what: string): Row => {
   const found = rows.filter(test);
-  if (found.length !== 1) throw new Error(`Article I data: expected 1 row for ${what}, found ${found.length}`);
+  if (found.length !== 1) throw new Error(`Metric data: expected 1 row for ${what}, found ${found.length}`);
   return found[0]!;
 };
 
@@ -23,7 +23,7 @@ const one = (rows: Row[], test: (r: Row) => boolean, what: string): Row => {
 const ladderRows = parseCsv(laddersCsv);
 export function ladder(system: 'US customary' | 'metric', quantity: string, skip: string[] = []) {
   const rows = ladderRows.filter((r) => r.system!.startsWith(system) && r.quantity === quantity && r.factor);
-  if (!rows.length) throw new Error(`Article I data: no ladder for ${system}, ${quantity}`);
+  if (!rows.length) throw new Error(`Metric data: no ladder for ${system}, ${quantity}`);
   const factors: number[] = [];
   let carry = 1;
   for (const r of rows) {
@@ -40,7 +40,7 @@ export const fullCustomary = { steps: fullFactors.length, multipliers: new Set(f
 /** The log. Dates place the marks; `when` is what the reader sees. */
 export const log = parseCsv(timelineCsv).map((r) => {
   const [y, m = '7', d = '1'] = r.date!.split('-');
-  if (r.side !== 'toward' && r.side !== 'away') throw new Error(`Article I data: ${r.date} has no side`);
+  if (r.side !== 'toward' && r.side !== 'away') throw new Error(`Metric data: ${r.date} has no side`);
   return { at: Number(y) + (Number(m) - 1) / 12 + (Number(d) - 1) / 365, when: r.when!, side: r.side as 'toward' | 'away', label: r.event!, detail: r.office!, cite: r.cite! };
 });
 

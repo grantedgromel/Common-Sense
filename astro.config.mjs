@@ -12,8 +12,12 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',
-  // The review page used to be called the standard.
-  redirects: { '/standard/': `${(process.env.BASE_PATH || '').replace(/\/+$/, '')}/review/` },
+  // Addresses that were once in use. Astro does not add the base path to a destination.
+  redirects: Object.fromEntries([
+    ['/standard/', '/review/'],
+    ['/articles/metric-system/', '/items/metric-system/'],
+    ['/articles/great-lakes-waterway/', '/items/great-lakes-waterway/'],
+  ].map(([from, to]) => [from, `${(process.env.BASE_PATH || '').replace(/\/+$/, '')}${to}`])),
   compressHTML: true,
   integrations: [mdx()],
   // `assets`, not the default `_astro`: some hosts reserve names that start with an underscore.

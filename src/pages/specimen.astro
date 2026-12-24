@@ -25,9 +25,10 @@ import Verdict from '../components/Verdict.astro';
 import { allArticles } from '../lib/articles';
 import { digits, percent } from '../lib/chart';
 
-// The figures of both articles cite their own article's sources.
-const pool = (await allArticles()).flatMap((a) => a.data.sources);
-if (new Set(pool.map((s) => s.id)).size !== pool.length) throw new Error('Specimen: 2 articles share a source id.');
+// The figures shown here cite the sources of the 2 items they come from.
+const shown = ['metric-system', 'great-lakes-waterway'];
+const pool = (await allArticles()).filter((a) => shown.includes(a.id)).flatMap((a) => a.data.sources);
+if (new Set(pool.map((s) => s.id)).size !== pool.length) throw new Error('Specimen: the 2 items share a source id.');
 
 const colors = [
   ['ground', 'Page and chart background'], ['surface-2', 'Insets, bands, tooltip'], ['ink', 'Titles, body, figures'],
@@ -40,7 +41,7 @@ const type = [
   ['--text-display', 600, 'normal', 'Display, 44 to 88px', 'Common Sense'],
   ['--text-headline', 600, 'normal', 'Headline, 34 to 56px', 'The inch is 25.4 millimeters'],
   ['--text-section', 600, 'normal', 'Section, 26 to 34px', '§ 1 The numbers in a ruler'],
-  ['--text-preamble', 400, 'normal', 'Preamble, 22 to 30px', 'The laws of the United States are kept in a book called the Code.'],
+  ['--text-preamble', 400, 'normal', 'Preamble, 19 to 24px', 'The laws of the United States are kept in a book called the Code.'],
   ['--text-title', 600, 'normal', 'Title, 20 to 24px', 'A gallon holds 256 tablespoons'],
   ['--text-dek', 400, 'italic', 'Dek, 19 to 22px', 'The pound is 0.45359237 of a kilogram, also exactly.'],
   ['--text-body', 400, 'normal', 'Body, 18 to 19px', 'Since July 1, 1959, the yard has been 0.9144 meter.'],

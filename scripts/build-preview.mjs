@@ -13,7 +13,7 @@ import { dirname, extname, join, relative, sep } from 'node:path';
 const from = 'dist';
 const root = 'dist-preview';
 const base = (process.env.BASE_PATH || '/').replace(/\/+$/, '');
-const SEARCH = 'Common Sense is an editorial site that treats United States law and infrastructure as a codebase carrying technical debt. Each article reviews 1 proposed fix against 7 points, with charts, a redline of the statute and numbered sources. It reads as a long-form article on a cream page in serif type, like a policy explainer or a data-journalism feature.';
+const SEARCH = 'Common Sense is an editorial site that treats United States law and infrastructure as a codebase carrying technical debt. The front page is a dashboard of ruled tiles on cream, 1 for each item, with its state, a key figure and its result on a 7-point review. Each tile opens a long-form page with charts, a redline of the statute and numbered sources.';
 
 if (!existsSync(join(from, 'index.html'))) { console.error(`No ${from}/index.html. Run the build first.`); process.exit(1); }
 rmSync(root, { recursive: true, force: true });

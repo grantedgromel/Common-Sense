@@ -1,0 +1,43 @@
+---
+/**
+ * 1 item on the dashboard: subject and headline; a band with its state and age on the left
+ * and the review on the right, as 7 marks in the order of the 7 points; then 1 key figure.
+ * The whole tile is 1 link, named by its heading. Tiles share row lines, so the bands and
+ * the figures of a row can be read across.
+ */
+import { count, tally, yearsOpen, type Article } from '../lib/articles';
+import { TEST } from '../lib/test';
+import { href, paths } from '../lib/url';
+interface Props { article: Article; /** Room for the dek: a backlog of 4 items or fewer. */ roomy?: boolean; /** Mark a draft. Left off when every item is one and the page says so. */ tag?: boolean }
+const { article, roomy, tag } = Astro.props;
+const { id, data } = article;
+const { disposition, open, key, scorecard } = data;
+const years = yearsOpen(article);
+const state = {
+  open: [open ? `Open since ${open.since}` : 'Open', years !== undefined && `${years} years`],
+  closed: ['Closed after review', 'Not recommended'],
+  research: ['In research', open && `Dates from ${open.since}`],
+}[disposition];
+const strip = scorecard.length > 0 && TEST.map((p) => scorecard.find((r) => r.point === p.key)?.verdict);
+const from = key?.sources.map((s) => data.sources.find((x) => x.id === s)!).map((s) => s.short ?? `${s.publisher}, ${s.date}`).join('; ');
+---
+<li class="tile" data-state={disposition} data-since={open?.since} data-subject={data.subject} data-met={count(article, 'met')} data-partly={count(article, 'partly')}>
+  <div class="tile__head">
+    <h3 class="tile__title">
+      <a href={href(paths.item(id))} aria-describedby={`state-${id}`}><span class="tile__subject">{data.subject}.</span> {data.title}</a>
+    </h3>
+    {roomy && <p class="tile__dek">{data.dek}</p>}
+  </div>
+  <div class="tile__band" id={`state-${id}`}>
+    <p><b>{state[0]}</b>{state[1] && <span>{state[1]}</span>}</p>
+    {strip
+      ? <p><span class="tile__strip" aria-hidden="true">{strip.map((v) => v && <span class={`vmark vmark--${v.replace(' ', '-')}`}></span>)}</span><span class="visually-hidden">Review: </span><span>{tally(article)}</span></p>
+      : <p><span>Not yet reviewed</span></p>}
+  </div>
+  <div class="tile__key">
+    {key && <Fragment>
+      <p class="tile__figure"><span class="tile__value">{key.value}</span>{' '}<span class="tile__label">{key.unit && <b>{key.unit}</b>} {key.label}</span></p>
+      <p class="tile__source"><span>{from}</span>{tag && data.status === 'draft' && <span class="status__tag">Draft</span>}</p>
+    </Fragment>}
+  </div>
+</li>

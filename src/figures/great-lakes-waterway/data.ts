@@ -1,5 +1,5 @@
 /**
- * Article II data. Every plotted number is read from `research/great-lakes-waterway/data/`
+ * Great Lakes data. Every plotted number is read from `research/great-lakes-waterway/data/`
  * at build time. The rules for what may be drawn are in README-article-2.md there.
  */
 import { parseCsv } from '../../lib/csv';
@@ -15,12 +15,12 @@ import vesselsCsv from '../../../research/great-lakes-waterway/data/vessels.csv?
 type Row = Record<string, string>;
 const one = (rows: Row[], test: (r: Row) => boolean, what: string): Row => {
   const found = rows.filter(test);
-  if (found.length !== 1) throw new Error(`Article II data: expected 1 row for ${what}, found ${found.length}`);
+  if (found.length !== 1) throw new Error(`Great Lakes data: expected 1 row for ${what}, found ${found.length}`);
   return found[0]!;
 };
 const num = (v: string | undefined, what: string) => {
   const n = Number(v);
-  if (!v || Number.isNaN(n)) throw new Error(`Article II data: no number for ${what}`);
+  if (!v || Number.isNaN(n)) throw new Error(`Great Lakes data: no number for ${what}`);
   return n;
 };
 
@@ -32,7 +32,7 @@ export const locks = parseCsv(locksCsv)
     width: num(r.chamber_width_ft, r.lock!), lift: num(r.lift_ft, r.lock!),
   }))
   .sort((a, b) => b.mile - a.mile);
-if (locks.length !== 9) throw new Error('Article II data: expected 9 locks');
+if (locks.length !== 9) throw new Error('Great Lakes data: expected 9 locks');
 
 const vessels = parseCsv(vesselsCsv);
 export const vessel = (start: string) => {
@@ -44,7 +44,7 @@ const tonnage = parseCsv(tonnageCsv);
 /** Millions, in the unit of the source, for a span of years with no gap, or for single years. */
 export const series = (system: string, from: number, to = from) => {
   const rows = tonnage.filter((r) => r.system === system && Number(r.year) >= from && Number(r.year) <= to);
-  if (rows.length !== to - from + 1) throw new Error(`Article II data: ${system} ${from}-${to} has a gap`);
+  if (rows.length !== to - from + 1) throw new Error(`Great Lakes data: ${system} ${from}-${to} has a gap`);
   return rows.map((r) => ({ x: Number(r.year), y: num(r.short_tons, system) / 1e6 }));
 };
 
@@ -59,7 +59,7 @@ export const costs = parseCsv(costsCsv).map((r) => ({
 }));
 
 const verdict = (v: string | undefined, what: string): Verdict => {
-  if (!VERDICTS.includes(v as Verdict)) throw new Error(`Article II data: bad verdict "${v}" for ${what}`);
+  if (!VERDICTS.includes(v as Verdict)) throw new Error(`Great Lakes data: bad verdict "${v}" for ${what}`);
   return v as Verdict;
 };
 export const candidates = parseCsv(candidatesCsv).map((r) => ({
@@ -68,4 +68,4 @@ export const candidates = parseCsv(candidatesCsv).map((r) => ({
 }));
 /** The ideas with no failed point. The article's text names them, so a change here must be a change there. */
 export const survivors = candidates.filter((c) => !Object.values(c.verdicts).includes('not met'));
-if (candidates.length !== 11 || survivors.map((c) => c.letter).join('') !== 'AEFK') throw new Error('Article II data: the ideas that survive have changed. Rewrite the end of "11 ideas, tested" to match');
+if (candidates.length !== 11 || survivors.map((c) => c.letter).join('') !== 'AEFK') throw new Error('Great Lakes data: the ideas that survive have changed. Rewrite the end of "11 ideas, tested" to match');

@@ -1,7 +1,7 @@
 ---
 /**
- * Where an item stands in the backlog, in words. A closed item is a completed review,
- * so it is set in the same ink as an open one.
+ * Where the item stands, in words, at the head of its page. Every state is set in
+ * the same ink: a closed item is a completed review, and one in research is not a verdict.
  */
 import type { Article } from '../lib/articles';
 interface Props { article: Article; /** Link a closed item to its scorecard on the same page. */ link?: boolean }
@@ -9,7 +9,9 @@ const { article, link } = Astro.props;
 const { disposition, open, closed, scorecard } = article.data;
 ---
 <p class="state">
-  {disposition === 'closed'
+  {disposition === 'research'
+    ? <Fragment><b>In research.</b> This item has not been reviewed. The page sets out what we have read so far, and it recommends nothing.{open && ` The defect dates from ${open.since}, ${open.event}.`}</Fragment>
+    : disposition === 'closed'
     ? <Fragment><b>Closed after review.</b> {closed!.reason}{link && scorecard.length > 0 && <Fragment>{' '}<a href="#the-review">See the review</a></Fragment>}</Fragment>
     : open
       ? <Fragment><b>Open since {open.since}</b>, {open.event}.</Fragment>

@@ -8,8 +8,6 @@ An editorial website named **Common Sense**. It treats the United States (its la
 
 The law of the United States is literally called the Code. Acts of Congress are commits. Amendments are patches, and legislative drafting already writes them as redlines. Agencies are maintainers. That is the conceit, and it is used because it is clarifying, not because it is cute.
 
-Working descriptor under the wordmark: **A maintainer's guide to the United States.**
-
 The reaction every article must produce in an educated American taxpayer: "Why is this not already fixed?"
 
 Each article takes 1 item of debt: a decision that made sense once and now costs more to keep than to fix. It is pure optimization. The question is never who is right; it is whether the system would run better, at what cost, and how to ship the change safely.
@@ -41,7 +39,7 @@ Verdicts are `met`, `partly` or `not met`, each with evidence and sources. An ho
 
 ## Article anatomy (every article)
 
-Articles keep Roman numerals (Article I, Article II) and numbered sections (§ 1, § 2): the form of the founding document, the vocabulary of a code review. Section names below are the working set; use the plain engineering word where it maps exactly and ordinary English where it does not.
+The home page is a dashboard: each item is a tile that links to its own page. Items are not numbered; an item is identified by its subject and its headline. Sections inside a page keep their numbers (§ 1, § 2) as wayfinding. Section names below are the working set; use the plain engineering word where it maps exactly and ordinary English where it does not.
 
 1. **Headline and dek.** The headline states the defect or the surprising fact. The dek carries the fix.
 2. **The opening.** Leads with the number or the fact, never with setup.
@@ -84,5 +82,6 @@ A senior engineer's review of someone else's old code: exact, unsentimental, res
 
 ## Subjects in hand
 
-- **Article I: weights and measures.** The United States runs 2 systems of units. Brief: `article-1-brief.md`.
-- **Article II: the Great Lakes and the rivers.** Proposed by the owner as a trade fix. In research; the premise has to be established first (see the research brief).
+- **Weights and measures** (open). The United States runs 2 systems of units. Brief: `article-1-brief.md`.
+- **Inland waterways** (closed after review). The Great Lakes already reach the Mississippi. Brief: `article-2-brief.md`.
+- **Items in research.** 14 candidates with sourced facts and no verdict yet. Briefs: `candidate-research-brief.md`, `research-items-brief.md`.

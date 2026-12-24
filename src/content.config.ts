@@ -25,18 +25,24 @@ const articles = defineCollection({
   loader: glob({ base: './src/content/articles', pattern: '**/*.mdx' }),
   schema: z
     .object({
-      number: z.number().int().positive(),
       title: z.string(),
       dek: z.string(),
+      /** What the item is called. It hangs beside the title, and runs into it on a tile. */
       subject: z.string().max(40),
-      authority: z.object({ citation: z.string(), /** Words the clause hangs from, set in lighter ink above it. */ stem: z.string().optional(), quote: z.string(), url: z.url().optional() }),
-      /** When the debt was opened: the year, and what happened in it. Shown in the status line. */
+      /** The clause that gives a legislature the power to act. Optional only while an item is in research. */
+      authority: z.object({ citation: z.string(), /** Words the clause hangs from, set in lighter ink above it. */ stem: z.string().optional(), quote: z.string(), url: z.url().optional() }).optional(),
+      /**
+       * The 1 figure on the item's tile. It reads as a phrase: value, unit, label ("300 mix-ups of pounds
+       * and kilograms, reported by ..."). The value has to appear in the text of the page.
+       */
+      key: z.object({ value: z.string().max(9), unit: z.string().max(24).optional(), label: z.string().max(140), sources: z.array(z.string()).min(1) }).optional(),
+      /** When the debt was opened: the year, and what happened in it. On an item in research, when the defect dates from. */
       open: z.object({ since: z.number().int(), event: z.string() }).optional(),
       /** How the sources were chosen and what could not be established. Printed above the source list. */
       method: z.array(z.string()).default([]),
-      /** Where the item stands in the backlog. Separate from `status`, which is about the page. */
-      disposition: z.enum(['open', 'closed']).default('open'),
-      /** Why a closed item is closed, in 1 sentence. Printed at the top of the page and in the backlog. */
+      /** Where the item stands. Separate from `status`, which is about the page. */
+      disposition: z.enum(['open', 'closed', 'research']).default('open'),
+      /** Why a closed item is closed, in 1 sentence. Printed at the top of the page. */
       closed: z.object({ reason: z.string() }).optional(),
       /** Publication state. */
       status: z.enum(['draft', 'published']),
@@ -57,16 +63,23 @@ const articles = defineCollection({
       for (const row of a.scorecard) {
         for (const id of row.sources) if (!ids.has(id)) issue('scorecard', `Unknown source "${id}"`);
       }
+      for (const id of a.key?.sources ?? []) if (!ids.has(id)) issue('key', `Unknown source "${id}"`);
+      if (a.disposition === 'research') {
+        if (a.scorecard.length || a.scope) issue('scorecard', 'An item in research has no verdicts. Mark it open or closed once it has been reviewed');
+        if (!a.sources.length) issue('sources', 'An item in research needs its sources');
+      } else if (!a.authority) issue('authority', 'A reviewed item states its authority');
+      if (!a.key && (a.disposition === 'research' || a.status === 'published')) issue('key', 'The tile needs a key figure');
       if (a.disposition === 'closed' && !a.closed) issue('closed', 'A closed item needs a reason');
-      if (a.disposition === 'open' && a.closed) issue('disposition', 'An item with a closing reason must be marked closed');
+      if (a.disposition !== 'closed' && a.closed) issue('disposition', 'An item with a closing reason must be marked closed');
       if (a.status === 'published') {
         const failed = a.scorecard.some((r) => r.verdict === 'not met');
         if (failed && a.disposition === 'open') issue('disposition', 'A proposal with a point that is not met is closed, not recommended');
         if (!failed && a.disposition === 'closed') issue('disposition', 'A closed item needs at least 1 point that is not met');
-        if (!a.published) issue('published', 'A published article needs a publication date');
+        if (!a.published) issue('published', 'A published item needs a publication date');
+        if (a.disposition === 'research') return;
         const seen = a.scorecard.map((r) => r.point);
         if (seen.length !== TEST_KEYS.length || new Set(seen).size !== TEST_KEYS.length)
-          issue('scorecard', 'A published article needs a verdict on each of the 7 points, once');
+          issue('scorecard', 'A published item needs a verdict on each of the 7 points, once');
       }
     }),
 });

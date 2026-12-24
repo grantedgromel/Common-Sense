@@ -18,30 +18,31 @@ An educated American taxpayer, reading on a phone or a laptop (inferred), who ha
 
 ## Product Purpose
 
-Common Sense is a maintainer's guide to the United States. It treats the country's law, infrastructure, public systems and economy as 1 very large, very old codebase that is still in production. Each article takes 1 item of technical debt, a decision that made sense once and now costs more to keep than to fix, measures it, writes the patch and plans the migration. Success is a reader finishing an article and asking why this is not already fixed.
+Common Sense treats the country's law, infrastructure, public systems and economy as 1 very large, very old codebase that is still in production. Each item is 1 piece of technical debt, a decision that made sense once and now costs more to keep than to fix, measures it, writes the patch and plans the migration. Success is a reader finishing a page and asking why this is not already fixed.
 
 ## Positioning
 
-Every proposal goes through the same published 7-point review, and every article prints its verdict on each point, including the ones it meets only partly. Popular proposals that do not pass are published too, closed, with the reason.
+Every proposal goes through the same published 7-point review, and every reviewed item prints its verdict on each point, including the ones it meets only partly. Popular proposals that do not pass are published too, closed, with the reason.
 
 ## Operating Context
 
-- The home page is the backlog. An item is **open** (since a year, and what happened in it) or **closed** (with the reason). A closed item is a completed review: at least 1 point is not met, the proposal is not recommended, and the page stays up. It is reopened when the evidence changes.
+- The home page is a dashboard of the backlog: 1 tile for each item, each opening a page of its own. The unit is called an item. Items are identified by subject and headline, and are not numbered.
+- An item is **in research** (a short sourced page, no verdicts, no recommendation), **open** (since a year, and what happened in it) or **closed** (with the reason). A closed item is a completed review: at least 1 point is not met, the proposal is not recommended, and the page stays up. It is reopened when the evidence changes.
 - That state is separate from the publication state, which is draft or published.
 - The 7 points: the defect is measured; the fix is specified; it already runs in production; the migration is priced; it pays back; the failure modes are named; it changes how, not what. Verdicts are met, partly met or not met. The wording lives in `src/lib/test.ts`.
-- Articles are numbered with Roman numerals. An article is an MDX file whose frontmatter holds its legal authority, state, method, scorecard and sources. Every figure traces to a source a reader can open. Research dossiers and datasets live in `research/`.
+- An item is an MDX file whose frontmatter holds its subject, key figure, legal authority, state, method, scorecard and sources. Sections inside a page are numbered (§ 1, § 2). Every figure traces to a source a reader can open. Research dossiers and datasets live in `research/`.
 
 ## Capabilities and Constraints
 
-- Home page, the review, article pages, a specimen page for the design system.
-- Everything reads and works without JavaScript. Scripts add tooltips, 1 chart draw, the contents marker and a folded contents list on narrow screens.
+- The dashboard, the review, item pages, a specimen page for the design system.
+- Everything reads and works without JavaScript. The state filter is radio buttons and CSS. Scripts add the order menu, tooltips, 1 chart draw, the contents marker and a folded contents list on narrow screens.
 - No analytics, cookies, newsletter, accounts, comments or bylines.
 - `npm run check` fails on dashes other than the hyphen, straight quotes, words that name or allude to political parties, broken links, duplicate ids and third-party requests.
 - Undecided: the domain, the host, contact and corrections channels.
 
 ## Brand Commitments
 
-- Name: Common Sense. Descriptor: "A maintainer's guide to the United States."
+- Name: Common Sense. The name stands alone: no descriptor, tagline or strapline.
 - Political parties are excluded: not named, not used as a label for an official, a vote or a policy, and not analyzed. Officials are identified by office and year. The research dossiers predate this rule and keep what they recorded; none of it is carried into the site.
 - The words "no-brainer", "obviously" and "common sense" do not appear in article copy.
 - Voice: a senior engineer's review of someone else's old code. Exact, unsentimental, respectful of the original decisions. Numerals always. Sentence case. No questions as titles, no exclamation marks, no emoji, no profanity.
@@ -51,8 +52,8 @@ Every proposal goes through the same published 7-point review, and every article
 
 ## Evidence on Hand
 
-- Article I, weights and measures: complete draft, open since 1975, 3 points met and 4 partly met. Dossier in `research/metric-system/`, claims traced in `article-claims.md`.
-- Article II, the Great Lakes and the rivers: complete draft, the first closed item, 3 points partly met and 4 not met. Dossier in `research/great-lakes-waterway/`, claims traced in `article-claims.md`.
+- Weights and measures: complete draft, open since 1975, 3 points met and 4 partly met. Dossier in `research/metric-system/`, claims traced in `article-claims.md`.
+- Inland waterways, the Great Lakes and the rivers: complete draft, the first closed item, 3 points partly met and 4 not met. Dossier in `research/great-lakes-waterway/`, claims traced in `article-claims.md`.
 - There are no testimonials, readership figures, contributors or partners. Do not invent any.
 
 ## Product Principles
