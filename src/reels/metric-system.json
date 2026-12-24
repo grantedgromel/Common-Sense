@@ -1,0 +1,29 @@
+{
+  "fact": "The inch has been exactly *25.4 millimeters* since 1959",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of pounds and kilograms, reported by Pennsylvania hospitals in 7 years",
+      "chart": {
+        "kind": "squares",
+        "columns": 20,
+        "groups": [
+          {
+            "n": 300,
+            "as": "focus"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "The changeover to 1 system opened in 1975 with no deadline and no power to finish.",
+      "sources": [
+        "metric-act"
+      ]
+    }
+  ],
+  "state": {
+    "note": "The verdicts score stages 1 to 3, which is what we recommend now."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "fact": "As of May 2026, the air traffic control rebuild ran on *11,389* separate project schedules",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "not integrated with one another, in the first phase of the rebuild",
+      "chart": {
+        "kind": "squares",
+        "columns": 141,
+        "groups": [
+          {
+            "n": 11389,
+            "as": "focus"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "The Government Accountability Office recommends a reliable lifecycle cost estimate and 1 integrated master schedule. The Department of Transportation partially concurred with both.",
+      "sources": [
+        "gao-2026"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "The price of preparing both documents, and the time",
+      "A comparable rebuild in another country"
+    ]
+  }
+}

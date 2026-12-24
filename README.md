@@ -169,6 +169,44 @@ Where sources differ by row, cite them by row and leave `cite` off the source li
 
 `Redline` (in `src/components/`) shows a change to statute text. Give it the citation, the `parts` in reading order (`keep`, `strike`, `insert`) and a `wording` line that says whose words are inserted. `heading` starts a part with its own author. The key names only the marks that are present.
 
+## Videos
+
+Each item has a vertical video, 1080 x 1920 and 20 to 40 seconds, made to be read with the sound off. The brief is `docs/briefs/reels-brief.md`.
+
+```sh
+npm run reels                          # build, then render every video
+npm run reels -- metric-system         # only this one, or several names
+npm run reels -- metric-system --stills   # the end of each beat as PNG, for a quick look
+```
+
+The MP4s and their PNG covers go to `reels/out/`, which is not in git. Rendering needs ffmpeg, and Playwright with Chromium, either in the project or installed globally. The captions, in posting order, are in `reels/captions.md` and the profile copy is in `reels/profile.md`.
+
+A video is a page, `/reels/<slug>/`, that is not indexed and that nothing links to. Open it in the dev server to watch it play; click to play it again. It has 5 beats: the fact, the measure, what the page says about the fix, the state, and the end card. 1 rule runs through all of them. Wherever something can be counted, the drawing has 1 square for each, the same square as the marks of the review.
+
+- `src/reels/<slug>.json` holds the words and the drawing. The state, verdicts, subject, key figure and short source names are read from the item, so they follow the page.
+- `src/lib/reels.ts` checks the words and sets the timing from the number of words, at 3 a second. `src/scripts/reel.ts` draws the frame for a given time. `scripts/render-reels.mjs` asks for each frame in turn and encodes them.
+
+To add a video for a new item, write `src/reels/<slug>.json`:
+
+```json
+{
+  "fact": "The headline, or a shorter form of it, with *the number* between asterisks",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "what follows the key figure and its unit",
+      "chart": { "kind": "squares", "columns": 20, "groups": [{ "n": 300, "as": "focus" }] }
+    },
+    { "kind": "text", "text": "1 or 2 sentences from the page.", "sources": ["source-id"] }
+  ],
+  "state": { "needs": ["1 or 2 things the review still needs"] }
+}
+```
+
+`needs` is for an item in research. A reviewed item leaves it out and may have a `note` that says what its verdicts cover. The drawings are `squares`, `percent`, `bars`, `range`, `years` and `draft`; their fields are at the top of `src/lib/reels.ts`.
+
+The build stops if a number in a video, printed or drawn, is not in the text of the item's page beside a word it stands with there, so "8 years" fails on a page that says "7 years" and "8 multipliers". It also stops on a word that is not on the page (articles and the commonest prepositions apart). Shorten a sentence of the page; do not write a new one. It cannot tell whether a shortened sentence still means the same, or whether a year after "in" is the right one, so read each video against its page. The renderer stops if text is under the platform's controls or smaller than 44px (32px for a source line), if a video has fewer than 60 or more than 110 words, or if it runs outside 20 to 40 seconds.
+
 ## Copy rules the build enforces
 
 `scripts/check-copy.mjs` reads the built pages. It fails on any dash but the hyphen, straight quotes, words that name or allude to political parties, broken links, redirects and anchors, duplicate ids and requests to other origins.

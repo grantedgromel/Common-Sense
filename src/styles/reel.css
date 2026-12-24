@@ -1,0 +1,106 @@
+/* A video page. All sizes are in the pixels of a 1080 x 1920 frame.
+   The platform draws its controls over the top 250, the bottom 320 and the right 120;
+   everything here stays 48 inside that: 64 to 912 across, 298 to 1552 down. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ground); }
+ul { list-style: none; }
+
+.reel {
+  --head: 306px; --name-small: 44px; --name-big: 138px; --end-at: 700px;
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ground); color: var(--ink);
+  font-family: var(--font-serif); font-variant-numeric: oldstyle-nums proportional-nums;
+}
+.reel__name {
+  position: absolute; top: 0; left: 64px; transform-origin: 0 0;
+  font-size: var(--name-big); font-weight: 600; line-height: 1; letter-spacing: -0.024em; white-space: nowrap; opacity: 0;
+}
+.reel__rule { position: absolute; top: 0; left: 64px; width: 848px; height: 3px; background: var(--ink); transform-origin: 0 0; }
+
+.beat { position: absolute; top: 420px; left: 64px; width: 848px; height: 1132px; display: flex; flex-direction: column; visibility: hidden; }
+
+/* The fact */
+.beat--fact { top: 298px; height: 1254px; justify-content: center; }
+.fact { font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+.fact em { font-style: normal; color: var(--accent); white-space: nowrap; }
+.fact--l { font-size: 96px; }
+.fact--m { font-size: 88px; }
+.fact--s { font-size: 80px; }
+
+/* The measure. The figure begins a sentence, as it does on a tile. */
+.tag { display: block; width: 90px; height: 15px; background: var(--tag); }
+.figure { margin-top: 20px; font: 400 48px / 60px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); text-wrap: pretty; }
+.figure b { font-weight: 700; color: var(--ink); }
+.figure__value { position: relative; display: inline-block; margin-right: 10px; line-height: 1.02; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.figure__room { visibility: hidden; }
+.figure__now { position: absolute; right: 0; bottom: 0; white-space: nowrap; }
+.drawing { margin-top: 52px; }
+.note { margin-top: 40px; font: 400 44px / 56px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink); text-wrap: pretty; }
+.from { margin-top: auto; font: 400 32px / 42px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); text-wrap: pretty; }
+
+.chart { display: block; overflow: visible; }
+.sq--focus { fill: var(--accent); }
+.sq--rest { fill: var(--series-rest); }
+.sq--open, .sq--field { fill: none; stroke: var(--series-rest); stroke-width: 2.5; }
+.legend { margin-top: 32px; font: 400 44px / 62px var(--font-sans); font-variant-numeric: lining-nums; }
+.legend li { display: flex; align-items: center; gap: 20px; }
+.swatch { flex: none; width: 34px; height: 34px; }
+.swatch--focus { background: var(--accent); }
+.swatch--rest { background: var(--series-rest); }
+.swatch--open { border: 3px solid var(--series-rest); }
+
+.hbar + .hbar { margin-top: 32px; }
+.hbar p { font: 400 44px / 54px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); text-wrap: pretty; }
+.hbar b { font-weight: 700; color: var(--ink); }
+.hbar__bar { height: 64px; margin-top: 12px; background: var(--series-rest); }
+.hbar__bar.is-focus { background: var(--accent); }
+
+.range { position: relative; padding-top: 0; }
+.range__track { height: 120px; border: 3px solid var(--series-rest); }
+.range__span { position: absolute; top: 0; height: 120px; background: var(--accent); }
+.range__ends { display: flex; justify-content: space-between; margin-top: 14px; font: 400 44px / 54px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); }
+
+.years { position: relative; }
+.years svg { display: block; }
+.years__ticks { stroke: var(--series-rest); stroke-width: 3; }
+.years__mark { position: absolute; left: 0; display: flex; align-items: center; gap: 26px; height: 0; font: 400 44px / 54px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); }
+.years__mark b { font-weight: 700; color: var(--ink); }
+.years__dot { flex: none; width: 110px; height: 10px; background: var(--ink-2); }
+.years__mark.is-focus .years__dot { height: 18px; background: var(--accent); }
+
+.draft { position: relative; border-top: 5px solid var(--border-strong); font: 400 44px / 54px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); }
+.draft b { display: block; font-weight: 700; color: var(--ink); }
+.draft__bed { position: absolute; left: 0; right: 0; bottom: 74px; background: var(--surface-2); border-top: 5px solid var(--border-strong); }
+.draft__channel { position: absolute; left: 0; width: 420px; padding: 24px 0 0 28px; }
+.draft__hull { position: absolute; top: 0; left: 470px; width: 330px; padding: 24px 0 0 28px; background: var(--accent); color: var(--ground); }
+.draft__ship { position: absolute; left: 470px; padding: 14px 0 0 28px; }
+
+/* What the page says */
+.beat--text { justify-content: center; }
+.beat--text .from { position: absolute; bottom: 0; }
+.say { font-size: 72px; line-height: 1.22; letter-spacing: -0.008em; text-wrap: balance; }
+.say--short { font-size: 80px; line-height: 1.18; letter-spacing: -0.014em; }
+.say--long { font-size: 66px; line-height: 1.25; }
+
+/* The state */
+.beat--state { justify-content: center; }
+.state { font-size: 84px; line-height: 1.1; letter-spacing: -0.016em; color: var(--ink-2); text-wrap: balance; }
+.state b { font-weight: 600; color: var(--ink); }
+.marks { display: flex; justify-content: space-between; margin-top: 72px; }
+.mark { position: relative; display: block; width: 100px; height: 100px; border: 5px solid var(--ink); }
+.mark > span { position: absolute; inset: -1px; }
+.mark--met > span { background: var(--ink); }
+.mark--partly > span { background: linear-gradient(to top right, var(--ink) 50%, transparent 50.3%); }
+.mark--key { flex: none; width: 34px; height: 34px; border-width: 3px; }
+.tally { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 36px; margin-top: 44px; font: 400 48px / 60px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); }
+.tally > span:first-child { flex: 0 0 100%; }
+.tally__part { display: flex; align-items: center; gap: 16px; color: var(--ink); }
+.scope { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--hairline); font: 400 44px / 58px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink); text-wrap: balance; }
+.needs { margin-top: 72px; }
+.needs__head { font-size: 56px; line-height: 1.2; color: var(--ink-2); }
+.needs li { margin-top: 28px; padding-top: 28px; border-top: 2px solid var(--hairline); font-size: 60px; line-height: 1.22; text-wrap: balance; }
+
+/* The end card */
+.beat--end { top: 930px; height: 622px; }
+.end__subject { font-size: 68px; line-height: 1.15; letter-spacing: -0.012em; color: var(--ink-2); text-wrap: balance; }
+.end__line { margin-top: 36px; font-size: 68px; line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }

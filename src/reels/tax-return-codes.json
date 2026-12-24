@@ -1,0 +1,36 @@
+{
+  "fact": "A paper tax return costs the IRS an estimated *43 times* as much to process as an electronic one",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "to process a paper individual return, by the IRS’s own estimate",
+      "chart": {
+        "kind": "squares",
+        "columns": 11,
+        "groups": [
+          {
+            "n": 43,
+            "as": "focus",
+            "label": "Paper"
+          },
+          {
+            "as": "rest",
+            "label": "Electronic"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "In 2018 the Government Accountability Office asked Congress to consider requiring a scannable code on returns prepared electronically and filed on paper.",
+      "sources": [
+        "gao-2018"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "A measured result from a state that used the codes"
+    ]
+  }
+}

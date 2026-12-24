@@ -1,0 +1,42 @@
+{
+  "fact": "By November 2025, owners had reported *14 of 68* older bridges over the accepted risk of collapse from a ship",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "over the accepted risk, as of November 25, 2025",
+      "chart": {
+        "kind": "squares",
+        "columns": 14,
+        "groups": [
+          {
+            "n": 14,
+            "as": "focus"
+          },
+          {
+            "n": 22,
+            "as": "rest",
+            "label": "22 under"
+          },
+          {
+            "n": 32,
+            "as": "open",
+            "label": "32 still being calculated"
+          }
+        ]
+      },
+      "note": "The National Transportation Safety Board did not verify the calculations."
+    },
+    {
+      "kind": "text",
+      "text": "NTSB asked 30 owners to run the calculation and plan to reduce any risk over the threshold.",
+      "sources": [
+        "ntsb-release"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "A newer count"
+    ]
+  }
+}

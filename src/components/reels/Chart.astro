@@ -1,0 +1,70 @@
+---
+/**
+ * The drawing of 1 measure, in the 848px the platform leaves free. The mark is the
+ * square of the 7-point review: wherever a thing can be counted, there is 1 square for it.
+ * `data-fx` says how a part moves and `data-cue` when; both are read by src/scripts/reel.ts.
+ */
+import { amount, type Chart } from '../../lib/reels';
+interface Props { chart: Chart; value: string }
+const { chart: c, value } = Astro.props;
+const W = 848;
+
+/** Squares on a grid. Small ones sit on whole pixels, or they shimmer when the video is compressed. */
+const grid = (n: number, columns: number, wide = W) => {
+  const fine = wide / columns < 12;
+  const pitch = fine ? Math.floor(wide / columns) : wide / (columns - 0.2);
+  const size = fine ? pitch - 2 : pitch * 0.8;
+  return { n, columns, pitch, size, height: Math.ceil((Math.ceil(n / columns) - 1) * pitch + size) };
+};
+let squares: { g: ReturnType<typeof grid>; groups: { n: number; from: number; as: string; label?: string }[] } | undefined;
+if (c.kind === 'squares') {
+  let from = 0;
+  const groups = c.groups.map((g) => { const at = from, n = g.n ?? 1; from += n; return { ...g, n, from: at }; });
+  squares = { g: grid(from, c.columns), groups };
+}
+if (c.kind === 'percent') squares = { g: grid(100, 10, 580), groups: [{ n: amount(value), from: 0, as: 'focus' }] };
+
+const bars = c.kind === 'bars' ? c.rows.map((r) => ({ ...r, width: (amount(r.amount) / Math.max(...c.rows.map((x) => amount(x.amount)))) * W })) : [];
+
+const FOOT = 20; // pixels to a foot of water
+---
+{squares && <Fragment>
+  <svg class="chart" width={W} height={squares.g.height + 4} viewBox={`-2 -2 ${W + 4} ${squares.g.height + 4}`} aria-hidden="true">
+    {c.kind === 'percent' && <path class="sq sq--field" data-squares={JSON.stringify({ ...squares.g, n: 100, from: 0 })} />}
+    {squares.groups.map((g, i) => <path class={`sq sq--${g.as}`} data-cue={`chart-${i}`} data-fx={g.as === 'open' ? 'fade' : 'squares'} data-squares={JSON.stringify({ ...squares!.g, n: g.n, from: g.from })} />)}
+  </svg>
+  {squares.groups.some((g) => g.label) && <ul class="legend">
+    {squares.groups.map((g, i) => g.label && <li data-cue={`chart-${i}`} data-fx="rise"><span class={`swatch swatch--${g.as}`}></span>{g.label}</li>)}
+  </ul>}
+</Fragment>}
+
+{c.kind === 'bars' && <div class="hbars">
+  {bars.map((r, i) => <div class="hbar">
+    <p data-cue={`chart-${i}`} data-fx="rise"><b>{r.amount}</b> {r.label}</p>
+    <div class:list={['hbar__bar', r.focus && 'is-focus']} style={`width:${r.width.toFixed(1)}px`} data-cue={`chart-${i}`} data-fx="wipe"></div>
+  </div>)}
+</div>}
+
+{c.kind === 'range' && <div class="range">
+  <div class="range__track"></div>
+  <div class="range__span" style={`left:${(c.from / 100) * W}px;width:${((c.to - c.from) / 100) * W}px`} data-cue="chart-0" data-fx="wipe"></div>
+  <div class="range__ends"><span>0%</span><span>100%</span></div>
+</div>}
+
+{c.kind === 'years' && (() => {
+  const h = 560, y = (v: number) => ((v - c.from) / (c.to - c.from)) * h;
+  const years = Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i);
+  return <div class="years" style={`height:${h + 50}px`}>
+    <svg width="120" height={h + 4} viewBox={`0 -2 120 ${h + 4}`} aria-hidden="true" data-cue="chart-line" data-fx="wipe-down">
+      <path d={years.map((v) => `M0 ${y(v).toFixed(1)}h${v % 10 === 0 ? 64 : 36}`).join('')} class="years__ticks" />
+    </svg>
+    {c.marks.map((m, i) => <div class:list={['years__mark', m.focus && 'is-focus']} style={`top:${y(m.at).toFixed(1)}px`} data-cue={`chart-${i}`} data-fx="rise"><span class="years__dot"></span><p><b>{m.at}</b> {m.label}</p></div>)}
+  </div>;
+})()}
+
+{c.kind === 'draft' && <div class="draft" style={`height:${c.ship * FOOT + 74}px`}>
+  <div class="draft__bed" style={`top:${c.channel * FOOT}px`} data-cue="chart-0" data-fx="wipe"></div>
+  <p class="draft__channel" style={`top:${c.channel * FOOT}px`} data-cue="chart-0" data-fx="late">{c.labels[0]} <b>{c.channel} feet</b></p>
+  <div class="draft__hull" style={`height:${c.ship * FOOT}px`} data-cue="chart-1" data-fx="wipe-down"><p>{c.labels[1]}</p></div>
+  <p class="draft__ship" style={`top:${c.ship * FOOT}px`} data-cue="chart-1" data-fx="late"><b>up to {c.ship} feet</b></p>
+</div>}

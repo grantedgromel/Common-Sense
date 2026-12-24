@@ -1,0 +1,40 @@
+{
+  "fact": "*29.3%* of deceased donor kidneys recovered for transplant in 2024 were not transplanted",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "not transplanted in 2024, the highest share for any organ",
+      "chart": {
+        "kind": "bars",
+        "rows": [
+          {
+            "amount": "18.2%",
+            "label": "in 2013"
+          },
+          {
+            "amount": "29.3%",
+            "label": "in 2024",
+            "focus": true
+          }
+        ]
+      },
+      "sources": [
+        "srtr-2024",
+        "srtr-overview"
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In 2022 the National Academies asked for a goal of 5% or less for unused donated kidneys. Many unused kidneys are poorer ones.",
+      "sources": [
+        "nas-2022",
+        "aubert-2019"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "How patients fare with the kidneys that now go unused"
+    ]
+  }
+}
