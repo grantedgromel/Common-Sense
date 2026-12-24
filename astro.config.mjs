@@ -16,6 +16,7 @@ export default defineConfig({
   redirects: { '/standard/': `${(process.env.BASE_PATH || '').replace(/\/+$/, '')}/review/` },
   compressHTML: true,
   integrations: [mdx()],
-  build: { format: 'directory', inlineStylesheets: 'auto' },
+  // `assets`, not the default `_astro`: some hosts reserve names that start with an underscore.
+  build: { format: 'directory', inlineStylesheets: 'auto', assets: 'assets' },
   devToolbar: { enabled: false },
 });
