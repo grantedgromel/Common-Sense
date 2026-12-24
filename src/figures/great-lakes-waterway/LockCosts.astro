@@ -3,7 +3,9 @@
 import Dumbbell from '../../components/charts/Dumbbell.astro';
 import { digits } from '../../lib/chart';
 import { costs } from './data';
-interface Props { cite?: string }
+/** The source of each row's 2 figures, as in the file's source_urls. */
+const cites: Record<string, string> = { 'Kentucky Lock Addition': 'wj-kentucky', 'Chickamauga Lock': 'wj-chick', 'Olmsted Locks and Dam': 'crs-2014' };
+if (costs.some((c) => !cites[c.name])) throw new Error('LockCosts: a row has no source');
 const over = costs.map((c) => c.end / c.start);
 if (Math.min(...over) < 1.5) throw new Error('LockCosts: the title no longer matches the data');
 ---
@@ -12,12 +14,12 @@ if (Math.min(...over) < 1.5) throw new Error('LockCosts: the title no longer mat
   title="Each of 3 inland locks needed over 50% more than Congress had authorized"
   subtitle="Authorized cost and latest cost, billions of dollars, nominal"
   source="Waterways Journal, June 26 and October 30, 2026; Congressional Research Service, R41430 (2014)"
-  cite={Astro.props.cite}
   note="Bases differ. Kentucky and Chickamauga: the limit in force in 2026 against the certified need at fiscal 2026 prices. Olmsted: the first authorization, of 1988, against the limit as raised in October 2013. Congress passed a new water resources bill in December 2026, and we could not confirm that it had been signed."
+  noteCite="gcaptain"
   labelHead="Lock" startHead="Authorized" endHead="Latest cost"
   format={(v) => `$${digits(2)(v)} billion`} shortFormat={(v) => `$${digits(2)(v)}`} tickFormat={(v) => (v ? `$${v} billion` : '$0')}
   rows={costs.map((c) => ({
-    label: c.name, detail: `${c.river}${c.status === 'complete' ? ', complete' : ', under construction'}`, start: c.start, end: c.end,
+    label: c.name, detail: `${c.river}${c.status === 'complete' ? ', complete' : ', under construction'}`, start: c.start, end: c.end, cite: cites[c.name],
     startNote: c.startYear === c.endYear ? `Limit in force in ${c.startYear}` : `Authorized in ${c.startYear}`, endNote: c.startYear === c.endYear ? 'Fiscal 2026 prices' : `Limit raised in ${c.endYear}`,
   }))}
 />

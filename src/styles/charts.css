@@ -7,9 +7,11 @@
 .fig__legend li { display: inline-flex; align-items: center; gap: 7px; }
 .key { flex: none; display: inline-block; width: 11px; height: 11px; }
 .key--line { width: 18px; height: 3px; }
+.key--dot { border-radius: 50%; }
 .fig__foot { margin-top: var(--space-4); }
 .fig__source { font: 400 var(--text-caption) / 18px var(--font-sans); color: var(--muted); max-width: 38em; }
-.fig__source .cite { vertical-align: 0.4em; }
+.fig__source + .fig__source { margin-top: 6px; }
+.fig .cite { vertical-align: 0.35em; }
 .table .cites .cite { font-size: var(--text-data); line-height: inherit; vertical-align: baseline; }
 
 /* Plots: 2 layouts, chosen by the width of the figure, not of the window. */
@@ -24,7 +26,7 @@
   .fig--dense .plot--wide { display: none; }
   .fig--dense .plot--narrow { display: block; }
 }
-.plot[data-plot]:focus-visible { outline-offset: 6px; }
+[data-plot]:focus-visible { outline-offset: 6px; }
 
 .fig text { font-family: var(--font-sans); font-size: 13px; fill: var(--ink); }
 .fig .t-tick { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
@@ -100,12 +102,6 @@
 
 /* The data behind the chart */
 .fig__data { margin-top: var(--space-2); font: 400 var(--text-data) / 20px var(--font-sans); }
-.fig__data summary {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; cursor: pointer; list-style: none; color: var(--accent);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-.fig__data summary::-webkit-details-marker { display: none; }
-.fig__data summary:hover { text-decoration-color: currentColor; }
 .table-scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; text-align: left; font: 400 var(--text-ui) / 20px var(--font-sans); font-variant-numeric: tabular-nums lining-nums; }
 .table thead th {
@@ -122,15 +118,17 @@
 .table tbody tr > :first-child { padding-left: 8px; }
 .table thead tr > :first-child { padding-left: 8px; }
 .table tbody tr:last-child > * { border-bottom-color: var(--border-strong); }
-/* 4 or more columns on a phone: each row becomes a short entry with its labels. */
+/* On a phone, each row becomes a short entry with its labels. */
 @container fig (max-width: 479.98px) {
   .table--stack, .table--stack tbody { display: block; }
   .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .table--stack tbody { border-top: 2px solid var(--ink); }
-  .table--stack tbody tr { display: block; padding: 10px 8px; border-bottom: 1px solid var(--hairline); }
+  .table--stack tbody tr { display: flex; flex-direction: column; padding: 10px 8px; border-bottom: 1px solid var(--hairline); }
   .table--stack tbody tr:last-child { border-bottom-color: var(--border-strong); }
-  .table--stack tbody tr > *, .table--stack tbody tr > :first-child { display: block; padding: 0; border: 0; text-align: left; }
-  .table--stack tbody td, .table--stack tbody td.num { display: grid; grid-template-columns: 5rem 1fr; column-gap: 8px; margin-top: 3px; text-align: left; }
+  .table--stack tbody tr > *, .table--stack tbody tr > :first-child { padding: 0; border: 0; text-align: left; }
+  .table--stack tbody th { order: -1; }
+  .table--stack tbody td, .table--stack tbody td.num { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 8px; margin-top: 3px; text-align: left; }
+  .table--stack tbody td.is-empty { display: none; }
   .table--stack .num + :not(.num) { padding-left: 0; }
   .table--stack tbody td::before { content: attr(data-label); color: var(--muted); }
 }
@@ -150,7 +148,7 @@
 .matrix__state { width: 6.5rem; text-align: center; }
 .table.matrix thead .matrix__state, .table.matrix td.matrix__state { padding-inline: 6px; vertical-align: middle; }
 .table.matrix thead .matrix__state { vertical-align: bottom; }
-.matrix__detail { display: block; font: 400 var(--text-data) / 18px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); }
+.table__detail { display: block; max-width: 36em; margin-top: 2px; font: 400 var(--text-data) / 18px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); }
 .matrix__mark { display: inline-block; width: 14px; height: 14px; background: var(--series-rest); vertical-align: middle; }
 .matrix__mark.is-focus { background: var(--accent); }
 @container fig (max-width: 559.98px) {
@@ -169,11 +167,6 @@
 .is-drawing .draw-late { transition: opacity var(--duration-slow) var(--ease-enter) calc(var(--i, 0) * var(--duration-stagger)); }
 .is-drawing .draw-last { transition-delay: calc(var(--duration-draw) * 0.85); }
 .is-drawing .draw-pick { transition: opacity var(--duration-slow) var(--ease-enter) 300ms; }
-
-@media (forced-colors: active) {
-  .bar--focus, .line--focus { fill: Highlight; stroke: Highlight; }
-  .line--focus { fill: none; }
-}
 
 /* Step profile */
 .lead { fill: none; stroke: var(--series-rest); stroke-width: 1; }
@@ -213,17 +206,14 @@
 @container fig (max-width: 759.98px) { .panels { grid-template-columns: 1fr; } }
 
 /* Verdict grid */
-.vgrid__key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-3); font: 400 var(--text-data) / 20px var(--font-sans); color: var(--ink-2); }
-.vgrid__key li { display: inline-flex; align-items: center; gap: 7px; }
 .vmark { flex: none; display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--ink); vertical-align: middle; }
 .vmark--met { background: var(--ink); }
 .vmark--partly { background: linear-gradient(to top right, var(--ink) 50%, transparent 50.5%); }
-.table .vgrid__v { width: 58px; padding-inline: 2px; text-align: center; vertical-align: middle; }
-.table thead .vgrid__v { vertical-align: bottom; letter-spacing: 0; text-transform: none; font-size: var(--text-caption); font-weight: 400; }
+.table .vgrid__v { width: 62px; padding-inline: 2px; text-align: center; vertical-align: middle; }
+.table thead .vgrid__v { vertical-align: bottom; letter-spacing: 0.04em; }
 .vgrid tbody th { padding-right: var(--space-5); }
-.vgrid tbody .matrix__detail { margin-top: 2px; }
 .vgrid .is-focus > * { background: var(--accent-soft); }
-.vgrid .is-focus .matrix__detail, .vgrid .is-focus .vgrid__p { color: var(--ink-2); }
+.vgrid .is-focus .table__detail, .vgrid .is-focus .vgrid__p { color: var(--ink-2); }
 .vgrid__p { display: none; }
 @media print { .vmark, .scale__box, .scale__bed { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 @container fig (max-width: 699.98px) {
@@ -236,4 +226,17 @@
   .vgrid tbody th, .vgrid td { border-bottom: 0; }
   .table .vgrid__v { display: grid; width: auto; justify-items: center; align-content: end; gap: 4px; padding-block: 2px; }
   .vgrid__p { display: block; font-size: var(--text-caption); line-height: 14px; color: var(--muted); }
+}
+
+@media (forced-colors: active) {
+  .bar--focus, .line--focus { fill: Highlight; stroke: Highlight; }
+  .line--focus { fill: none; }
+  /* These marks are backgrounds, which forced colors would erase. */
+  .key, .tag, .vmark, .matrix__mark, .scale__box { forced-color-adjust: none; }
+  .vmark { border-color: CanvasText; }
+  .vmark--met, .matrix__mark { background: CanvasText; }
+  .vmark--partly { background: linear-gradient(to top right, CanvasText 50%, transparent 50.5%); }
+  .matrix__mark.is-focus, .scale__box.is-over { background: Highlight; }
+  .scale__box:not(.is-ghost) { box-shadow: inset 0 0 0 1px Canvas; }
+  .scale__box.is-ghost { background: none; }
 }

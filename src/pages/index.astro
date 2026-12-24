@@ -47,7 +47,7 @@ const description = 'A maintainer’s guide to the United States. Each article t
                 <p class="onward"><a href={href(paths.article(a.id))}>Read {articleName(a)}, {a.data.subject.toLowerCase()}</a></p>
                 {Figure && (a.id === lead
                   ? <Figure />
-                  : <details class="entry__figure"><summary>Show the figure</summary><Figure /></details>)}
+                  : <details class="entry__figure"><summary class="disclose">Show the figure</summary><Figure /></details>)}
               </div>
             </div>
           </li>

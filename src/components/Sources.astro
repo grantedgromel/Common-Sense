@@ -17,7 +17,7 @@ const letter = (i: number) => String.fromCharCode(97 + (i % 26));
           {s.note && <Fragment>{' '}{s.note}</Fragment>}
           {back.length > 0 && (
             <span class="sources__back">Cited at{' '}
-              {back.map((id, k) => <Fragment>{k > 0 && ', '}<a href={`#${id}`} aria-label={`Back to citation ${k + 1} of source ${i + 1}`}>{letter(k)}</a></Fragment>)}
+              {back.map((id, k) => <Fragment>{k > 0 && ' '}<a href={`#${id}`} aria-label={`Back to citation ${k + 1} of source ${i + 1}`}>{letter(k)}</a></Fragment>)}
             </span>
           )}
         </div>

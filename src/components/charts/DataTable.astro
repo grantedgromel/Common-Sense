@@ -1,20 +1,26 @@
 ---
-import type { TableData } from '../../lib/chart';
+/**
+ * The 1 table every figure uses: a ledger, or the data behind a chart. On phones a
+ * table with too many columns, or with a second line in its cells, becomes a list of
+ * entries, each with its labels. A plain grid of numbers stays a grid.
+ */
+import type { TableColumn, TableData } from '../../lib/chart';
 import Cite from '../Cite.astro';
 interface Props extends TableData {
   caption: string;
   /** Row index to mark as the story. */
   highlight?: number;
-  /** On phones, set each row as a labeled entry. For tables too wide to shrink. */
-  stack?: boolean;
-  /** The first column holds row headers. Default true. */
-  rowHeaders?: boolean;
 }
-// A stacked table is laid out as blocks, and some browsers then drop its table semantics.
-const role = <T extends string>(r: T): T | undefined => (Astro.props.stack ? r : undefined);
-const { rows, caption, highlight, stack, rowHeaders = true } = Astro.props;
+const { rows, caption, highlight } = Astro.props;
 // Outside an article there is no source list to link to, so the column is dropped.
 const columns = Astro.props.columns.filter((c) => !c.cites || Astro.locals.citations);
+const head = columns.find((c) => c.header) ?? columns[0];
+const wordy = columns.slice(1).some((c) => c.align !== 'right');
+const stack = columns.length > 4 || (columns.length > 3 && wordy) || columns.some((c) => c.detail);
+// A stacked table is laid out as blocks, and some browsers then drop its table semantics.
+const role = <T extends string>(r: T): T | undefined => (stack ? r : undefined);
+const second = (c: TableColumn, row: TableData['rows'][number]) =>
+  c.detail && row[c.detail] ? { text: row[c.detail], cite: c.detailCite && String(row[c.detailCite] ?? '') } : undefined;
 ---
 
 <div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
@@ -28,11 +34,14 @@ const columns = Astro.props.columns.filter((c) => !c.cites || Astro.locals.citat
     <tbody role={role('rowgroup')}>
       {rows.map((row, i) => (
         <tr role={role('row')} class:list={[i === highlight && 'is-highlight']}>
-          {columns.map((c, j) =>
-            j === 0 && rowHeaders
-              ? <th scope="row" role={role('rowheader')} class:list={[c.align === 'right' && 'num']}>{row[c.key]}</th>
-              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num', c.cites && 'cites']}>{c.cites ? <span><Cite s={String(row[c.key] ?? '')} plain /></span> : row[c.key]}</td>
-          )}
+          {columns.map((c) => {
+            const line = second(c, row);
+            const value = row[c.key] ?? '';
+            const more = line && <span class="table__detail">{line.text}{line.cite && <Cite s={line.cite} plain />}</span>;
+            return c === head
+              ? <th scope="row" role={role('rowheader')} class:list={[c.align === 'right' && 'num']}>{value}{more}</th>
+              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num', c.cites && 'cites', value === '' && 'is-empty']}>{c.cites ? value !== '' && <span><Cite s={String(value)} plain /></span> : value}{more}</td>;
+          })}
         </tr>
       ))}
     </tbody>

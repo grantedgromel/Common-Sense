@@ -51,8 +51,8 @@ Every proposal goes through the same published 7-point review, and every article
 
 ## Evidence on Hand
 
-- Article I, weights and measures: complete draft, open since 1975, 4 points met and 3 partly met. Dossier in `research/metric-system/`, claims traced in `article-claims.md`.
-- Article II, the Great Lakes and the rivers: dossier in `research/great-lakes-waterway/`. Article in progress.
+- Article I, weights and measures: complete draft, open since 1975, 3 points met and 4 partly met. Dossier in `research/metric-system/`, claims traced in `article-claims.md`.
+- Article II, the Great Lakes and the rivers: complete draft, the first closed item, 3 points partly met and 4 not met. Dossier in `research/great-lakes-waterway/`, claims traced in `article-claims.md`.
 - There are no testimonials, readership figures, contributors or partners. Do not invent any.
 
 ## Product Principles

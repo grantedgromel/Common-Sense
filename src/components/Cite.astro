@@ -3,18 +3,20 @@
  * A source mark: <Cite s="fr-1959" /> or <Cite s="fr-1959, hb44" />.
  * Links to the numbered source list, which links back. On wide screens the short
  * form also sits in the margin. Add a child to print your own margin text, for
- * example a page number. `plain` leaves the margin empty.
+ * example a page number; it goes with the first id given. `plain` leaves the margin empty.
+ * Several numbers print in rising order, whatever order the ids are in.
  */
 import { parseIds, type Source } from '../lib/citations';
 interface Props { s: string; plain?: boolean }
 const { s, plain } = Astro.props;
 const registry = Astro.locals.citations;
-const cites = registry ? parseIds(s).map((id) => registry.cite(id, Astro.url.pathname)) : [];
+const ids = parseIds(s);
+const cites = registry ? ids.map((id) => registry.cite(id, Astro.url.pathname)).sort((a, b) => a.n - b.n) : [];
 const short = (x: Source) => x.short ?? `${x.publisher}, ${x.date}`;
 const custom = Astro.slots.has('default');
 ---
-{cites.map(({ n, markId, source }, i) => (
+{cites.map(({ n, markId, source }) => (
   <Fragment><sup class="cite"><a id={markId} href={`#source-${n}`} aria-label={`Source ${n}: ${source.title}`}>{n}</a></sup>{!plain && (
-    <span class="margin-cite" aria-hidden="true"><span class="margin-cite__n">{n}</span>{custom && i === 0 ? <slot /> : <Fragment>{short(source)}</Fragment>}</span>
+    <span class="margin-cite" aria-hidden="true"><span class="margin-cite__n">{n}</span>{custom && source.id === ids[0] ? <slot /> : <Fragment>{short(source)}</Fragment>}</span>
   )}</Fragment>
 ))}

@@ -218,7 +218,7 @@ Spacing is a 4px grid: tight inside a figure (4 to 16px), generous between parts
 
 Nothing is fixed to the top of the window. A bar in view covers the legends of tall figures, and the contents rail already says where the reader is.
 
-In print the rail, navigation, contents, disclosures and footer go, figures are set at 84% so that the tallest fits 1 page with its title, and source addresses are written out.
+In print the rail, navigation, contents, disclosures, back links and footer go, figures are set at 84% so that the tallest fits 1 page with its title, and source addresses are written out.
 
 ## Elevation & Depth
 
@@ -252,16 +252,22 @@ The clause between 2 ink rules: stem in slate, text indented in ink, citation in
 A sticky rail from 1200px. Below that, 1 line that opens, so the text starts sooner. Open by default without scripts.
 
 ### Citations, notes, sources
-`Cite` prints a navy superscript with the source's number, a short form in the margin, and a link back from the source list. `Note` is an unnumbered marginal annotation. The `method` paragraphs are printed above the list.
+`Cite` prints a navy superscript with the source's number, a short form in the margin, and a link back from the source list. Several numbers print in rising order. `Note` is an unnumbered marginal annotation. The `method` paragraphs are printed above the list.
 
 ### Redline (`Redline`)
-Statute text between 2 ink rules, citation first. Struck words are muted with a line through them; inserted words are semibold, underlined and navy. Neither depends on color, and screen readers hear where each begins and ends. The key line says whose wording it is. Never green and red.
+Statute text between 2 ink rules, citation first. Struck words are muted with a line through them; inserted words are semibold, underlined and navy. Neither depends on color, and screen readers hear where each begins and ends. The key line says whose wording it is. The key names only the marks that are present. Never green and red.
 
 ### Scorecard
-7 rows and a tally in words. The verdict is a word with a square that is full, half or empty. On a closed item the tally adds that the proposal is not recommended.
+A scope paragraph when the verdicts cover less than the whole plan, a tally in words, then 7 rows. The verdict is a word with a square that is full, half or empty. On a closed item the tally adds that the proposal is not recommended.
 
 ### Figure
-Tag, title that states the finding, subtitle with unit and period, legend, plot, source line, note, and "Show the data". No frame.
+Tag, title that states the finding, subtitle with unit and period, legend, plot, source line, note, and "Show the data". No frame. Sources that differ by row are cited in the row or in the data table, not in a run on the source line.
+
+### Disclosure (`.disclose`)
+A drawn arrow that turns, and an underlined label that does not change. The same for "Show the data", "Show the figure" and the contents.
+
+### Table (`DataTable`)
+1 table for ledgers and for the data behind a chart. Below 480px of figure width it becomes a list of labeled entries if it has more than 4 columns, 4 with words in them, or cells with a second line. A plain grid of numbers stays a grid.
 
 ### Chart rules
 - Pick the relationship first (FT Visual Vocabulary), then the form:
@@ -269,16 +275,21 @@ Tag, title that states the finding, subtitle with unit and period, legend, plot,
 | Form | Use |
 | --- | --- |
 | `BarChart` | ranking, magnitude |
+| `Dumbbell` | 2 values a row on 1 scale from 0, rising |
+| `ScaleDrawing` | real sizes against a limit, with length and width on 1 scale |
 | `LineChart` | change over time |
 | `Timeline` | dates and durations |
 | `TwoSidedLog` | dated acts on 1 of 2 sides; crowded labels spread up and down around their dates |
-| `Schedule` | a proposed rollout, with its gate |
+| `PanelLines` | change over time for series that must not share an axis; lone and estimated points stay unjoined |
+| `Schedule` | a proposed rollout, with its gate; outlined for no end date, dashed for a stage that waits on the gate |
 | `IntervalPlot` | estimates with their intervals |
 | `UnitGrid` | part-to-whole by counting |
 | `StackedBar` | opinion and shares |
+| `StepProfile` | a route from the side: distance, and the drop at each step |
 | `UnitLadder` | factors on a log scale |
 | `StatusMatrix` | where each item stands on a short ordered scale |
-| `Ledger` | exact values; with 4 or more columns, rows become labeled entries on phones |
+| `VerdictGrid` | several proposals against the 7 points, with the reason in words |
+| `Ledger` | exact values |
 
 - Bars start at 0. No pies, dual axes, gradients or 3D. Horizontal gridlines only, except where the value axis is horizontal.
 - SVGs have a fixed height and fluid width with no viewBox, so type is never scaled. Each form has a wide and a narrow layout, chosen by the width of the figure (560px; 760px for dense forms). No chart text is under 12px.

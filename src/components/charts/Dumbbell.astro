@@ -6,7 +6,7 @@ import Plot from './Plot.astro';
 import { count, figureProps, pct, textWidth, tip, type FigureProps } from '../../lib/chart';
 
 interface Props extends FigureProps {
-  rows: { label: string; detail: string; start: number; end: number; startNote: string; endNote: string }[];
+  rows: { label: string; detail: string; start: number; end: number; startNote: string; endNote: string; /** Source ids, listed in the data table. */ cite?: string }[];
   startHead: string;
   endHead: string;
   labelHead: string;
@@ -29,10 +29,10 @@ const layouts = [
 ---
 <Figure
   {...props}
-  legend={[{ label: startHead, color: 'var(--series-rest)' }, { label: endHead, color: 'var(--accent)' }]}
+  legend={[{ label: startHead, color: 'var(--series-rest)', mark: 'dot' }, { label: endHead, color: 'var(--accent)', mark: 'dot' }]}
   table={{
-    columns: [{ key: 'label', label: labelHead }, { key: 'start', label: startHead, align: 'right' }, { key: 'startNote', label: 'Basis' }, { key: 'end', label: endHead, align: 'right' }, { key: 'endNote', label: 'Basis' }],
-    rows: rows.map((r) => ({ label: r.label, start: format(r.start), startNote: r.startNote, end: format(r.end), endNote: r.endNote })),
+    columns: [{ key: 'label', label: labelHead }, { key: 'start', label: startHead, align: 'right' }, { key: 'startNote', label: 'Basis' }, { key: 'end', label: endHead, align: 'right' }, { key: 'endNote', label: 'Basis' }, ...(rows.some((r) => r.cite) ? [{ key: 'cite', label: 'Source', cites: true }] : [])],
+    rows: rows.map((r) => ({ label: r.label, start: format(r.start), startNote: r.startNote, end: format(r.end), endNote: r.endNote, cite: r.cite ?? '' })),
   }}
 >
   {layouts.map((l) => {
@@ -57,7 +57,7 @@ const layouts = [
               <circle class="dot" cx={pct(x(r.start))} cy={cy} r="7" fill="var(--series-rest)" />
               <circle class="dot" cx={pct(x(r.end))} cy={cy} r="7" fill="var(--accent)" />
               <text class="t-value t-tick--halo" x={pct(x(r.start))} dx="-13" y={cy + 4.5} text-anchor="end">{l.f(r.start)}</text>
-              <text class="t-value t-value--focus" x={pct(x(r.end))} dx="13" y={cy + 4.5}>{l.f(r.end)}</text>
+              <text class="t-value t-value--focus t-tick--halo" x={pct(x(r.end))} dx="13" y={cy + 4.5}>{l.f(r.end)}</text>
             </g>
           );
         })}

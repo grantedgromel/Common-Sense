@@ -2,7 +2,8 @@
 /**
  * A proposed change to statute text, shown as words struck and words inserted.
  * Struck words carry a line through them, inserted words an underline and weight, so
- * neither depends on color. Screen readers hear where each begins and ends.
+ * neither depends on color. Screen readers hear where each begins and ends. The key names
+ * only the marks that are present.
  *   parts: { keep } | { strike } | { insert }, in reading order; `sub` starts an
  *   indented subparagraph. `heading` starts a new set of lines and says in words whose
  *   text follows, so a change with 2 authors does not depend on color either.
@@ -39,6 +40,6 @@ for (const p of parts) (p.sub || p.line || p.heading || !lines.length ? lines[li
       </p>
       </Fragment>
     ))}
-    <p class="redline__key"><del>Struck</del> <ins>Inserted</ins> <span>{wording}</span></p>
+    <p class="redline__key">{parts.some((p) => p.strike) && <Fragment><del>Struck</del>{' '}</Fragment>}{parts.some((p) => p.insert) && <Fragment><ins>Inserted</ins>{' '}</Fragment>}<span>{wording}</span></p>
   </div>
 </Figure>

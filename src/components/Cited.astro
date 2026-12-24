@@ -1,0 +1,23 @@
+---
+/**
+ * Figures from any article outside their article, with 1 source list for all of them.
+ * A source gets its number where it is first cited, and only cited sources are listed.
+ */
+import Sources from './Sources.astro';
+import { Citations, type Source } from '../lib/citations';
+interface Props { /** Every source the figures may cite. */ pool: Source[]; heading: string }
+const { pool, heading } = Astro.props;
+const used: Source[] = [];
+class Collected extends Citations {
+  override cite(id: string, where: string) {
+    const known = pool.find((s) => s.id === id);
+    if (known && !used.includes(known)) used.push(known);
+    return super.cite(id, where);
+  }
+}
+Astro.locals.citations = new Collected(used);
+const body = await Astro.slots.render('default');
+---
+<Fragment set:html={body} />
+<h2 id="sources">{heading}</h2>
+<Sources sources={used} />

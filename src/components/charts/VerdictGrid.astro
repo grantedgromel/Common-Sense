@@ -22,10 +22,7 @@ const get = (r: Props['rows'][number], k: string) => {
   return v;
 };
 ---
-<Figure {...props} bare>
-  <ul class="vgrid__key" role="list">
-    {(['met', 'partly', 'not met'] as const).map((v) => <li><span class:list={['vmark', `vmark--${v.replace(' ', '-')}`]}></span>{words[v]}</li>)}
-  </ul>
+<Figure {...props} bare legend={(['met', 'partly', 'not met'] as const).map((v) => ({ label: words[v], swatch: `vmark vmark--${v.replace(' ', '-')}` }))}>
   <table class="table vgrid" role="table">
     <caption class="visually-hidden">{props.title}</caption>
     <thead role="rowgroup">
@@ -34,7 +31,7 @@ const get = (r: Props['rows'][number], k: string) => {
     <tbody role="rowgroup">
       {rows.map((r) => (
         <tr role="row" class:list={[r.focus && 'is-focus']}>
-          <th scope="row" role="rowheader">{r.label}<span class="matrix__detail">{r.reason}{r.cite && <Cite s={r.cite} plain />}</span></th>
+          <th scope="row" role="rowheader">{r.label}<span class="table__detail">{r.reason}{r.cite && <Cite s={r.cite} plain />}</span></th>
           {points.map((p) => (
             <td class="vgrid__v" role="cell">
               <span class="vgrid__p" aria-hidden="true">{p.label}</span>

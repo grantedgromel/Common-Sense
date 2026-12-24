@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:preview": "astro build && node scripts/build-preview.mjs",
     "preview": "astro preview",
     "check:types": "astro check",
     "check:copy": "node scripts/check-copy.mjs",

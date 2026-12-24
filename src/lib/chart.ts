@@ -84,7 +84,7 @@ export interface TipRow { label: string; value: string; color?: string }
 /** Serialized onto marks as data-tip and read by scripts/enhance.ts. */
 export const tip = (title: string, rows: TipRow[]) => JSON.stringify({ title, rows });
 
-export interface TableColumn { key: string; label: string; align?: 'left' | 'right'; /** Cells hold source ids, shown as numbered links. */ cites?: boolean }
+export interface TableColumn { key: string; label: string; align?: 'left' | 'right'; /** Cells hold source ids, shown as numbered links. */ cites?: boolean; /** The column of row headers. Default: the first. */ header?: boolean; /** Key of a second, quieter line in the same cell. */ detail?: string; /** Key of the source ids printed after that line. */ detailCite?: string }
 export type TableRow = Record<string, string | number>;
 export interface TableData { columns: TableColumn[]; rows: TableRow[] }
 
@@ -101,6 +101,8 @@ export interface FigureProps {
   /** Source ids from the article, for a numbered link beside the source line. */
   cite?: string;
   note?: string;
+  /** Source ids for a claim made only in the note. */
+  noteCite?: string;
   /** Spoken summary of the shape of the data. Defaults to the title. */
   alt?: string;
 }
@@ -109,6 +111,6 @@ export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '');
 
 export function figureProps<T extends FigureProps>(p: T): FigureProps {
-  const { id, title, subtitle, source, cite, note, alt } = p;
-  return { id: id ?? slugify(title), title, subtitle, source, cite, note, alt };
+  const { id, title, subtitle, source, cite, note, noteCite, alt } = p;
+  return { id: id ?? slugify(title), title, subtitle, source, cite, note, noteCite, alt };
 }

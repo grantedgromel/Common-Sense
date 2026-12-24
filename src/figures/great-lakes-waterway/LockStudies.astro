@@ -1,24 +1,15 @@
 ---
 /** Published results on the 7 longer barge locks, as a table with its own source in each row. Read from article-2-lock-studies.csv. */
-import Cite from '../../components/Cite.astro';
-import Figure from '../../components/charts/Figure.astro';
+import Ledger from '../../components/charts/Ledger.astro';
 import { lockStudies } from './data';
-const title = 'Published results on longer barge locks point both ways';
 if (!['For', 'Against', 'Both ways'].every((p) => lockStudies.some((s) => s.points === p))) throw new Error('LockStudies: the title no longer matches the data');
 ---
-<Figure
+<Ledger
   id="lock-studies"
-  title={title}
+  title="Published results on longer barge locks point both ways"
   subtitle="What each review found. A ratio is dollars of benefit for each dollar of cost"
   source="Named in each row. We read the reports cited, not always the study itself"
   note="The studies cover different lists of works, prices and years, so the ratios are not a trend."
-  bare
->
-  <table class="table">
-    <caption class="visually-hidden">{title}</caption>
-    <thead><tr><th scope="col">Year</th><th scope="col">Who, and what they found</th><th scope="col">Which way</th></tr></thead>
-    <tbody>
-      {lockStudies.map((s) => <tr><td>{s.year}</td><th scope="row">{s.source}<span class="matrix__detail">{s.finding}<Cite s={s.cite} plain /></span></th><td>{s.points}</td></tr>)}
-    </tbody>
-  </table>
-</Figure>
+  columns={[{ key: 'year', label: 'Year' }, { key: 'source', label: 'Who, and what they found', header: true, detail: 'finding', detailCite: 'cite' }, { key: 'points', label: 'Which way' }]}
+  rows={lockStudies}
+/>

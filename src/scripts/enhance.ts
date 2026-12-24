@@ -76,7 +76,7 @@ for (const plot of document.querySelectorAll<HTMLElement>('[data-plot]')) {
     }
     box.hidden = false;
     const p = plot.getBoundingClientRect();
-    const target = mark.querySelector('.cursor__line, .bar, .seg, .rung, .event, .span') ?? mark;
+    const target = mark.querySelector('.cursor__line, .bar, .seg, .rung, .event, .span, .scale__box') ?? mark;
     const m = target.getBoundingClientRect();
     const left = m.left + m.width / 2 - p.left - box.offsetWidth / 2;
     // On a line chart the readout stands beside the cursor, so it does not cover the point.
@@ -100,10 +100,11 @@ for (const plot of document.querySelectorAll<HTMLElement>('[data-plot]')) {
 
   // 1 tab stop per chart. Arrow keys step through its marks.
   plot.tabIndex = 0;
-  plot.setAttribute('aria-label', `${plot.getAttribute('aria-label')}. Use the arrow keys to read the values.`);
+  plot.setAttribute('aria-label', `${plot.getAttribute('aria-label')!.replace(/\.$/, '')}. Use the arrow keys to read the values.`);
   plot.addEventListener('focus', () => plot.matches(':focus-visible') && show(0));
   plot.addEventListener('blur', hide);
   plot.addEventListener('keydown', (e) => {
+    if (e.target !== plot) return; // A source link inside the plot keeps its own keys.
     const last = marks.length - 1;
     const next = {
       ArrowRight: Math.min(last, index + 1), ArrowDown: Math.min(last, index + 1),
@@ -115,6 +116,13 @@ for (const plot of document.querySelectorAll<HTMLElement>('[data-plot]')) {
     } else if (e.key === 'Escape') hide();
   });
 }
+
+/* A source can be cited inside a closed table. The way back to it opens the table. */
+document.querySelector('.sources')?.addEventListener('click', (e) => {
+  const hash = (e.target as Element).closest<HTMLAnchorElement>('.sources__back a')?.hash;
+  const shut = hash && document.getElementById(hash.slice(1))?.closest('details');
+  if (shut) shut.open = true;
+});
 
 /* The contents list is a rail on wide screens, so it has to be open there. */
 const rail = matchMedia('(min-width: 1200px)');

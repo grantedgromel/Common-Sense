@@ -57,7 +57,9 @@ const slots = spread(all.map((s) => ny(s.at)), GAP, N0 + 12, N1 - 30);
     {aside && (
       <g class="mark" data-tip={tip(aside.name, aside.tips)}>
         <rect class="hit" x="0" y="0" width="34%" height="40" />
-        <text class="t-label" y="13"><tspan class="t-when" x="0">{aside.name}</tspan><tspan class="t-detail" x="0" dy="16">{aside.detail}</tspan></text>
+        {/* Its drop is not on the route, so the mark is only a key to its color. */}
+        <rect class:list={['bar', aside.focus ? 'bar--focus' : 'bar--rest']} x="0" y="3" width="6" height="11" />
+        <text class="t-label" y="13"><tspan class="t-when" x="12">{aside.name}</tspan><tspan class="t-detail" x="12" dy="16">{aside.detail}</tspan></text>
       </g>
     )}
     {wide.map(({ s, a, b }, i) => {
@@ -67,10 +69,10 @@ const slots = spread(all.map((s) => ny(s.at)), GAP, N0 + 12, N1 - 30);
           <rect class="hit" x={pct(x(s.at))} width="22%" y={Math.min(a, ly - 14)} height={b - Math.min(a, ly - 14)} />
           <rect class:list={['bar', s.focus ? 'bar--focus' : 'bar--rest']} x={pct(x(s.at))} y={a} width="6" height={b - a} transform="translate(-3 0)" />
           <text class="t-label t-tick--halo" y={ly}>
-            <tspan class="t-when" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 0}>{s.name}</tspan>
-            <tspan class="t-detail" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 0} dy="16">{s.detail}</tspan>
+            <tspan class="t-when" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 12}>{s.name}</tspan>
+            <tspan class="t-detail" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 12} dy="16">{s.detail}</tspan>
           </text>
-          {i === 0 && <line class="leader" x1={pct(x(s.at))} x2={pct(x(s.at))} y1={ly + 23} y2={a - 2} />}
+          {i === 0 && <line class="leader" x1={pct(x(s.at))} x2={pct(x(s.at))} y1={ly - 10} y2={a - 2} />}
         </g>
       );
     })}

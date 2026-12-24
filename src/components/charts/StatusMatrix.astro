@@ -26,7 +26,7 @@ const props = figureProps(Astro.props);
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}{r.detail && <span class="matrix__detail">{r.detail}{r.cite && <Cite s={r.cite} plain />}</span>}</th>
+          <th scope="row">{r.label}{r.detail && <span class="table__detail">{r.detail}{r.cite && <Cite s={r.cite} plain />}</span>}</th>
           {states.map((s) => (
             <td class="matrix__state">
               {s.key === r.state && <Fragment><span class:list={['matrix__mark', s.key === focus && 'is-focus']} aria-hidden="true"></span><span class="visually-hidden">Yes</span></Fragment>}

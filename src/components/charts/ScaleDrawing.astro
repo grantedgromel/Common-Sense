@@ -21,7 +21,8 @@ interface Props extends FigureProps {
   sectionHead: string;
   /** Hulls from the end, in feet. `units` splits a hull into barges. */
   hulls: { name: string; detail: string; beam: number; draft: number; units?: number }[];
-  channel: { label: string; depth: number };
+  /** `label` is printed under the drawing, `name` heads its row in the data table. */
+  channel: { label: string; name: string; depth: number };
   legend: { label: string; color: string }[];
 }
 const { planHead, vessels, chamber, sectionHead, hulls, channel, legend } = Astro.props;
@@ -51,7 +52,7 @@ const sy = (v: number) => pct((v / deepest) * 100);
     rows: [
       ...vessels.map((v) => ({ name: v.name, length: v.length.toLocaleString('en-US'), beam: v.beam, draft: v.draft ?? 'Not found' })),
       { name: chamber.label, length: chamber.length, beam: chamber.beam, draft: '' },
-      { name: channel.label, length: '', beam: '', draft: channel.depth },
+      { name: channel.name, length: '', beam: '', draft: channel.depth },
     ],
   }}
 >
