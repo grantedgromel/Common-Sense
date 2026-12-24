@@ -1,0 +1,73 @@
+---
+title: Federal rainfall estimates for 2 states still come from a 1973 atlas
+dek: The fix would be to finish the national replacement, Atlas 15, and to keep it on the 10-year update cycle that the law already sets.
+subject: Rainfall estimates for engineers
+key:
+  value: "1973"
+  label: is the date of the federal rainfall atlas still listed for Oregon and Washington, for storms of 1 to 24 hours
+  sources: [noaa-current]
+disposition: research
+open:
+  since: 1973
+  event: when the atlas still listed for Oregon and Washington was published
+status: draft
+sources:
+  - id: noaa-current
+    title: Current NWS Precipitation Frequency (PF) Documents
+    publisher: National Weather Service, Office of Water Prediction
+    date: read December 2026
+    url: https://www.weather.gov/owp/hdsc_currentpf
+    short: Weather Service, current documents
+  - id: hdsc-2026
+    title: Hydrometeorological Design Studies Center Progress Report, January to March 2026
+    publisher: National Weather Service, Office of Water Prediction
+    date: May 20, 2026
+    url: https://www.weather.gov/media/owp/oh/hdsc/docs/202605_HDSC_PR.pdf
+    short: Weather Service, May 2026
+  - id: asce
+    title: New NOAA precipitation atlas’ updated past data and future projections to reshape civil engineering
+    publisher: Civil Engineering Source, American Society of Civil Engineers
+    date: November 30, 2026
+    url: https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/11/30/new-noaa-precipitation-atlas-updated-past-data-and-future-projections-to-reshape-civil-engineering
+    short: ASCE, November 2026
+  - id: lopez
+    title: Temporal and Spatial Evaluation of Stormwater Engineering Standards Reveals Risks and Priorities Across the United States
+    publisher: Lopez-Cantu and Samaras, Environmental Research Letters (accepted manuscript)
+    date: "2018"
+    url: https://par.nsf.gov/servlets/purl/10066239
+    short: Lopez-Cantu and Samaras, 2018
+  - id: usc-9707
+    title: 15 U.S.C. 9707, on the NOAA Precipitation Frequency Atlas of the United States
+    publisher: Office of the Law Revision Counsel, U.S. House of Representatives
+    date: read December 2026
+    url: https://uscode.house.gov/us/usc/t15/s9707/
+    short: 15 U.S.C. 9707
+  - id: flyer
+    title: "NOAA Atlas 15: Update to the National Precipitation Frequency Standard"
+    publisher: National Oceanic and Atmospheric Administration
+    date: read December 2026
+    url: https://www.weather.gov/media/owp/hdsc_documents/NOAA_Atlas_15_Flyer.pdf
+    short: NOAA, Atlas 15 flyer
+---
+import Cite from '../../components/Cite.astro';
+
+For storms of 1 to 24 hours in Oregon and Washington, the National Weather Service still lists an atlas from 1973. For longer storms it lists a paper from 1964, and for shorter ones a study from 1986.<Cite s="noaa-current" /> Engineers use such estimates to size storm drains.<Cite s="lopez" />
+
+## What appears to be wrong
+
+The other states of the old western atlas have newer estimates. Idaho, Montana and Wyoming got theirs in 2024. Illinois and Ohio are on estimates from 2004.<Cite s="hdsc-2026" />
+
+Age matters in both directions. For a storm expected once in 25 years, a 2018 study found that newer estimates were at least 25% higher on average in Michigan than those of 1961, and at least 25% lower in West Virginia. Drains designed on the old numbers could be too small or too large.<Cite s="lopez" plain />
+
+A single national replacement, Atlas 15, is late. In May 2026 the Weather Service expected preliminary estimates by September 2026.<Cite s="hdsc-2026" plain /> As of November 30, 2026, the draft was not available, and no cause had been given.<Cite s="asce" />
+
+## What the fix would be
+
+The National Oceanic and Atmospheric Administration (NOAA) proposes Atlas 15 itself: 1 national analysis in place of updates paid for by states and local partners.<Cite s="flyer" /> A law of December 2022 already calls for new estimates at least every 10 years, and authorizes $3.5 million a year through fiscal 2030.<Cite s="usc-9707" /> It states no consequence for missing the date.
+
+## What the review still needs
+
+- What Oregon and Washington agencies use today. They may have newer data of their own.
+- A release date for the draft, and the reason for the delay.
+- What has been spent under the 2022 law.
+- The cost of building to new numbers, and 1 priced case of a drain sized on old ones.
