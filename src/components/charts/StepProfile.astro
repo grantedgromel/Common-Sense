@@ -1,0 +1,107 @@
+---
+/**
+ * A route seen from the side: distance along it, and the steps down on the way.
+ * FT family: spatial. Wide, a staircase to scale in both directions. Narrow, the
+ * route runs down the page and each step is a bar as long as its drop.
+ */
+import { scaleLinear } from 'd3-scale';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { figureProps, pct, spread, tip, type FigureProps } from '../../lib/chart';
+
+interface Step { name: string; at: number; drop: number; detail: string; focus?: boolean; tips: { label: string; value: string }[] }
+interface Props extends FigureProps {
+  /** In travel order. `at` counts down from `from` to 0. */
+  steps: Step[];
+  /** A site beside the route rather than on it, at its start. */
+  aside?: Omit<Step, 'drop'>;
+  from: number;
+  ends: [string, string];
+  ticks: number[];
+  /** What the horizontal axis counts, for example "Miles above the Mississippi". */
+  axis: string;
+  legend: { label: string; color: string }[];
+  dropHead: string;
+}
+const { steps, aside, from, ends, ticks, axis, legend, dropHead } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const x = scaleLinear([from, 0], [0, 100]);
+
+const TOP = aside ? 112 : 62, FT = 2.1, FLOOR = 26, AXIS = 46;
+let level = TOP;
+const wide = steps.map((s) => { const a = level; level += s.drop * FT; return { s, a, b: level }; });
+const base = level + FLOOR;
+// The water, as a filled staircase in a stretched 0..100 viewport.
+const stairs = `M0 ${TOP}` + wide.map(({ s, b }) => `H${x(s.at)}V${b}`).join('') + `H100V${base}H0Z`;
+
+const N0 = 34, N1 = 560, GAP = 46;
+const ny = scaleLinear([from, 0], [N0, N1]);
+const all = aside ? [{ ...aside, drop: 0 }, ...steps] : steps;
+const slots = spread(all.map((s) => ny(s.at)), GAP, N0 + 12, N1 - 30);
+---
+<Figure
+  {...props}
+  legend={legend}
+  table={{
+    columns: [{ key: 'name', label: 'Lock' }, { key: 'at', label: axis, align: 'right' }, { key: 'drop', label: dropHead, align: 'right' }, { key: 'detail', label: 'Chamber and opening' }],
+    rows: all.map((s) => ({ name: s.name, at: s.at, drop: s.drop || '', detail: s.detail })),
+  }}
+>
+  <Plot at="wide" height={base + AXIS} alt={alt}>
+    <svg x="0" y="0" width="100%" height={base} viewBox={`0 0 100 ${base}`} preserveAspectRatio="none" overflow="visible"><path class="band" d={stairs} /></svg>
+    {wide.map(({ a }, i) => (
+      <line class="axis" x1={pct(i ? x(steps[i - 1]!.at) : 0)} x2={pct(x(steps[i]!.at))} y1={a} y2={a} />
+    ))}
+    <line class="axis" x1={pct(x(steps.at(-1)!.at))} x2="100%" y1={level} y2={level} />
+    {aside && (
+      <g class="mark" data-tip={tip(aside.name, aside.tips)}>
+        <rect class="hit" x="0" y="0" width="34%" height="40" />
+        <text class="t-label" y="13"><tspan class="t-when" x="0">{aside.name}</tspan><tspan class="t-detail" x="0" dy="16">{aside.detail}</tspan></text>
+      </g>
+    )}
+    {wide.map(({ s, a, b }, i) => {
+      const ly = i ? b - 25 : TOP - 40;
+      return (
+        <g class="mark" data-tip={tip(s.name, s.tips)} style={`--i:${i}`}>
+          <rect class="hit" x={pct(x(s.at))} width="22%" y={Math.min(a, ly - 14)} height={b - Math.min(a, ly - 14)} />
+          <rect class:list={['bar', s.focus ? 'bar--focus' : 'bar--rest']} x={pct(x(s.at))} y={a} width="6" height={b - a} transform="translate(-3 0)" />
+          <text class="t-label t-tick--halo" y={ly}>
+            <tspan class="t-when" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 0}>{s.name}</tspan>
+            <tspan class="t-detail" x={i ? pct(x(s.at)) : 0} dx={i ? 11 : 0} dy="16">{s.detail}</tspan>
+          </text>
+          {i === 0 && <line class="leader" x1={pct(x(s.at))} x2={pct(x(s.at))} y1={ly + 23} y2={a - 2} />}
+        </g>
+      );
+    })}
+    {ticks.map((t) => (
+      <g>
+        <line class="axis" x1={pct(x(t))} x2={pct(x(t))} y1={base} y2={base + 5} />
+        <text class="t-tick" x={pct(x(t))} y={base + 19} text-anchor={x(t) < 2 ? 'start' : x(t) > 98 ? 'end' : 'middle'}>{t}</text>
+      </g>
+    ))}
+    <line class="grid grid--base" x1="0" x2="100%" y1={base} y2={base} />
+    <text class="t-label" x="0" y={base + 39}><tspan class="t-when">{ends[0]}</tspan></text>
+    <text class="t-tick" x="50%" y={base + 39} text-anchor="middle">{axis}</text>
+    <text class="t-label" x="100%" y={base + 39} text-anchor="end"><tspan class="t-when">{ends[1]}</tspan></text>
+  </Plot>
+  <Plot at="narrow" height={N1 + 26} alt={alt}>
+    <text class="t-label" x="0" y="14"><tspan class="t-when">{ends[0]}</tspan></text>
+    <line class="axis" x1="4" x2="4" y1="22" y2={N1} />
+    {all.map((s, i) => {
+      const y = ny(s.at), ly = slots[i]!;
+      return (
+        <g class="mark" data-tip={tip(s.name, s.tips)}>
+          <rect class="hit" x="0" y={ly - 14} width="100%" height="40" />
+          <rect class:list={['bar', s.focus ? 'bar--focus' : 'bar--rest']} x="4" y={y - 2.5} width={Math.max(3, s.drop)} height="5" />
+          <polyline class="lead" points={`${8 + Math.max(3, s.drop)},${y} 56,${y} 74,${ly} 80,${ly}`} />
+          <text class="t-label" y={ly + 4}>
+            <tspan class="t-when" x="86">{s.name}</tspan>
+            <tspan class="t-detail" x="86" dy="16">{s.detail}</tspan>
+          </text>
+        </g>
+      );
+    })}
+    <text class="t-label" x="0" y={N1 + 18}><tspan class="t-when">{ends[1]}</tspan></text>
+  </Plot>
+</Figure>

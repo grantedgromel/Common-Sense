@@ -1,0 +1,15 @@
+---
+/** The item opened for review. The wording is a draft of ours. */
+import Redline from '../../components/Redline.astro';
+interface Props { cite?: string }
+---
+<Redline
+  id="draft-rule"
+  title="Opened for review, not recommended: finish the locks under way before starting another"
+  subtitle="Draft rule for federal appropriations"
+  citation="Draft text. Its place in the statutes is not settled"
+  source="This publication; the reasoning rests on GAO-19-20 (2018) and OMB Circular A-11 (2026)"
+  cite={Astro.props.cite}
+  wording="The words are this publication’s own draft. No bill in Congress is shown here."
+  parts={[{ insert: 'No appropriation may be used to begin construction of an inland navigation lock until every such lock already under construction has been funded to completion.' }]}
+/>

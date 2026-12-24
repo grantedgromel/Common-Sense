@@ -1,0 +1,94 @@
+---
+/**
+ * Vessels against a lock and a channel, drawn to scale. Shapes are HTML boxes sized
+ * in percentages with a fixed aspect ratio, so length and width share 1 scale at any
+ * width and the labels never shrink. The part that does not fit is in the accent.
+ * FT family: magnitude, spatial.
+ */
+import Cite from '../Cite.astro';
+import Figure from './Figure.astro';
+import { figureProps, pct, tip, type FigureProps } from '../../lib/chart';
+
+interface Box { at: number; across: number; length: number; beam: number; ghost?: boolean }
+interface Props extends FigureProps {
+  planHead: string;
+  /**
+   * Vessels from above, in feet. `boxes` draws a tow barge by barge. `draft` is for the
+   * table: leave it out and the table says it was not found. `cite` holds source ids.
+   */
+  vessels: { name: string; detail: string; length: number; beam: number; draft?: number; boxes?: Box[]; cite?: string }[];
+  chamber: { label: string; length: number; beam: number };
+  sectionHead: string;
+  /** Hulls from the end, in feet. `units` splits a hull into barges. */
+  hulls: { name: string; detail: string; beam: number; draft: number; units?: number }[];
+  channel: { label: string; depth: number };
+  legend: { label: string; color: string }[];
+}
+const { planHead, vessels, chamber, sectionHead, hulls, channel, legend } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const span = Math.max(...vessels.map((v) => v.length), chamber.length);
+const w = (v: number) => pct((v / span) * 100);
+const boxesOf = (v: Props['vessels'][number]): Box[] => v.boxes ?? [{ at: 0, across: 0, length: v.length, beam: v.beam }];
+/** Split a box where the chamber ends. */
+const cut = (b: Box) => {
+  const inside = Math.min(b.length, Math.max(0, chamber.length - b.at));
+  return [{ ...b, length: inside, over: false }, { ...b, at: b.at + inside, length: b.length - inside, over: true }].filter((p) => p.length > 0);
+};
+const GAP = 14, EDGE = 6;
+let at = EDGE;
+const placed = hulls.map((h) => { const left = at; at += h.beam + GAP; return { h, left }; });
+const width = at - GAP + EDGE;
+const deepest = Math.max(...hulls.map((h) => h.draft)) + 4;
+const sx = (v: number) => pct((v / width) * 100);
+const sy = (v: number) => pct((v / deepest) * 100);
+---
+<Figure
+  {...props}
+  legend={legend}
+  table={{
+    columns: [{ key: 'name', label: 'Vessel' }, { key: 'length', label: 'Length, ft', align: 'right' }, { key: 'beam', label: 'Width, ft', align: 'right' }, { key: 'draft', label: 'Depth in the water, ft', align: 'right' }],
+    rows: [
+      ...vessels.map((v) => ({ name: v.name, length: v.length.toLocaleString('en-US'), beam: v.beam, draft: v.draft ?? 'Not found' })),
+      { name: chamber.label, length: chamber.length, beam: chamber.beam, draft: '' },
+      { name: channel.label, length: '', beam: '', draft: channel.depth },
+    ],
+  }}
+>
+  <div class="scale" data-plot role="group" aria-label={alt}>
+    <p class="scale__head">{planHead}</p>
+    {vessels.map((v) => (
+      <div class="scale__row mark" data-tip={tip(v.name, [{ label: 'feet long', value: v.length.toLocaleString('en-US') }, { label: 'feet wide', value: String(v.beam) }])}>
+        <p class="scale__name"><b>{v.name}</b><span>{v.detail}{v.cite && <Cite s={v.cite} plain />}</span></p>
+        <div class="scale__lane span" style={`aspect-ratio:${span}/${chamber.beam}`}>
+          {boxesOf(v).flatMap(cut).map((b) => (
+            <span
+              class:list={['scale__box', b.over && 'is-over', b.ghost && 'is-ghost']}
+              style={`left:${w(b.at)};width:${w(b.length)};top:${pct(((b.across + (chamber.beam - v.beam) / 2) / chamber.beam) * 100)};height:${pct((b.beam / chamber.beam) * 100)}`}
+            ></span>
+          ))}
+          <span class="scale__chamber" style={`width:${w(chamber.length)}`}></span>
+        </div>
+      </div>
+    ))}
+    <p class="scale__head">{sectionHead}</p>
+    <div class="scale__section">
+      <div class="scale__hulls" style={`grid-template-columns:${placed.map(({ h }, i) => `${h.beam + (i ? GAP : EDGE)}fr`).join(' ')} ${EDGE}fr`}>
+        {placed.map(({ h }, i) => <p class="scale__name" style={`padding-left:${pct(((i ? GAP : EDGE) / (h.beam + (i ? GAP : EDGE))) * 100)}`}><b>{h.name}</b><span>{h.detail}</span></p>)}
+      </div>
+      <div class="scale__water" style={`aspect-ratio:${width}/${deepest}`}>
+        <span class="scale__bed" style={`top:${sy(channel.depth)}`}></span>
+        {placed.map(({ h, left }) => (
+          <span class="mark" data-tip={tip(h.name, [{ label: 'feet wide', value: String(h.beam) }, { label: 'feet deep in the water', value: String(h.draft) }])}>
+            {Array.from({ length: h.units ?? 1 }, (_, k) => {
+              const part = h.beam / (h.units ?? 1);
+              return <span class="scale__box span" style={`left:${sx(left + k * part)};width:${sx(part)};top:0;height:${sy(Math.min(h.draft, channel.depth))}`}></span>;
+            })}
+            {h.draft > channel.depth && <span class="scale__box is-over" style={`left:${sx(left)};width:${sx(h.beam)};top:${sy(channel.depth)};height:${sy(h.draft - channel.depth)}`}></span>}
+          </span>
+        ))}
+      </div>
+      <p class="scale__bedlabel">{channel.label}</p>
+    </div>
+  </div>
+</Figure>

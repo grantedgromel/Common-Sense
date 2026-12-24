@@ -1,0 +1,49 @@
+---
+/**
+ * Several proposals against the same points: 1 row each, 1 mark per point, and the
+ * reason in words. The marks are the scorecard's: full, half, empty. On a narrow
+ * figure each row opens into its own strip of labeled marks.
+ */
+import Cite from '../Cite.astro';
+import Figure from './Figure.astro';
+import { figureProps, type FigureProps } from '../../lib/chart';
+import type { Verdict } from '../../lib/test';
+interface Props extends FigureProps {
+  points: { key: string; label: string }[];
+  rows: { label: string; reason: string; verdicts: Record<string, Verdict>; focus?: boolean; /** Source ids for this row's reason. */ cite?: string }[];
+  itemHead: string;
+}
+const { points, rows, itemHead } = Astro.props;
+const props = figureProps(Astro.props);
+const words = { met: 'Met', partly: 'Partly met', 'not met': 'Not met' } as const;
+const get = (r: Props['rows'][number], k: string) => {
+  const v = r.verdicts[k];
+  if (!v) throw new Error(`VerdictGrid: "${r.label}" has no verdict on ${k}`);
+  return v;
+};
+---
+<Figure {...props} bare>
+  <ul class="vgrid__key" role="list">
+    {(['met', 'partly', 'not met'] as const).map((v) => <li><span class:list={['vmark', `vmark--${v.replace(' ', '-')}`]}></span>{words[v]}</li>)}
+  </ul>
+  <table class="table vgrid" role="table">
+    <caption class="visually-hidden">{props.title}</caption>
+    <thead role="rowgroup">
+      <tr role="row"><th scope="col" role="columnheader">{itemHead}</th>{points.map((p) => <th scope="col" role="columnheader" class="vgrid__v">{p.label}</th>)}</tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map((r) => (
+        <tr role="row" class:list={[r.focus && 'is-focus']}>
+          <th scope="row" role="rowheader">{r.label}<span class="matrix__detail">{r.reason}{r.cite && <Cite s={r.cite} plain />}</span></th>
+          {points.map((p) => (
+            <td class="vgrid__v" role="cell">
+              <span class="vgrid__p" aria-hidden="true">{p.label}</span>
+              <span class:list={['vmark', `vmark--${get(r, p.key).replace(' ', '-')}`]} title={`${p.label}: ${words[get(r, p.key)].toLowerCase()}`}></span>
+              <span class="visually-hidden">{words[get(r, p.key)]}</span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Figure>

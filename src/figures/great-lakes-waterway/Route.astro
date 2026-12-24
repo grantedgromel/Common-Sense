@@ -1,0 +1,32 @@
+---
+/** Article II signature figure. Miles, lifts and chambers are read from locks.csv. */
+import StepProfile from '../../components/charts/StepProfile.astro';
+import { locks } from './data';
+interface Props { cite?: string }
+const [harbor, ...route] = locks;
+if (harbor!.name !== 'Chicago Harbor Lock' || route.length !== 8) throw new Error('Route: the lake end of locks.csv has changed');
+const size = (l: (typeof locks)[number]) => `${l.length.toLocaleString('en-US')} x ${l.width} ft`;
+const common = (l: (typeof locks)[number]) => [
+  { label: 'miles above the Mississippi', value: String(l.mile) },
+  { label: 'feet long, the lock chamber', value: l.length.toLocaleString('en-US') },
+  { label: 'opened', value: l.year },
+];
+const short = route.filter((l) => l.length === 600).length;
+---
+<StepProfile
+  id="route"
+  title="9 locks join Lake Michigan to the Mississippi, and none is long enough for a full tow"
+  subtitle={`The Illinois Waterway from the side: ${harbor!.mile} miles and 8 steps down. A full tow of 15 barges is just under 1,200 feet long`}
+  source="U.S. Army Corps of Engineers, Lockport water control manual (2024); Historic American Engineering Record, Illinois Waterway; river miles below Lockport as compiled by Wikipedia"
+  cite={Astro.props.cite}
+  note="Drops are greatly stretched against distance; on a narrow screen each bar is as long as its lock’s lift. The 8 lifts add to about 162 feet. The Corps gives the total as 140, and the elevations of the 2 ends in the engineering record are 159 apart. The sources do not explain the difference. The Corps gives the length as 327 miles and the engineering record as 336."
+  alt={`A staircase from Lake Michigan down to the Mississippi. ${short} of the 9 lock chambers are 600 by 110 feet. The longest, O’Brien, is 1,000 feet.`}
+  steps={route.map((l) => ({
+    name: l.name.replace('Thomas J. O\'Brien', 'O’Brien'), at: l.mile, drop: l.lift, focus: l.length === 600,
+    detail: `${size(l)}, ${l.year}`, tips: [{ label: 'feet of lift', value: String(l.lift) }, ...common(l)],
+  }))}
+  aside={{ name: 'Chicago Harbor Lock', at: harbor!.mile, detail: `${harbor!.length} ft long, ${harbor!.year}. The other way in`, tips: common(harbor!), focus: true }}
+  from={harbor!.mile} ticks={[300, 200, 100, 0]}
+  ends={['Lake Michigan', 'Mississippi River']} axis="Miles above the Mississippi" dropHead="Lift, feet"
+  legend={[{ label: 'Lock chamber 600 feet long', color: 'var(--accent)' }, { label: '1,000 feet long', color: 'var(--series-rest)' }]}
+/>
