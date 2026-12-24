@@ -44,6 +44,8 @@ const articles = defineCollection({
       updated: z.coerce.date().optional(),
       /** Verdicts on the 7 points of the review. Required to publish. */
       scorecard: z.array(point).default([]),
+      /** What the verdicts cover, when that is less than the whole plan. Printed at the head of the review. */
+      scope: z.string().optional(),
       sources: z.array(source).default([]),
       /** Set while a published item goes through the 7 points again because the evidence changed. Says what changed, in 1 sentence. */
       review: z.string().optional(),

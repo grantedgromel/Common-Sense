@@ -9,7 +9,7 @@ import Figure from './Figure.astro';
 import Plot from './Plot.astro';
 import { figureProps, settle, tip, wrap, type FigureProps } from '../../lib/chart';
 
-interface Event { at: number; when: string; side: 'toward' | 'away'; label: string; detail?: string; focus?: boolean }
+interface Event { at: number; when: string; side: 'toward' | 'away'; label: string; detail?: string; focus?: boolean; /** Source ids, listed in the data table. */ cite?: string }
 interface Props extends FigureProps {
   events: Event[];
   domain: [number, number];
@@ -51,8 +51,8 @@ const data = (e: Event) => tip(e.when, [{ label: `${e.label}. ${sides[e.side]}`,
 <Figure
   {...props}
   table={{
-    columns: [{ key: 'when', label: 'Date' }, { key: 'side', label: 'Direction' }, { key: 'label', label: 'Act' }, { key: 'detail', label: detailHead }],
-    rows: events.map((e) => ({ when: e.when, side: short(e), label: e.label, detail: e.detail ?? '' })),
+    columns: [{ key: 'when', label: 'Date' }, { key: 'side', label: 'Direction' }, { key: 'label', label: 'Act' }, { key: 'detail', label: detailHead }, ...(events.some((e) => e.cite) ? [{ key: 'cite', label: 'Source', cites: true }] : [])],
+    rows: events.map((e) => ({ when: e.when, side: short(e), label: e.label, detail: e.detail ?? '', cite: e.cite ?? '' })),
   }}
 >
   <Plot at="wide" height={wide.height} alt={alt}>

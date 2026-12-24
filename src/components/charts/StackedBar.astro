@@ -13,7 +13,7 @@ interface Props extends FigureProps {
   /** In reading order, left to right. */
   answers: { key: string; label: string; tone: Tone; side?: 'left' | 'right' | 'apart' }[];
   /** `heading` opens a named set of rows above this one. */
-  groups: { label: string; values: Record<string, number>; heading?: string }[];
+  groups: { label: string; values: Record<string, number>; heading?: string; /** Source ids, listed in the data table. */ cite?: string }[];
   mode?: 'stacked' | 'diverging';
   format?: (v: number) => string;
   groupHead?: string;
@@ -76,8 +76,8 @@ const modes = [
   {...props}
   legend={answers.map((a) => ({ label: a.label, color: FILL[a.tone] }))}
   table={{
-    columns: [{ key: 'group', label: groupHead }, ...answers.map((a) => ({ key: a.key, label: a.label, align: 'right' as const }))],
-    rows: groups.map((g) => ({ group: g.label, ...Object.fromEntries(answers.map((a) => [a.key, format(val(g, a.key))])) })),
+    columns: [{ key: 'group', label: groupHead }, ...answers.map((a) => ({ key: a.key, label: a.label, align: 'right' as const })), ...(groups.some((g) => g.cite) ? [{ key: 'cite', label: 'Source', cites: true }] : [])],
+    rows: groups.map((g) => ({ group: g.label, cite: g.cite ?? '', ...Object.fromEntries(answers.map((a) => [a.key, format(val(g, a.key))])) })),
   }}
 >
   {modes.map((m) => {

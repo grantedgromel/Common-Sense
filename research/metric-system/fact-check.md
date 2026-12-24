@@ -262,3 +262,40 @@ Checked only against the dossier or search extracts.
 5. **Mars Climate Orbiter and Korean Air as evidence for a domestic label law.** The Orbiter contract already required metric and a contractor did not follow it. The Korean Air crash involved a Korean crew in Chinese airspace, and the world standard there is feet. The dossier says American adoption "would not have prevented it", and the article does not.
 6. **Section title "Where someone owned the decision, the work got done".** Canada owned the decision, with a commission, and did not finish. The title is a thesis drawn from selected cases.
 7. **"it means much of the gain has been collected"** (last item). A fair concession, but no source measures how much. Label it as our judgment.
+
+## Corrections applied
+
+Applied 2026-12-24. The findings above are left as written; they describe the article before this pass.
+
+- **F1.** Fixed as recommended. The row is "Toward"; section 3 puts the lock-in in the label law as first written. The highlighted row is now December 1975, the act with no deadline.
+- **F2.** Fixed as recommended. The "55 years" sentence is gone. GAO 1978 and 1979 and the 2021 schooling study are in section 2; the study is labeled abstract only and is not used in the scorecard.
+- **F3.** Fixed as recommended.
+- **F4.** Fixed, and taken further. The redline has a second part, ours, with a 2-year date for both agencies and a sentence that makes the label lawful on that date if the rules are late. FDA's unfinished rules lead section 7. The procedure (21 U.S.C. 371(e)) and the 2004 withdrawal were added; this report cites only the 2003 notice of intent.
+- **F5.** Fixed as recommended. The 3 comparisons are drawn in the figure. Section 2 is retitled "Some errors start where the 2 systems meet".
+- **F6.** Fixed as recommended.
+- **F7.** Fixed as recommended.
+- **F8.** Fixed as recommended.
+- **F9.** Fixed with NIST's 2009 wording, which keeps the exemption. All 4 amended paragraphs are printed.
+- **F10.** Fixed as recommended, in the text and the log.
+- **F11.** Fixed as recommended.
+- **F12.** Fixed as recommended.
+- **F13.** Fixed as recommended, and the log row for 1988 carries the date.
+- **F14.** Fixed as recommended.
+- **F15.** Fixed as recommended.
+- **F16.** Fixed as recommended.
+- **F17.** Fixed as recommended, citing SP 345-4.
+- **F18.** Fixed as recommended.
+- **F19.** Fixed as recommended.
+- **F20.** Fixed as recommended.
+- **F21.** Fixed as recommended.
+- **F22.** Fixed as recommended.
+- **F23.** Fixed as recommended.
+- **F24.** Fixed as recommended.
+- **F25.** Fixed as recommended.
+- **F26.** Fixed as recommended.
+- **F27.** All 5 citations corrected. Printers point to the full report, p. 37. Gasoline cites the Energy Information Administration. Grade 5 has its own source. Road mileage is recomputed from the 2025 rows and is now 75.8%. Canada: no later source could be opened, so the text says only what the newsletter shows, that the closing was announced in 1984.
+- **F28.** Fixed: the source note gives the address of the primary. The method note itself never said this; the source entry did.
+- **F29.** Fixed differently. The 2018 wording is no longer printed. The 2009 wording also ends paragraph (2) with a period, and the note says so.
+- **Absence claims.** All worded as the limits of a search. The estimates title now says "that we found" in substance: "The last broad official estimate we found is from 1971". GAO's 1978 report could still not be opened, and the method note says so.
+- **Consistency.** The source list now has 69 entries, numbered in the order a reader meets them. Long runs of numbers under figures moved into the rows or the data tables. "A quarter" is "about 25%". The Procter & Gamble line is paraphrased.
+- **Judgment calls.** 1: `defect` is `partly`. 2: the review scores stages 1 to 3 and says so; `payback` stays `partly`. 3: `prior-art` stays `met` for stages 1 to 3 only, with the limits stated. 4: section 6 says GAO has tried, why we would ask again, and what happens if it fails. 5: section 2 says neither accident is evidence for stage 1. 6: section 4 is retitled. 7: labeled as our judgment.

@@ -41,7 +41,7 @@ export const fullCustomary = { steps: fullFactors.length, multipliers: new Set(f
 export const log = parseCsv(timelineCsv).map((r) => {
   const [y, m = '7', d = '1'] = r.date!.split('-');
   if (r.side !== 'toward' && r.side !== 'away') throw new Error(`Article I data: ${r.date} has no side`);
-  return { at: Number(y) + (Number(m) - 1) / 12 + (Number(d) - 1) / 365, when: r.when!, side: r.side as 'toward' | 'away', label: r.event!, detail: r.office! };
+  return { at: Number(y) + (Number(m) - 1) / 12 + (Number(d) - 1) / 365, when: r.when!, side: r.side as 'toward' | 'away', label: r.event!, detail: r.office!, cite: r.cite! };
 });
 
 const sectors = parseCsv(sectorsCsv);

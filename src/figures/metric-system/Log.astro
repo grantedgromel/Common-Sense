@@ -2,18 +2,16 @@
 /** The migration as a log, 1971-2018. Rows are chosen and explained in README-article-1.md. */
 import TwoSidedLog from '../../components/charts/TwoSidedLog.astro';
 import { log } from './data';
-interface Props { cite?: string }
 ---
 <TwoSidedLog
   id="log"
   title="The changeover has started and stopped since 1971, with no national end date"
   subtitle="Federal acts, votes and proposals on units of measure, 1971-2018, by direction"
-  source="Statutes, orders, rules and agency papers, listed in the article’s notes"
-  cite={Astro.props.cite}
-  note="A selection of 15 entries; the classification is ours. The 1992 act points both ways: it added metric to labels, and it made customary units permanent on them. The December 2009 and June 2018 drafts were proposals and were not enacted."
-  alt="Two-sided timeline. Steps toward 1 system: 1971, 1975, 1979, 1988, 1991, December 2009 and 2018. Steps back: 1974, 1982, 1992, 1994, 1995, 1996, 1998 and December 2009. The 1992 label act is highlighted."
+  source="Statutes, orders, rules and agency papers. The data table names the source of each entry"
+  note="A selection of 16 entries; the classification is ours. The 1992 act added metric to labels. It left in place the older requirement for customary units, so metric still could not stand alone. The December 2009 and June 2018 drafts were proposals and were not enacted."
+  alt="Two-sided timeline. Steps toward 1 system: 1971, 1975, 1979, 1988, 1991, 1992, December 2009 and 2018. Steps back: 1974, 1982, 1994, 1995, 1996, 1998, 2004 and December 2009. The 1975 act, which set no deadline, is highlighted."
   domain={[1970, 2020]} ticks={[1970, 1985, 2000, 2015]}
   sides={{ away: 'Away from 1 system', toward: 'Toward 1 system' }}
   detailHead="Office"
-  events={log.map((e) => ({ ...e, focus: e.when === 'August 1992' }))}
+  events={log.map((e) => ({ ...e, focus: e.when === 'December 1975' }))}
 />

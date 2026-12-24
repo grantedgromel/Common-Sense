@@ -84,7 +84,7 @@ export interface TipRow { label: string; value: string; color?: string }
 /** Serialized onto marks as data-tip and read by scripts/enhance.ts. */
 export const tip = (title: string, rows: TipRow[]) => JSON.stringify({ title, rows });
 
-export interface TableColumn { key: string; label: string; align?: 'left' | 'right' }
+export interface TableColumn { key: string; label: string; align?: 'left' | 'right'; /** Cells hold source ids, shown as numbered links. */ cites?: boolean }
 export type TableRow = Record<string, string | number>;
 export interface TableData { columns: TableColumn[]; rows: TableRow[] }
 

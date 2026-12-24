@@ -1,7 +1,8 @@
 ---
 /**
  * Stages on a scale of years from a start, with 1 gate. FT family: change over
- * time (Gantt). An open-ended stage is drawn as an outline.
+ * time (Gantt). An open-ended stage is drawn as an outline, and a stage that may never
+ * start as a dashed one.
  */
 import { scaleLinear } from 'd3-scale';
 import Figure from './Figure.astro';
@@ -9,7 +10,7 @@ import Plot from './Plot.astro';
 import { figureProps, pct, tip, wrap, type FigureProps } from '../../lib/chart';
 
 interface Props extends FigureProps {
-  stages: { label: string; detail: string; from: number; to: number; open?: boolean; focus?: boolean }[];
+  stages: { label: string; detail: string; from: number; to: number; open?: boolean; focus?: boolean; /** Depends on the gate and is not yet recommended. */ held?: boolean }[];
   years: number;
   ticks: number[];
   gate: { at: number; label: string };
@@ -20,7 +21,7 @@ const { stages, years, ticks, gate } = Astro.props;
 const props = figureProps(Astro.props);
 const alt = props.alt ?? props.title;
 const x = scaleLinear([0, years], [0, 100]);
-const span = (s: Props['stages'][number]) => (s.open ? `From year ${s.from}, no end date` : `Year ${s.from} to year ${s.to}`);
+const span = (s: Props['stages'][number]) => (s.open ? `From year ${s.from}, no end date` : `Year ${s.from} to year ${s.to}${s.held ? ', only if the gate opens' : ''}`);
 const LEFT = 320, TOP = 28;
 let y = TOP;
 const wide = stages.map((s) => {
@@ -69,7 +70,7 @@ const bands = (l: (typeof layouts)[number]): [number, number][] => (l.left ? [[T
             {lines.map((t, k) => <tspan class="t-when" x={-l.left} dy={k ? 16 : 0}>{t}</tspan>)}
             {detail.map((t) => <tspan class="t-detail" x={-l.left} dy="16">{t}</tspan>)}
           </text>
-          <rect class:list={['bar', s.open ? 'bar--open' : s.focus ? 'bar--focus' : 'bar--rest', 'draw-bar']} x={pct(x(s.from))} width={pct(x(s.to) - x(s.from))} y={cy - bar / 2} height={bar} />
+          <rect class:list={['bar', s.open ? 'bar--open' : s.held ? 'bar--open bar--held' : s.focus ? 'bar--focus' : 'bar--rest', 'draw-bar']} x={pct(x(s.from))} width={pct(x(s.to) - x(s.from))} y={cy - bar / 2} height={bar} />
         </g>
       ))}
     </Plot>

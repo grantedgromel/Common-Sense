@@ -10,6 +10,7 @@
 .fig__foot { margin-top: var(--space-4); }
 .fig__source { font: 400 var(--text-caption) / 18px var(--font-sans); color: var(--muted); max-width: 38em; }
 .fig__source .cite { vertical-align: 0.4em; }
+.table .cites .cite { font-size: var(--text-data); line-height: inherit; vertical-align: baseline; }
 
 /* Plots: 2 layouts, chosen by the width of the figure, not of the window. */
 .plot { position: relative; min-width: 0; }
@@ -63,6 +64,7 @@
 .interval { stroke: var(--series-rest); stroke-width: 2.5; }
 .is-focus > .interval { stroke: var(--accent); }
 .bar--open { fill: var(--ground); stroke: var(--series-rest); stroke-width: 2; }
+.bar--held { stroke-dasharray: 5 4; }
 .gate { stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .is-focus > .event:not(.event--open), .is-focus > svg > .event:not(.event--open), .is-focus > .span { fill: var(--accent); }
 .rail { stroke: var(--series-rest); stroke-width: 2; }
@@ -128,7 +130,8 @@
   .table--stack tbody tr { display: block; padding: 10px 8px; border-bottom: 1px solid var(--hairline); }
   .table--stack tbody tr:last-child { border-bottom-color: var(--border-strong); }
   .table--stack tbody tr > *, .table--stack tbody tr > :first-child { display: block; padding: 0; border: 0; text-align: left; }
-  .table--stack tbody td { display: grid; grid-template-columns: 5rem 1fr; margin-top: 3px; }
+  .table--stack tbody td, .table--stack tbody td.num { display: grid; grid-template-columns: 5rem 1fr; column-gap: 8px; margin-top: 3px; text-align: left; }
+  .table--stack .num + :not(.num) { padding-left: 0; }
   .table--stack tbody td::before { content: attr(data-label); color: var(--muted); }
 }
 
@@ -136,6 +139,7 @@
 .redline { max-width: var(--measure); padding-block: var(--space-4); border-block: 1px solid var(--ink); }
 .redline__cite { font-style: italic; font-size: var(--text-body-sm); color: var(--ink-2); }
 .redline__text { margin-top: var(--space-3); font-size: var(--text-body); line-height: 1.6; font-variant-numeric: oldstyle-nums; }
+.redline__heading { margin-top: var(--space-5); font: 700 var(--text-data) / 20px var(--font-sans); }
 .redline__text--sub { padding-left: 1.4em; }
 .redline del { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .redline ins { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }

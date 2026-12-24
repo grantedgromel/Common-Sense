@@ -42,7 +42,7 @@ const id = Astro.props.id ?? slugify(title);
   {!bare && table && (
     <details class="fig__data">
       <summary>Show the data</summary>
-      <DataTable {...table} caption={title} />
+      <DataTable {...table} caption={title} stack={table.columns.length > 4} />
     </details>
   )}
 </figure>

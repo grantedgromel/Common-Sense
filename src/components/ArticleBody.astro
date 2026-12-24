@@ -14,6 +14,7 @@ const test = await Astro.slots.render('test');
 {data.scorecard.length > 0 && (
   <Fragment>
     <h2 id="the-review">The review</h2>
+    {data.scope && <p>{data.scope}</p>}
     <Fragment set:html={test} />
   </Fragment>
 )}

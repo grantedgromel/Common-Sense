@@ -2,20 +2,18 @@
 /** 4 separate polls, and the 2022 poll by age. The polls differ in wording and method: this is not a trend. */
 import StackedBar from '../../components/charts/StackedBar.astro';
 import { poll } from './data';
-interface Props { cite?: string }
-const row = (label: string, yes: number, no: number, heading?: string) => ({ label, heading, values: { no, yes, none: 100 - yes - no } });
+const row = (label: string, yes: number, no: number, cite: string, heading?: string) => ({ label, heading, cite, values: { no, yes, none: 100 - yes - no } });
 const SRC = ['Survey Research Center', '1970-10'] as const, G = ['Gallup', '1977'] as const, R = ['Rasmussen', '2015'] as const, Y = ['YouGov', '2022-08'] as const;
 // Gallup's opposition was published as a share of the people who had heard of metric.
 const gallupNo = Math.round((poll(...G, 'has heard of the metric system') * poll(...G, 'opposed', 'those aware of the metric system')) / 100);
-const age = (label: string, group: string, heading?: string) => row(label, poll(...Y, 'would prefer', group), poll(...Y, 'would prefer not', group), heading);
+const age = (label: string, group: string, heading?: string) => row(label, poll(...Y, 'would prefer', group), poll(...Y, 'would prefer not', group), 'yougov-2022', heading);
 ---
 <StackedBar
   id="polls"
   title="In 4 polls over 52 years, more people opposed the change than wanted it"
   subtitle="Share of U.S. respondents for and against changing to metric, %"
-  source="National Bureau of Standards (1971); JAMA and CNN on Gallup (1977); Rasmussen Reports (2015); YouGov (2022)"
-  cite={Astro.props.cite}
-  note="The questions, samples and methods differ, so read each poll alone and not as a trend. The 1977 figure against is our calculation: 60% of the 74% who had heard of metric. The last column is 100 less the 2 answers. The 2022 poll asked 1,000 adult citizens about metric “for all measures”; its margin is 3.3 points, and larger for an age group."
+  source="National Bureau of Standards; Gallup, as reported by JAMA and CNN; Rasmussen Reports; YouGov"
+  note="The questions, samples and methods differ, so read each poll alone and not as a trend. The 1977 figure against is our calculation: 60% of the 74% who had heard of metric. The last column is 100 less the 2 answers. The 2022 poll surveyed 1,000 adult citizens, 982 of whom answered this question, about metric “for all measures”; 202 of those were under 30. Its margin is 3.3 points, and larger for an age group. Another 2 results with less documentation came out higher, at 28% for in 2015 and 32% in 2016, and are not drawn."
   alt="In 1970, 25% for and 59% against. In 1977, 24% and 44%. In 2015, 21% and 64%. In 2022, 25% and 48%. By age in 2022: 35% for and 31% against at 18 to 29, 30% and 33% at 30 to 44, 20% and 57% at 45 to 64, 17% and 67% at 65 and over."
   mode="diverging" groupHead="Poll or age group"
   answers={[
@@ -24,10 +22,10 @@ const age = (label: string, group: string, heading?: string) => row(label, poll(
     { key: 'none', label: 'Not sure, no opinion or not asked', tone: 'neither', side: 'apart' },
   ]}
   groups={[
-    row('1970, Survey Research Center', poll(...SRC, 'good idea'), poll(...SRC, 'bad idea'), '4 polls'),
-    row('1977, Gallup', poll(...G, 'would like to see it adopted'), gallupNo),
-    row('2015, Rasmussen (likely voters)', poll(...R, 'should adopt'), poll(...R, 'opposed')),
-    row('2022, YouGov', poll(...Y, 'would prefer'), poll(...Y, 'would prefer not')),
+    row('1970, Survey Research Center', poll(...SRC, 'good idea'), poll(...SRC, 'bad idea'), 'srs-1970', '4 polls'),
+    row('1977, Gallup', poll(...G, 'would like to see it adopted'), gallupNo, 'jama-1977, cnn-gallup'),
+    row('2015, Rasmussen (likely voters)', poll(...R, 'should adopt'), poll(...R, 'opposed'), 'rasmussen'),
+    row('2022, YouGov', poll(...Y, 'would prefer'), poll(...Y, 'would prefer not'), 'yougov-2022'),
     age('18 to 29', '18-29', '2022 poll, by age'), age('30 to 44', '30-44'), age('45 to 64', '45-64'), age('65 and over', '65+'),
   ]}
 />

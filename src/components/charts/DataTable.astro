@@ -1,5 +1,6 @@
 ---
 import type { TableData } from '../../lib/chart';
+import Cite from '../Cite.astro';
 interface Props extends TableData {
   caption: string;
   /** Row index to mark as the story. */
@@ -11,7 +12,9 @@ interface Props extends TableData {
 }
 // A stacked table is laid out as blocks, and some browsers then drop its table semantics.
 const role = <T extends string>(r: T): T | undefined => (Astro.props.stack ? r : undefined);
-const { columns, rows, caption, highlight, stack, rowHeaders = true } = Astro.props;
+const { rows, caption, highlight, stack, rowHeaders = true } = Astro.props;
+// Outside an article there is no source list to link to, so the column is dropped.
+const columns = Astro.props.columns.filter((c) => !c.cites || Astro.locals.citations);
 ---
 
 <div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
@@ -28,7 +31,7 @@ const { columns, rows, caption, highlight, stack, rowHeaders = true } = Astro.pr
           {columns.map((c, j) =>
             j === 0 && rowHeaders
               ? <th scope="row" role={role('rowheader')} class:list={[c.align === 'right' && 'num']}>{row[c.key]}</th>
-              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num']}>{row[c.key]}</td>
+              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num', c.cites && 'cites']}>{c.cites ? <span><Cite s={String(row[c.key] ?? '')} plain /></span> : row[c.key]}</td>
           )}
         </tr>
       ))}
