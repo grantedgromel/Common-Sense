@@ -1,0 +1,96 @@
+---
+/**
+ * Change over time in separate panels, for series that must not share an axis
+ * because their units, scopes or sources differ. Each panel has its own scale from
+ * 0. `runs` are joined up; `points` stand alone, so a gap in a record stays a gap.
+ */
+import { scaleLinear } from 'd3-scale';
+import { line as d3line } from 'd3-shape';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { digits, figureProps, pct, tip, type FigureProps } from '../../lib/chart';
+
+interface Point { x: number; y: number }
+interface Panel {
+  name: string; unit: string; run: Point[];
+  /** `estimate` draws the ring hollow and says so. */
+  points?: (Point & { estimate?: boolean })[];
+  /** Years to print the value of. */
+  label: number[];
+  /** Labels that read better under the mark. */
+  below?: number[];
+}
+interface Props extends FigureProps { panels: Panel[]; xDomain: [number, number]; xTicks: number[]; format?: (v: number) => string }
+const { panels, xDomain, xTicks, format = digits(1) } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const x = scaleLinear(xDomain, [0, 100]);
+const TOP = 26, H = 170;
+const drawn = panels.map((p) => {
+  const all: (Point & { estimate?: boolean })[] = [...p.run, ...(p.points ?? [])];
+  const scale = scaleLinear([0, Math.max(...all.map((d) => d.y)) * 1.04], [TOP + H, TOP]).nice(3);
+  const cols = all.map((d, i) => {
+    const a = i ? (x(all[i - 1]!.x) + x(d.x)) / 2 : 0, b = i < all.length - 1 ? (x(d.x) + x(all[i + 1]!.x)) / 2 : 100;
+    return { d, a, w: b - a };
+  });
+  return { p, all, y: scale, ticks: scale.ticks(3), cols, path: d3line<Point>((d) => x(d.x), (d) => scale(d.y))(p.run) ?? '' };
+});
+const years = [...new Set(panels.flatMap((p) => [...p.run, ...(p.points ?? [])].map((d) => d.x)))].sort((a, b) => a - b);
+const find = (p: Panel, year: number) => [...p.run, ...(p.points ?? [])].find((d) => d.x === year);
+---
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'year', label: 'Year' }, ...panels.map((p, i) => ({ key: `p${i}`, label: `${p.name}, ${p.unit}`, align: 'right' as const }))],
+    rows: years.map((year) => ({ year, ...Object.fromEntries(panels.map((p, i) => { const d = find(p, year); return [`p${i}`, d ? format(d.y) : '']; })) })),
+  }}
+>
+  <div class="panels">
+    {drawn.map(({ p, all, y, ticks, cols, path }, n) => (
+      <div>
+        <p class="panels__head"><b>{p.name}</b><span>{p.unit}</span></p>
+        <Plot height={TOP + H + 28} left={32} right={10} alt={`${p.name}, ${p.unit}. ${alt}`}>
+          {ticks.map((t) => (
+            <g>
+              <line class:list={['grid', t === 0 && 'grid--base']} x1="0" x2="100%" y1={y(t)} y2={y(t)} />
+              <text class="t-tick" text-anchor="end" x="-8" y={y(t) + 4}>{t}</text>
+            </g>
+          ))}
+          {xTicks.map((t) => (
+            <g>
+              <line class="axis" x1={pct(x(t))} x2={pct(x(t))} y1={TOP + H} y2={TOP + H + 5} />
+              <text class="t-tick" x={pct(x(t))} y={TOP + H + 20} text-anchor="middle">{t}</text>
+            </g>
+          ))}
+          <clipPath id={`${props.id}-p${n}`}><rect class="draw-wipe" x="-4" y="0" width="104%" height={TOP + H + 4} /></clipPath>
+          <g clip-path={`url(#${props.id}-p${n})`}>
+            <svg x="0" y="0" width="100%" height={TOP + H} viewBox={`0 0 100 ${TOP + H}`} preserveAspectRatio="none" overflow="visible">
+              <path class="line line--focus" d={path} vector-effect="non-scaling-stroke" />
+            </svg>
+          </g>
+          <g class="draw-late draw-last">
+            {(p.points ?? []).map((d) => <circle class:list={['lone', d.estimate && 'lone--est']} cx={pct(x(d.x))} cy={y(d.y)} r="4.5" />)}
+            {p.label.map((year) => {
+              const d = all.find((q) => q.x === year)!;
+              const px = x(year);
+              return (
+                <text class="t-tick t-tick--halo t-mark" x={pct(px)} y={p.below?.includes(year) ? y(d.y) + 22 : y(d.y) - 10} text-anchor={px > 84 ? 'end' : px < 12 ? 'start' : 'middle'} dx={px > 84 ? 8 : 0}>
+                  <tspan class="t-when">{format(d.y)}</tspan><tspan dx="4">{year}</tspan>
+                </text>
+              );
+            })}
+          </g>
+          {cols.map(({ d, a, w }) => (
+            <g class="mark mark--column" data-tip={tip(String(d.x), [{ label: `${p.unit}${d.estimate ? ', estimate' : ''}`, value: format(d.y) }])}>
+              <rect class="hit" x={pct(a)} width={pct(w)} y="0" height={TOP + H} />
+              <g class="cursor">
+                <line class="cursor__line" x1={pct(x(d.x))} x2={pct(x(d.x))} y1={TOP} y2={TOP + H} />
+                <circle class="dot" cx={pct(x(d.x))} cy={y(d.y)} r="4" fill="var(--accent)" />
+              </g>
+            </g>
+          ))}
+        </Plot>
+      </div>
+    ))}
+  </div>
+</Figure>

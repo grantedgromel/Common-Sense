@@ -1,0 +1,34 @@
+---
+/** Vessels against the river, to scale. Sizes are read from vessels.csv. */
+import ScaleDrawing from '../../components/charts/ScaleDrawing.astro';
+import { locks, vessel } from './data';
+interface Props { cite?: string }
+const laker = vessel('1,000-foot'), ship = vessel('Seaway-maximum'), barge = vessel('Standard jumbo'), tow = vessel('River tow');
+const std = locks.find((l) => l.name === 'Peoria')!;
+const barges = Array.from({ length: 15 }, (_, i) => ({ at: Math.floor(i / 3) * barge.length, across: (i % 3) * barge.beam, length: barge.length, beam: barge.beam }));
+const boat = { at: 5 * barge.length, across: barge.beam, length: tow.length - 5 * barge.length, beam: barge.beam, ghost: true };
+---
+<ScaleDrawing
+  id="vessels"
+  title="Ships are too long and too deep for the river. A barge tow is only too long"
+  subtitle="Vessels against the standard lock and channel of the Illinois Waterway, feet"
+  source="Seaway operator; Congressional Research Service (2016, 2018); U.S. Army Corps of Engineers (2024)"
+  cite={Astro.props.cite}
+  note="Length and width share 1 scale in each drawing, and the second drawing is larger than the first. The towboat is drawn as the rest of the tow’s 1,200 feet. Barges are drawn loaded to the full depth of the channel. We found no citable loaded depth for a 1,000-foot lake freighter."
+  alt="A 1,000-foot lake freighter, a 740-foot Seaway ship and a 1,200-foot tow all stick out of a 600-foot lock. A single barge fits. The ship reaches 26.5 feet down in a channel 9 feet deep."
+  legend={[{ label: 'Fits', color: 'var(--series-rest)' }, { label: 'Does not fit', color: 'var(--accent)' }]}
+  planHead="From above, against a 600-foot lock (dashed)"
+  chamber={{ label: 'Lock chamber', length: std.length, beam: std.width }}
+  vessels={[
+    { name: 'Largest lake freighter', detail: '1,000 ft long. Upper lakes only', ...laker },
+    { name: 'Seaway-size ship', detail: '740 ft long. Lakes and ocean', ...ship },
+    { name: 'Tow of 15 barges', detail: 'Just under 1,200 ft long with its towboat. Passes in 2 halves', ...tow, boxes: [...barges, boat] },
+    { name: 'River barge', detail: '195 ft long', ...barge },
+  ]}
+  sectionHead="From the end, against a 9-foot channel (dashed)"
+  channel={{ label: 'Shaded: below the maintained 9-foot channel', depth: barge.draft! }}
+  hulls={[
+    { name: 'Seaway-size ship', detail: `Draws up to ${ship.draft} ft`, beam: ship.beam, draft: ship.draft! },
+    { name: 'Tow of 15 barges', detail: `3 abreast, ${tow.draft} ft`, beam: tow.beam, draft: tow.draft!, units: 3 },
+  ]}
+/>

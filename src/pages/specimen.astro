@@ -13,6 +13,11 @@ import LabelRedline from '../figures/metric-system/LabelRedline.astro';
 import Log from '../figures/metric-system/Log.astro';
 import Sectors from '../figures/metric-system/Sectors.astro';
 import Stages from '../figures/metric-system/Stages.astro';
+import Route from '../figures/great-lakes-waterway/Route.astro';
+import Vessels from '../figures/great-lakes-waterway/Vessels.astro';
+import Traffic from '../figures/great-lakes-waterway/Traffic.astro';
+import LockCosts from '../figures/great-lakes-waterway/LockCosts.astro';
+import Candidates from '../figures/great-lakes-waterway/Candidates.astro';
 import Verdict from '../components/Verdict.astro';
 import { digits, percent } from '../lib/chart';
 
@@ -164,6 +169,12 @@ const ages = [['18 to 29', 19, 71, 10], ['30 to 39', 18, 74, 8], ['40 to 49', 32
         { unit: 'Pound', value: '0.45359237 kg', how: 'Defined' }, { unit: 'Short ton', value: '907.18474 kg', how: '2,000 pounds' },
       ]}
     />
+
+    <Route />
+    <Vessels />
+    <Traffic />
+    <LockCosts />
+    <Candidates />
   </div></div>
 </Base>
 <style>

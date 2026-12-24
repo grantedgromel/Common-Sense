@@ -1,0 +1,20 @@
+---
+/** The 11 candidate fixes against the 7 points. Verdicts and reasons are read from article-2-candidates.csv. */
+import VerdictGrid from '../../components/charts/VerdictGrid.astro';
+import { candidates } from './data';
+interface Props { cite?: string }
+const survivors = candidates.filter((c) => !Object.values(c.verdicts).includes('not met'));
+if (candidates.length !== 11 || survivors.map((c) => c.letter).join('') !== 'DEFK' || candidates.some((c) => Object.values(c.verdicts).every((v) => v === 'met'))) throw new Error('Candidates: the title and the text no longer match the data');
+// The proposal as submitted comes first. The rest keep the dossier's order.
+const rows = [...candidates].sort((a, b) => Number(b.letter === 'I') - Number(a.letter === 'I'));
+---
+<VerdictGrid
+  id="candidates"
+  title={`Of ${candidates.length} ideas for this waterway, none meets all 7 points and only ${survivors.length} avoid a failed one`}
+  subtitle="Our verdicts on each idea against the 7 points of the review. Shaded: the proposal as submitted, and the item we opened"
+  source="This publication’s review of the evidence cited in this article"
+  cite={Astro.props.cite}
+  itemHead="Idea, and what decided it"
+  points={[{ key: 'defect', label: 'Defect' }, { key: 'fix', label: 'Fix' }, { key: 'prior-art', label: 'Prior art' }, { key: 'cost', label: 'Cost' }, { key: 'payback', label: 'Payback' }, { key: 'risk', label: 'Risk' }, { key: 'means', label: 'Means' }]}
+  rows={rows.map((c) => ({ label: c.name, reason: c.reason, verdicts: c.verdicts, focus: c.letter === 'I' || c.letter === 'E' }))}
+/>
