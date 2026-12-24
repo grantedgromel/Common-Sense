@@ -250,3 +250,50 @@ Seaway 1993-2024 for the years not listed above; Chicago Harbor Lock opened 1938
 6. **"9 times" for trucks.** Fair and correctly sourced, but barges mostly compete with rail. The article says the gap is "much smaller" and gives no figure: GAO has over $9,000 against over $6,000 per million ton-miles. Print it.
 7. **Industry sources.** The bridge clearance comes from a trade association, and the entry says so. The Waterways Journal supplies most lock costs, and the method note says so. No industry-funded fuel figure is used. No complaint.
 8. **Candidate E.** Clearly labeled as not recommended, in the text and in the figure title. The evidence against it is fairly put.
+
+---
+
+## Corrections applied
+
+Applied 2026-12-24 in worktree `agent-af1d6f556f2fd4d25`, after the editor's rulings. Every source that a fix depends on was opened first, except where a row says otherwise. Section titles below are the new ones.
+
+| # | Finding | What was done |
+|---|---|---|
+| 1 | "Nobody has shown that a larger link pays" | Fixed, more fully than recommended. The ship channel is closed, and the 7 longer locks are called disputed and left undecided. The heading, dek, closed reason, opening, scorecard and 11-idea figure agree. A new table, "Published results on longer barge locks point both ways", gives 6 results with a source in each row. 2 points added that this check did not note: the Agriculture Department's .997 and 1.25 are for cheaper lock extensions, not the locks authorized in 2007, and the 2014 university study was commissioned by the National Waterways Foundation |
+| 2 | Price of cutting the link | Fixed. Plans 5 and 6 separate fully, 7 and 8 in part, 3 and 4 keep the barge route open |
+| 3 | "No design, depth, route"; "only figures from about 1890" | Fixed as recommended for the 14-foot recommendation of 1905. The 12-foot study is left out of the text: the court opinion and a Corps report that describe it both returned 403. The method note names it as an open gap |
+| 4 | Half of the Congressional Research Service's sentence | Fixed. Both halves are in the text and in the table, with the Corps's recommendation of September 2004 and its proviso that the locks be reconsidered after authorization |
+| 5 | Cargo crossing between lake and river | Fixed. Recomputed: 3.4% to 7.6% (printed as about 3% to 8%), about 1% of all lake cargo in 2001, and an upper bound of 15.0% to 25.7%, with the reason it is an upper bound. The 1996 volume was opened and added as a source |
+| 6 | "The traffic is falling" | Fixed. Heading and figure title now say below its peak. The 34.3 million average was read in the journal and cannot be recomputed from our data, which have a gap from 2002 to 2011. For the same reason the text does not say "level from 1986 to 2017". It gives 1986, 1994, 2001, the average since 2012, 2017 and 2023 |
+| 7 | "The size was a choice" | Fixed as recommended. The claim is cut and the 1902 surveys, the 1905 recommendation and the 24-foot rival plan are in |
+| 8 | Comparables | Fixed. The Seaway's 1970 tonnage and the Danube's low water are in. The lock at Sault Ste. Marie is a row, with the later 2.1 of 2023 and the change in price. Title: "The record of 4 comparable projects is mixed" |
+| 9 | Milwaukee | Fixed as recommended, in the text and in the figure |
+| 10 | "No current total price" | Fixed. $2.84 billion, 2018, summed from the source's table. `cost` is now `partly` |
+| 11 | The budget rule | Fixed as recommended |
+| 12 | "Pays for locks in yearly slices" | Fixed as recommended |
+| 13 | What the fuel tax covers | Fixed as recommended |
+| 14 | Closures at Brandon Road | Fixed as recommended |
+| 15 | "Since 1848" | Fixed. The opening gives the 18-foot locks, their limits and the state of the river. Headline kept |
+| 16 | "Since 1933" | Fixed in the opening. The 327 and 336 miles are in the figure note. The dek keeps the short form |
+| 17 | "The link is 9 locks long" | Fixed: "The link has 9 locks, and a boat passes 8" |
+| 18 | Total drop | Fixed differently. 159 is not a published total. It is our subtraction of the 2 elevations in the engineering record (578 and 419 feet). The note says so, and that the sources do not explain the difference |
+| 19 | Second-hand quotations | Fixed. The Research Council, budget director and Kent State items are attributed in the text or the table |
+| 20 | GAO's simulation | Fixed as recommended |
+| 21 | Uneven verdicts | Fixed, and taken further. 1 rule per point, printed in the figure note and in `data/README-article-2.md`. A `cost` and `payback` to `partly`; J `payback` to `not met`. The same rules also moved C `defect` and D `payback` to `not met`, and D `means` to `partly`. The rows with no failed point are now A, E, F and K. The title is computed from the data, and the build stops if the 4 names change |
+| 22 | "Not found" for the barge's depth | Fixed. The table prints 9 |
+| 23 | Citation defects | Fixed. The missing address was found and opened. Sources now sit in each row of the ideas, lock studies and comparables, in each panel of the traffic figure and beside each vessel |
+| 24 | "Dearest" | Fixed: "costliest" and "most expensive" |
+
+**Absence claims.** Ship channel: "no modern study". Water for a deeper channel: "no current estimate". Cost of moving cargo from ship to barge: moved into § 3.
+
+**Judgment calls.** 5: the text says that the barrier guards the present link and does not count against longer locks, and gives the electric barriers since April 2002 (Corps, Lockport manual, section 3-05). 6: over $9,000 for rail against over $7,000 for barges is printed, from GAO's summary. GAO's table 3, marginal costs only, prints over $6,000 for barges.
+
+**Canada's tariff.** The unreadable source was replaced by the government's own release of October 1, 2010, which was read. The tariff was waived for cargo ships and tankers, back to January 1, 2010.
+
+**Found while correcting, and not in this check.**
+- Congress has funded 1 of the 7 locks. The 2021 infrastructure law brought $732 million for Lock 25, and a foundation contract was awarded in July 2026. Now in § 4.
+- The lock at Sault Ste. Marie did not simply improve. A search result describes a Corps report of June 2022 with a ratio of 0.9. The page that held the report now returns 410, so the figure is not printed. The text says that the 2.1 of 2023 was a revision upward, which the Corps's own headline supports.
+
+**Cut.** Tonnage at LaGrange and O'Brien, for length. The clause "Promoters went on asking for 14 feet".
+
+**Renumbered.** Sources are in the order of first citation. The numbers quoted in the findings above refer to the old list.
