@@ -1,0 +1,73 @@
+---
+/**
+ * Part-to-whole by counting: 1 square per item, some picked out. Give `items`
+ * when squares have names (195 countries), or `total` and `picked` when they
+ * do not. Squares hold no text, so this SVG may scale.
+ */
+import Figure from './Figure.astro';
+import { count, figureProps, tip, type FigureProps, type TableData } from '../../lib/chart';
+
+interface Props extends FigureProps {
+  items?: { label: string; picked?: boolean; detail?: string }[];
+  total?: number;
+  picked?: number;
+  pickedLabel: string;
+  restLabel: string;
+  /** Squares per row. */
+  columns?: number;
+  columnsNarrow?: number;
+  /** Largest square, in px, so a small set does not become a wall. */
+  maxSquare?: number;
+}
+const p = Astro.props;
+const items: { label: string; picked?: boolean; detail?: string }[] =
+  p.items ?? Array.from({ length: p.total ?? 0 }, (_, i) => ({ label: '', picked: i < (p.picked ?? 0) }));
+if (!items.length) throw new Error('UnitGrid needs items or total.');
+const named = Boolean(p.items);
+const nPicked = items.filter((d) => d.picked).length;
+const nRest = items.length - nPicked;
+const props = figureProps(p);
+const alt = props.alt ?? `${props.title}. ${count(nPicked)} of ${count(items.length)} squares are picked out.`;
+const { maxSquare = 26 } = p;
+const wide = Math.min(items.length, p.columns ?? (items.length > 120 ? 39 : items.length > 60 ? 25 : 20));
+const narrow = Math.min(items.length, p.columnsNarrow ?? (items.length > 120 ? 18 : 10));
+const GAP = 0.18;
+const grids = [{ mode: 'wide', cols: wide }, { mode: 'narrow', cols: narrow }].map((g) => {
+  const rows = Math.ceil(items.length / g.cols);
+  return { ...g, rows, w: g.cols - GAP, h: rows - GAP, max: g.cols * maxSquare };
+});
+const table: TableData = named
+  ? {
+      columns: [{ key: 'label', label: 'Item' }, { key: 'group', label: 'Group' }, ...(items.some((d) => d.detail) ? [{ key: 'detail', label: 'Detail' }] : [])],
+      rows: items.map((d) => ({ label: d.label, group: d.picked ? p.pickedLabel : p.restLabel, detail: d.detail ?? '' })),
+    }
+  : {
+      columns: [{ key: 'label', label: 'Group' }, { key: 'n', label: 'Count', align: 'right' }],
+      rows: [{ label: p.pickedLabel, n: count(nPicked) }, { label: p.restLabel, n: count(nRest) }],
+    };
+---
+
+<Figure
+  {...props}
+  legend={[
+    { label: `${p.pickedLabel}: ${count(nPicked)}`, color: 'var(--accent)' },
+    { label: `${p.restLabel}: ${count(nRest)}`, color: 'var(--series-rest)' },
+  ]}
+  table={table}
+>
+  {grids.map((g) => (
+    <div class={`plot plot--${g.mode} plot--scaled`} style={`max-width:${g.max}px`} role="group" aria-label={alt} data-plot={named ? '' : undefined}>
+      <svg viewBox={`0 0 ${g.w} ${g.h}`} width="100%" role="img" aria-label={alt} focusable="false">
+        {items.map((d, i) => {
+          const cx = i % g.cols, cy = Math.floor(i / g.cols);
+          return (
+            <g class:list={[named && 'mark']} data-tip={named ? tip(d.label, [{ label: d.detail ?? (d.picked ? p.pickedLabel : p.restLabel), value: '' }]) : undefined}>
+              {named && <rect class="hit" x={cx - GAP / 2} y={cy - GAP / 2} width="1" height="1" />}
+              <rect class:list={[d.picked ? 'bar--focus draw-pick' : 'bar--rest']} x={cx} y={cy} width={1 - GAP} height={1 - GAP} />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  ))}
+</Figure>

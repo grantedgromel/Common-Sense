@@ -1,0 +1,28 @@
+{
+  "fact": "Federal rules require a date on only *1 packaged food*, infant formula, GAO reported in 2019",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of consumers thought that food past its date was more likely to make them ill, in 3 studies",
+      "chart": {
+        "kind": "range",
+        "from": 34,
+        "to": 70
+      },
+      "note": "Most dates indicate quality, the Department of Agriculture says."
+    },
+    {
+      "kind": "text",
+      "text": "California and New York have passed laws that standardize the wording. Neither has a measured result yet.",
+      "sources": [
+        "ab660",
+        "ny-status"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "A test of the wording"
+    ]
+  }
+}

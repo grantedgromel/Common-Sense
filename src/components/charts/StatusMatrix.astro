@@ -1,0 +1,39 @@
+---
+/**
+ * Where each item stands on a short ordered scale: 1 row per item, 1 mark in the
+ * column that fits. The table is the figure, so it needs no disclosure.
+ */
+import Figure from './Figure.astro';
+import Cite from '../Cite.astro';
+import { figureProps, type FigureProps } from '../../lib/chart';
+interface Props extends FigureProps {
+  states: { key: string; label: string }[];
+  /** Drawn in the accent. The rest are grey. */
+  focus?: string;
+  rows: { label: string; detail?: string; state: string; /** Source ids, shown after the detail. */ cite?: string }[];
+  itemHead?: string;
+}
+const { states, focus, rows, itemHead = 'Item' } = Astro.props;
+for (const r of rows) if (!states.some((s) => s.key === r.state)) throw new Error(`StatusMatrix: "${r.label}" has unknown state "${r.state}"`);
+const props = figureProps(Astro.props);
+---
+<Figure {...props} bare>
+  <table class="table matrix">
+    <caption class="visually-hidden">{props.title}</caption>
+    <thead>
+      <tr><th scope="col">{itemHead}</th>{states.map((s) => <th scope="col" class="matrix__state">{s.label}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}{r.detail && <span class="table__detail">{r.detail}{r.cite && <Cite s={r.cite} plain />}</span>}</th>
+          {states.map((s) => (
+            <td class="matrix__state">
+              {s.key === r.state && <Fragment><span class:list={['matrix__mark', s.key === focus && 'is-focus']} aria-hidden="true"></span><span class="visually-hidden">Yes</span></Fragment>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Figure>

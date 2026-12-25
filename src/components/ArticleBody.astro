@@ -1,0 +1,27 @@
+---
+/**
+ * Renders the body and the review first, then the sources, so that the source list
+ * knows every place each source was cited.
+ */
+import Sources from './Sources.astro';
+import type { Article } from '../lib/articles';
+interface Props { article: Article }
+const { data } = Astro.props.article;
+const body = await Astro.slots.render('default');
+const test = await Astro.slots.render('test');
+---
+<Fragment set:html={body} />
+{data.scorecard.length > 0 && (
+  <Fragment>
+    <h2 id="the-review">The review</h2>
+    {data.scope && <p>{data.scope}</p>}
+    <Fragment set:html={test} />
+  </Fragment>
+)}
+{data.sources.length > 0 && (
+  <Fragment>
+    <h2 id="sources">{data.method.length ? 'Sources and method' : 'Sources'}</h2>
+    {data.method.map((t) => <p>{t}</p>)}
+    <Sources sources={data.sources} />
+  </Fragment>
+)}

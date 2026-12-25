@@ -1,0 +1,61 @@
+/* Self-hosted. "Common Sense Serif" is a Latin subset of Adobe's Source Serif 4
+   (weights 400 to 600, optical sizes 14 to 60) that keeps old-style figures and
+   true small caps. The OFL reserves the name "Source", so the subset is renamed.
+   The fallbacks match its average character width, but a paragraph can still wrap at a
+   different word. So a font that is late is not swapped in: that page keeps the fallback, and
+   the next one has the font from the cache. Nothing moves. */
+@font-face {
+  font-family: 'Common Sense Serif';
+  src: url('../assets/fonts/cs-serif-roman.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Common Sense Serif';
+  src: url('../assets/fonts/cs-serif-italic.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../assets/fonts/fira-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../assets/fonts/fira-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 107.45%;
+  ascent-override: 96.42%;
+  descent-override: 31.18%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Serif Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 117.91%;
+  ascent-override: 87.87%;
+  descent-override: 28.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Sans Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 102.74%;
+  ascent-override: 91.01%;
+  descent-override: 25.79%;
+  line-gap-override: 0%;
+}
+/* Real italics and bolds for the fallbacks, so that none are faked. */
+@font-face { font-family: 'Serif Fallback'; src: local('Georgia Italic'), local('Georgia-Italic'); font-style: italic; size-adjust: 107.45%; ascent-override: 96.42%; descent-override: 31.18%; line-gap-override: 0%; }
+@font-face { font-family: 'Serif Fallback'; src: local('Georgia Bold'), local('Georgia-Bold'); font-weight: 600; size-adjust: 98%; ascent-override: 105.7%; descent-override: 34.18%; line-gap-override: 0%; }
+@font-face { font-family: 'Serif Fallback Times'; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'); font-style: italic; size-adjust: 117.91%; ascent-override: 87.87%; descent-override: 28.41%; line-gap-override: 0%; }
+@font-face { font-family: 'Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 98%; ascent-override: 95.41%; descent-override: 27.04%; line-gap-override: 0%; }

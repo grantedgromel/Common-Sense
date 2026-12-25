@@ -1,0 +1,42 @@
+---
+/**
+ * 1 item on the dashboard: subject and headline; its state, with the review as 7 marks in the
+ * order of the 7 points; then 1 key figure. The whole tile is 1 link, named by its heading.
+ * Tiles share row lines, so the states and the figures of a row can be read across.
+ */
+import { count, type Article } from '../lib/articles';
+import { TEST, VERDICTS } from '../lib/test';
+import { href, paths } from '../lib/url';
+interface Props { article: Article; /** Mark a draft. Only when other items are published. */ tag?: boolean }
+const { article, tag } = Astro.props;
+const { id, data } = article;
+const { disposition, open, key, scorecard } = data;
+const state = {
+  open: [open ? `Open since ${open.since}` : 'Open'],
+  closed: ['Closed', 'not recommended'],
+  research: ['In research', 'not yet reviewed'],
+}[disposition];
+const strip = scorecard.length > 0 && TEST.map((p) => scorecard.find((r) => r.point === p.key)?.verdict);
+/** The marks in words: "3 of 7 points met, 4 partly met". */
+const [first, ...rest] = VERDICTS.filter((v) => count(article, v)).map((v) => ({ n: count(article, v), v: v === 'partly' ? 'partly met' : v }));
+const words = first && [`${first.n} of ${TEST.length} points ${first.v}`, ...rest.map((x) => `${x.n} ${x.v}`)].join(', ');
+const from = key?.sources.map((s) => data.sources.find((x) => x.id === s)!).map((s) => s.short ?? `${s.publisher}, ${s.date}`).join('; ');
+---
+<li class="tile" data-state={disposition}>
+  <h3 class="tile__title">
+    <a href={href(paths.item(id))} aria-describedby={`state-${id}`}><span class="tile__subject">{data.subject}.</span> {data.title}</a>
+  </h3>
+  <div class="tile__state" id={`state-${id}`}>
+    <p><b>{state[0]}</b>{state[1] && `, ${state[1]}`}</p>
+    {strip && <Fragment>
+      <span class="tile__strip" aria-hidden="true">{strip.map((v) => v && <span class={`vmark vmark--${v.replace(' ', '-')}`}></span>)}</span>
+      <p>{words}</p>
+    </Fragment>}
+  </div>
+  <div class="tile__key">
+    {key && <Fragment>
+      <p class="tile__figure"><span class="tile__value">{key.value}</span>{' '}<span class="tile__label">{key.unit && <b>{key.unit}</b>} {key.label}</span></p>
+      <p class="tile__source"><span>{from}</span>{tag && data.status === 'draft' && <span class="tag-draft">Draft</span>}</p>
+    </Fragment>}
+  </div>
+</li>

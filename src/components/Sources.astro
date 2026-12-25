@@ -1,0 +1,32 @@
+---
+/**
+ * The numbered source list. Render it after everything that cites. Each entry ends with the way
+ * back, as footnotes do: an arrow for 1 citation, an arrow and a letter for each of several.
+ */
+import type { Source } from '../lib/citations';
+import Return from './Return.astro';
+interface Props { sources: Source[] }
+const { sources } = Astro.props;
+const marks = Astro.locals.citations?.marks;
+const letter = (i: number) => String.fromCharCode(97 + (i % 26));
+---
+<ol class="sources" role="list">
+  {sources.map((s, i) => {
+    const back = marks?.get(s.id) ?? [];
+    return (
+      <li id={`source-${i + 1}`}>
+        <span class="sources__n" aria-hidden="true">{i + 1}</span>
+        <div>
+          <cite>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}</cite>. {s.publisher}, {s.date}.
+          {s.note && <Fragment>{' '}{s.note}</Fragment>}
+          {back.length > 0 && (
+            <span class="sources__back">
+              {back.length > 1 && <Return />}
+              {back.map((id, k) => <a href={`#${id}`} aria-label={back.length > 1 ? `Back to citation ${k + 1} of source ${i + 1}` : `Back to the citation of source ${i + 1}`}>{back.length > 1 ? letter(k) : <Return />}</a>)}
+            </span>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>

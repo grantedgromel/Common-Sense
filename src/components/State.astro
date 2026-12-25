@@ -1,0 +1,18 @@
+---
+/**
+ * Where the item stands, in words, at the head of its page. Every state is set in
+ * the same ink: a closed item is a completed review, and one in research is not a verdict.
+ */
+import type { Article } from '../lib/articles';
+interface Props { article: Article }
+const { disposition, open, closed, scorecard } = Astro.props.article.data;
+---
+<p class="state">
+  {disposition === 'research'
+    ? <Fragment><b>In research, not yet reviewed.</b> We make no recommendation.{open && ` The defect dates from ${open.since}, ${open.event}.`}</Fragment>
+    : disposition === 'closed'
+    ? <Fragment><b>Closed, not recommended.</b> {closed!.reason}{scorecard.length > 0 && <Fragment>{' '}<a href="#the-review">See the review</a></Fragment>}</Fragment>
+    : open
+      ? <Fragment><b>Open since {open.since}</b>, {open.event}.</Fragment>
+      : <b>Open</b>}
+</p>

@@ -1,0 +1,48 @@
+---
+/**
+ * The frame every chart shares: tag, title that states the finding, subtitle
+ * with unit and period, legend, plot, source line, note, and the data as a table.
+ * Use it directly to frame a one-off diagram; the chart components use it for you.
+ */
+import type { FigureProps, TableData } from '../../lib/chart';
+import { slugify } from '../../lib/chart';
+import Cite from '../Cite.astro';
+import DataTable from './DataTable.astro';
+
+interface Props extends FigureProps {
+  legend?: { label: string; color?: string; mark?: 'square' | 'line' | 'dot'; /** A class that draws the mark, in place of a colored key. */ swatch?: string }[];
+  table?: TableData;
+  /** The plot is itself a table, so no disclosure is needed. */
+  bare?: boolean;
+  /** Switch to the narrow layout below 760px instead of 560px. For dense wide layouts. */
+  dense?: boolean;
+}
+const { title, subtitle, source, cite, note, noteCite, legend, table, bare, dense } = Astro.props;
+const id = Astro.props.id ?? slugify(title);
+---
+
+<figure class:list={['fig', dense && 'fig--dense']} id={id} aria-labelledby={`${id}-title`} data-figure>
+  <div class="fig__head">
+    <span class="tag" aria-hidden="true"></span>
+    <p class="fig__title" id={`${id}-title`}>{title}</p>
+    {subtitle && <p class="fig__subtitle">{subtitle}</p>}
+    {legend && (
+      <ul class="fig__legend" role="list">
+        {legend.map((l) => (
+          <li><span class:list={l.swatch ?? ['key', `key--${l.mark ?? 'square'}`]} style={l.color && `background:${l.color}`}></span>{l.label}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="fig__plot"><slot /></div>
+  <figcaption class="fig__foot">
+    <p class="fig__source">Source: {source}{cite && <Cite s={cite} plain />}</p>
+    {note && <p class="fig__source">{note}{noteCite && <Cite s={noteCite} plain />}</p>}
+  </figcaption>
+  {!bare && table && (
+    <details class="fig__data">
+      <summary class="disclose">Data table</summary>
+      <DataTable {...table} caption={title} />
+    </details>
+  )}
+</figure>

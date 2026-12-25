@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, paths } from '../lib/url';
+---
+<Base title="Page not found" description="There is no page at this address." noindex>
+  <header class="opening">
+    <h1 class="lockup sheet"><span class="lockup__t">Page not found</span></h1>
+  </header>
+  <div class="sheet turn">
+    <p class="col"><a href={href(paths.backlog)}>See every item in the backlog</a></p>
+  </div>
+</Base>

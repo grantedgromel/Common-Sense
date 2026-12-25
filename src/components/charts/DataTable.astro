@@ -1,0 +1,49 @@
+---
+/**
+ * The 1 table every figure uses: a ledger, or the data behind a chart. On phones a
+ * table with too many columns, or with a second line in its cells, becomes a list of
+ * entries, each with its labels. A plain grid of numbers stays a grid.
+ */
+import type { TableColumn, TableData } from '../../lib/chart';
+import Cite from '../Cite.astro';
+interface Props extends TableData {
+  caption: string;
+  /** Row index to mark as the story. */
+  highlight?: number;
+}
+const { rows, caption, highlight } = Astro.props;
+// Outside an article there is no source list to link to, so the column is dropped.
+const columns = Astro.props.columns.filter((c) => !c.cites || Astro.locals.citations);
+const head = columns.find((c) => c.header) ?? columns[0];
+const wordy = columns.slice(1).some((c) => c.align !== 'right');
+const stack = columns.length > 4 || (columns.length > 3 && wordy) || columns.some((c) => c.detail);
+// A stacked table is laid out as blocks, and some browsers then drop its table semantics.
+const role = <T extends string>(r: T): T | undefined => (stack ? r : undefined);
+const second = (c: TableColumn, row: TableData['rows'][number]) =>
+  c.detail && row[c.detail] ? { text: row[c.detail], cite: c.detailCite && String(row[c.detailCite] ?? '') } : undefined;
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
+  <table class:list={['table', stack && 'table--stack']} role={role('table')}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead role={role('rowgroup')}>
+      <tr role={role('row')}>
+        {columns.map((c) => <th scope="col" role={role('columnheader')} class:list={[c.align === 'right' && 'num']}>{c.label}</th>)}
+      </tr>
+    </thead>
+    <tbody role={role('rowgroup')}>
+      {rows.map((row, i) => (
+        <tr role={role('row')} class:list={[i === highlight && 'is-highlight']}>
+          {columns.map((c) => {
+            const line = second(c, row);
+            const value = row[c.key] ?? '';
+            const more = line && <span class="table__detail">{line.text}{line.cite && <Cite s={line.cite} plain />}</span>;
+            return c === head
+              ? <th scope="row" role={role('rowheader')} class:list={[c.align === 'right' && 'num']}>{value}{more}</th>
+              : <td role={role('cell')} data-label={stack ? c.label : undefined} class:list={[c.align === 'right' && 'num', c.cites && 'cites', value === '' && 'is-empty']}>{c.cites ? value !== '' && <span><Cite s={String(value)} plain /></span> : value}{more}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

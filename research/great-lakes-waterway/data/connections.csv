@@ -1,0 +1,11 @@
+from,to,waterway,opened,length_miles,controlling_depth_ft,locks,smallest_chamber_ft,status,source_url
+Lake Michigan (Chicago),Illinois River at LaSalle,Illinois and Michigan Canal,1848,97,6,15,110 x 18,abandoned; superseded 1900 and 1933,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Lake Michigan (Chicago),"Lockport, Illinois",Chicago Sanitary and Ship Canal,1900,28,9,1,600 x 110,open; now the upper section of the Illinois Waterway,https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0900/il0920/data/il0920data.pdf
+Lake Michigan (Calumet Harbor),Mississippi River (Grafton),Illinois Waterway,1933,327,9,8,600 x 110,open to commercial navigation all year; closed for repairs at times,https://water.usace.army.mil/cda/documents/wc/3363/Lockport%20WCM%202024_Redacted.pdf
+Lake Erie (Cleveland),Ohio River (Portsmouth),Ohio and Erie Canal,1832,308,4,,,abandoned after the 1913 flood,https://www.nps.gov/articles/000/history-of-the-ohio-erie-canal.htm
+Lake Erie (Toledo),Ohio River (Cincinnati),Miami and Erie Canal,1845,244,,106,90 x 15,abandoned; ended by the 1913 flood,https://www.cincinnati-oh.gov/cincyparks/news/exploring-the-canals-of-cincinnati-a-glance-at-the-past/
+Lake Erie (Ashtabula),Ohio River (Pennsylvania),Lake Erie and Ohio River Canal (proposed),,103.6,12,,,never built; Corps found it not economically justifiable in 1994,https://www.library.kent.edu/node/31340
+Lake Erie (Buffalo area),Hudson River (Waterford),Erie Canal (New York State Canal System),1825,338,9,,296 x 44.45 usable,"open seasonally, about mid-May to mid-October; present Barge Canal completed 1918",https://www.canals.ny.gov/Navigation-Information/Commercial-Shipping-and-Towing
+Lake Ontario (Oswego),Hudson River (Waterford),Erie and Oswego canals,,,11,,296 x 44.45 usable,"open seasonally, about mid-May to mid-October",https://www.canals.ny.gov/Navigation-Information/Commercial-Shipping-and-Towing
+Lake Erie,Lake Ontario,Welland Canal (4th),1932,27,27,8,766 x 80,open late March to early January,https://greatlakes-seaway.com/wp-content/uploads/2019/10/mlo.pdf
+Lake Ontario,Montreal and the Atlantic,"St. Lawrence Seaway, Montreal-Lake Ontario section",1959,189,27,7,766 x 80,open late March to early January,https://greatlakes-seaway.com/en/?p=16

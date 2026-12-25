@@ -1,0 +1,7 @@
+year,inbound_downbound_kt,outbound_upbound_kt,through_upbound_kt,through_downbound_kt,crossing_lake_end_kt,internal_total_kt,crossing_share_pct,great_lakes_internal_million_tons,source_url
+1995,3914,849,4530,2284,11577,47428,24.4,3.6,https://rosap.ntl.bts.gov/view/dot/4654/dot_4654_DS1.pdf
+1996,4493,922,4569,1918,11902,46236,25.7,3.3,https://rosap.ntl.bts.gov/view/dot/42348/dot_42348_DS1.pdf
+1998,395,932,4788,1816,7931,41774,19.0,2.3,https://rosap.ntl.bts.gov/view/dot/48809/dot_48809_DS1.pdf
+1999,280,1116,4713,1061,7170,43724,16.4,1.5,https://rosap.ntl.bts.gov/view/dot/5152/dot_5152_DS1.pdf
+2000,283,1206,5155,1352,7996,44220,18.1,2.1,https://rosap.ntl.bts.gov/view/dot/5463/dot_5463_DS1.pdf
+2001,539,1238,3383,1350,6510,43485,15.0,1.7,https://rosap.ntl.bts.gov/view/dot/5466/dot_5466_DS1.pdf

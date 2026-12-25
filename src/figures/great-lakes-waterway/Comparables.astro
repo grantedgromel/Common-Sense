@@ -1,0 +1,25 @@
+---
+/** What was expected against what came. A table, because the units differ by row. Values are read from article-2-comparables.csv. */
+import Ledger from '../../components/charts/Ledger.astro';
+import { digits } from '../../lib/chart';
+import { comparables } from './data';
+const [tenn, danube, seaway, seawayLater, soo, sooLater] = comparables;
+if (comparables.length !== 6 || soo!.measure === 'traffic') throw new Error('Comparables: the rows have changed');
+const share = (c: (typeof comparables)[number]) => `${Math.round((c.actual / c.expected) * 100)}%`;
+if (seaway!.actual >= seaway!.expected || seawayLater!.actual < seaway!.expected || sooLater!.actual <= soo!.expected) throw new Error('Comparables: the text no longer matches the data');
+const rows = [
+  { name: `${tenn!.name}, ${tenn!.opened}`, detail: 'Priced at $323 million in 1970 and at almost $2 billion on completion in 1984', expected: `${tenn!.expected} in year 1`, actual: `About ${tenn!.actual} at its peak, ${share(tenn!)}`, cite: 'alabama' },
+  { name: `${danube!.name}, ${danube!.opened}`, detail: 'Met the forecast in 2000. 2016 was a low-water year. An older forecast, 2.7 million, was passed', expected: `Up to ${danube!.expected}`, actual: `${danube!.actual} in 2016, ${share(danube!)}`, cite: 'logistik' },
+  { name: `${seaway!.name}, ${seaway!.opened}`, detail: 'Tolls were to repay the debt. Congress ended the last $110 million of the U.S. share in fiscal 1983', expected: `${seaway!.expected} by 1968`, actual: `${digits(1)(seaway!.actual)} in 1968, ${share(seaway!)}. ${digits(1)(seawayLater!.actual)} in 1970`, cite: 'tolls-1958, seaway-hist, gao-1983' },
+  { name: `${soo!.name}, ${soo!.opened}`, detail: 'Benefit per dollar of cost, not traffic. Priced at about $922 million in 2018 and at $2.619 billion in 2025', expected: `$${digits(2)(soo!.expected)} in a 2005 study`, actual: `$${digits(2)(soo!.actual)} in 2018, $${digits(2)(sooLater!.actual)} in 2023`, cite: 'gao-2018, dvids-2023, enr-2025' },
+];
+---
+<Ledger
+  id="comparables"
+  title={`The record of ${rows.length} comparable projects is mixed`}
+  subtitle="What was expected against what came. The first 3 rows are traffic, in millions of tons a year"
+  source="Named in each row"
+  note="Short tons, except metric tonnes for the Main-Danube Canal. The year beside each name is the year it opened. The Corps made the estimates for the lock at Sault Ste. Marie, and GAO did not check them."
+  columns={[{ key: 'name', label: 'Project', detail: 'detail', detailCite: 'cite' }, { key: 'expected', label: 'Expected' }, { key: 'actual', label: 'What came' }]}
+  rows={rows}
+/>

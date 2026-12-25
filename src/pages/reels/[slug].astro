@@ -1,0 +1,78 @@
+---
+/**
+ * 1 video, as a page: 1080 x 1920, played by src/scripts/reel.ts and rendered to MP4 by
+ * scripts/render-reels.mjs. It is not linked from the site and not indexed.
+ */
+import '../../styles/reel-fonts.css';
+import '../../styles/tokens.css';
+import '../../styles/reel.css';
+import Chart from '../../components/reels/Chart.astro';
+import { allReels, bind, END, NEEDS } from '../../lib/reels';
+
+export async function getStaticPaths() {
+  return (await allReels()).map((reel) => ({ params: { slug: reel.id }, props: { reel } }));
+}
+const { reel } = Astro.props;
+const { subject, disposition } = reel.article.data;
+const parts = (s: string) => s.split('*').map((t, i) => ({ t, on: i % 2 === 1 }));
+const plain = reel.fact.replace(/\*/g, '');
+const size = plain.length > 105 ? 's' : plain.length > 64 ? 'm' : 'l';
+const { timeline } = reel;
+const last = timeline.length - 1;
+const timing = JSON.stringify({ beats: timeline, turn: reel.turn, leave: reel.leave });
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${subject}, video | Common Sense`}</title>
+    <meta name="description" content={plain} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main class="reel" data-reel={timing}>
+      <p class="reel__name" data-name>Common Sense</p>
+      <div class="reel__rule" data-rule></div>
+
+      <section class="beat beat--fact" data-beat="0">
+        <h1 class={`fact fact--${size}`} data-fact>{parts(bind(reel.fact)).map(({ t, on }) => (on ? <em>{t}</em> : t))}</h1>
+      </section>
+
+      {reel.beats.map((b, i) => (
+        <section class={`beat beat--${b.kind}`} data-beat={i + 1}>
+          {b.kind === 'measure' ? <Fragment>
+            <div class="measure">
+              <span class="tag"></span>
+              <p class="figure" data-cue="figure" data-fx="rise"><span class="figure__value" style={`font-size:${b.figure.value.length > 5 ? 184 : 208}px`}><span class="figure__room">{b.figure.value}</span><span class="figure__now" aria-hidden="true" data-count={b.figure.value} data-hold={b.chart.kind === 'years' ? '' : undefined}></span></span>{' '}<span class="figure__label">{b.figure.unit && <b>{b.figure.unit}</b>} {bind(b.label)}</span></p>
+            </div>
+            <div class="drawing"><Chart chart={b.chart} value={b.figure.value} /></div>
+            {b.note && <p class="note" data-cue="note" data-fx="rise">{bind(b.note)}</p>}
+          </Fragment> : <p class:list={['say', b.text.length < 104 ? 'say--short' : b.text.length > 145 && 'say--long']} data-cue="text" data-fx="rise">{bind(b.text)}</p>}
+          {b.from && <p class="from" data-cue={b.kind === 'measure' ? 'figure' : 'text'} data-fx="fade">Source: {b.from}</p>}
+        </section>
+      ))}
+
+      <section class="beat beat--state" data-beat={last - 1}>
+        <p class="state" data-cue="state" data-fx="rise"><b>{reel.state.bold}</b>{reel.state.plain}</p>
+        {reel.verdicts.length > 0 && <Fragment>
+          <div class="marks">{reel.verdicts.map((v, i) => <span class={`mark mark--${v.replace(' ', '-')}`} data-cue={`mark-${i}`} data-fx="wipe"><span></span></span>)}</div>
+          <p class="tally" data-cue="tally" data-fx="rise"><span>The 7-point review:</span> {reel.tally.split(', ').map((t) => <span class="tally__part"><span class={`mark mark--key mark--${t.replace(/^\d+ /, '').replace(' ', '-')}`}><span></span></span>{t}</span>)}</p>
+        </Fragment>}
+        {reel.state.note && <p class="scope" data-cue="note" data-fx="rise">{bind(reel.state.note)}</p>}
+        {disposition === 'research' && <div class="needs">
+          <p class="needs__head" data-cue="needs" data-fx="rise">{NEEDS}</p>
+          <ul>{reel.state.needs.map((n, i) => <li data-cue={`need-${i}`} data-fx="rise">{bind(n)}</li>)}</ul>
+        </div>}
+      </section>
+
+      <section class="beat beat--end" data-beat={last}>
+        <p class="end__subject" data-cue="end" data-fx="rise">{subject}</p>
+        <p class="end__line" data-cue="link" data-fx="rise">{END}</p>
+      </section>
+    </main>
+    <script>
+      import '../../scripts/reel';
+    </script>
+  </body>
+</html>

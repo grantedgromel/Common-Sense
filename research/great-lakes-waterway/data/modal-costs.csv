@@ -1,0 +1,24 @@
+mode,metric,value,unit,year,who_made_the_estimate,who_funded_it,source_url
+truck,Marginal costs not passed on to consumers (lower bound),55000,constant 2010 USD per million ton-miles,2002-2007 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+rail,Marginal costs not passed on to consumers (lower bound),9000,constant 2010 USD per million ton-miles,2002-2007 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+barge,Marginal costs not passed on to consumers (lower bound),6000,constant 2010 USD per million ton-miles,2002-2007 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+truck,Unpriced fixed public cost,7000,constant 2010 USD per million ton-miles,2000-2006 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+rail,Unpriced fixed public cost,0,constant 2010 USD per million ton-miles,2000-2006 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+barge,Unpriced fixed public cost,2000,constant 2010 USD per million ton-miles,2000-2006 data,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+truck,Fatalities,2.54,per billion ton-miles,2003-2007 average,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+rail,Fatalities,0.39,per billion ton-miles,2003-2007 average,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+barge,Fatalities,0.01,per billion ton-miles,2003-2007 average,GAO,U.S. Government,https://gao.gov/assets/a315237.html
+truck,CO2 equivalent,229.8,tons per million ton-miles,2007,GAO from other sources,U.S. Government,https://gao.gov/assets/a315237.html
+rail,CO2 equivalent,28.96,tons per million ton-miles,2007,GAO from other sources,U.S. Government,https://gao.gov/assets/a315237.html
+barge,CO2 equivalent,17.48,tons per million ton-miles,2007,GAO from other sources,U.S. Government,https://gao.gov/assets/a315237.html
+truck,Fuel efficiency,59,ton-miles per gallon,reported 2001,Corps of Engineers Institute for Water Resources,U.S. Government,https://govinfo.gov/content/pkg/CHRG-107shrg78065/pdf/CHRG-107shrg78065.pdf
+rail,Fuel efficiency,202,ton-miles per gallon,reported 2001,Corps of Engineers Institute for Water Resources,U.S. Government,https://govinfo.gov/content/pkg/CHRG-107shrg78065/pdf/CHRG-107shrg78065.pdf
+barge,Fuel efficiency,514,ton-miles per gallon,reported 2001,Corps of Engineers Institute for Water Resources,U.S. Government,https://govinfo.gov/content/pkg/CHRG-107shrg78065/pdf/CHRG-107shrg78065.pdf
+truck,Fuel efficiency (search result only),155,ton-miles per gallon,2007 edition,Texas A&M Transportation Institute,National Waterways Foundation and U.S. Maritime Administration,https://tti.tamu.edu/news/tti-study-pinpoints-the-value-of-moving-cargo-by-barge
+rail,Fuel efficiency (search result only),413,ton-miles per gallon,2007 edition,Texas A&M Transportation Institute,National Waterways Foundation and U.S. Maritime Administration,https://tti.tamu.edu/news/tti-study-pinpoints-the-value-of-moving-cargo-by-barge
+barge,Fuel efficiency (search result only),576,ton-miles per gallon,2007 edition,Texas A&M Transportation Institute,National Waterways Foundation and U.S. Maritime Administration,https://tti.tamu.edu/news/tti-study-pinpoints-the-value-of-moving-cargo-by-barge
+truck,Fuel efficiency (search result only),151,ton-miles per gallon,2019 data; 2022 edition,Texas A&M Transportation Institute,National Waterways Foundation,https://nationalwaterwaysfoundation.org/file/43/Final%202022%20NWF%20TTI%20study%20press%20release.pdf
+rail,Fuel efficiency (search result only),472,ton-miles per gallon,2019 data; 2022 edition,Texas A&M Transportation Institute,National Waterways Foundation,https://nationalwaterwaysfoundation.org/file/43/Final%202022%20NWF%20TTI%20study%20press%20release.pdf
+barge,Fuel efficiency (search result only),675,ton-miles per gallon,2019 data; 2022 edition,Texas A&M Transportation Institute,National Waterways Foundation,https://nationalwaterwaysfoundation.org/file/43/Final%202022%20NWF%20TTI%20study%20press%20release.pdf
+rail,Energy intensity (search result only),296,Btu per ton-mile,2013,Oak Ridge National Laboratory via BTS,U.S. Government,https://www.bts.gov/archive/data_and_statistics/by_subject/freight/freight_facts_2015/chapter6/table6_10
+domestic waterborne (all),Energy intensity (search result only),210,Btu per ton-mile,2012,Oak Ridge National Laboratory via BTS,U.S. Government,https://www.bts.gov/archive/data_and_statistics/by_subject/freight/freight_facts_2015/chapter6/table6_10

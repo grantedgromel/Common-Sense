@@ -1,0 +1,28 @@
+/* The site's faces for the video pages. They wait for the fonts, so nothing is drawn before them;
+   see fonts.css for the rule on the site. */
+@font-face {
+  font-family: 'Common Sense Serif';
+  src: url('../assets/fonts/cs-serif-roman.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Common Sense Serif';
+  src: url('../assets/fonts/cs-serif-italic.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../assets/fonts/fira-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../assets/fonts/fira-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}

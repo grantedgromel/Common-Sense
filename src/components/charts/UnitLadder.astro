@@ -1,0 +1,116 @@
+---
+/**
+ * Ladders of units on a log scale: each rung is a unit, placed by its size
+ * relative to the smallest unit on its ladder; the number between 2 rungs is the
+ * factor that joins them. Gridlines mark powers of 10. Wide: ladders lie flat in
+ * pairs. Narrow: pairs stand upright, side by side.
+ */
+import { scaleLog } from 'd3-scale';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { count, figureProps, pct, tip, type FigureProps } from '../../lib/chart';
+
+interface Ladder { name: string; units: string[]; factors: number[]; focus?: boolean }
+interface Props extends FigureProps {
+  groups: { name: string; ladders: [Ladder, Ladder] }[];
+  /** Highest power of 10 on the wide scale. */
+  decades?: number;
+}
+const { groups, decades = 6 } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const rungs = (l: Ladder) => {
+  if (l.factors.length !== l.units.length - 1) throw new Error(`UnitLadder: ${l.name} needs 1 factor per step`);
+  let size = 1;
+  return l.units.map((unit, i) => ({ unit, size: i ? (size *= l.factors[i - 1]!) : 1, factor: i ? l.factors[i - 1]! : undefined }));
+};
+const x = scaleLog([1, 10 ** decades], [0, 100]);
+const powers = Array.from({ length: decades + 1 }, (_, i) => 10 ** i);
+
+const LEFT = 104, RIGHT = 62, LANE = 58, GROUP = LANE * 2 + 26, TOP = 26;
+const wideH = TOP + groups.length * GROUP - 26;
+
+const narrow = groups.map((g) => {
+  const top = Math.max(...g.ladders.map((l) => rungs(l).at(-1)!.size));
+  const small = Math.min(...g.ladders.flatMap((l) => l.factors));
+  // Tall enough that the smallest step still clears a line of 12px type.
+  const per = Math.max(32, 18 / Math.log10(small));
+  const h = Math.log10(top) * per;
+  return { g, h, y: (v: number) => 34 + h - Math.log10(v) * per, decades: powers.filter((v) => v <= top) };
+});
+const fact = (n: number) => `×${count(n)}`;
+const describe = (l: Ladder, r: { unit: string; factor?: number }, i: number) =>
+  tip(r.unit, [r.factor ? { label: `${l.units[i - 1]} in each`, value: count(r.factor) } : { label: `smallest unit shown (${l.name.toLowerCase()})`, value: '' }]);
+---
+
+<Figure
+  {...props}
+  dense
+  legend={[
+    { label: groups[0]!.ladders.find((l) => l.focus)?.name ?? '', color: 'var(--accent)', mark: 'line' },
+    { label: groups[0]!.ladders.find((l) => !l.focus)?.name ?? '', color: 'var(--series-rest)', mark: 'line' },
+  ]}
+  table={{
+    columns: [
+      { key: 'measure', label: 'Measure' }, { key: 'system', label: 'System' },
+      { key: 'unit', label: 'Unit' }, { key: 'factor', label: 'Factor', align: 'right' }, { key: 'of', label: 'Of the unit below' },
+    ],
+    rows: groups.flatMap((g) => g.ladders.flatMap((l) => rungs(l).slice(1).map((r, i) => ({ measure: g.name, system: l.name, unit: r.unit, factor: count(r.factor!), of: l.units[i]! })))),
+  }}
+>
+  <Plot at="wide" height={wideH} left={LEFT} right={RIGHT} alt={alt}>
+    {powers.map((v) => (
+      <g>
+        <line class="grid" x1={pct(x(v))} x2={pct(x(v))} y1={TOP - 6} y2={wideH} />
+        <text class="t-tick" x={pct(x(v))} y={TOP - 14} text-anchor="middle">{count(v)}</text>
+      </g>
+    ))}
+    {groups.map((g, gi) => g.ladders.map((l, li) => {
+      const cy = TOP + gi * GROUP + li * LANE + 26;
+      const rs = rungs(l);
+      return (
+        <g class:list={['ladder', l.focus && 'is-focus']}>
+          {li === 0 && <text class="t-group" x={-LEFT} y={cy + 5}>{g.name}</text>}
+          <g class="draw-bar" style={`--i:${gi * 2 + li}`}><line class="rail" x1="0" x2={pct(x(rs.at(-1)!.size))} y1={cy} y2={cy} /></g>
+          {rs.map((r, i) => (
+            <g class="mark" data-tip={describe(l, r, i)}>
+              {i > 0 && <rect class="hit" x={pct(x(rs[i - 1]!.size))} width={pct(x(r.size) - x(rs[i - 1]!.size))} y={cy - 26} height="52" />}
+              <line class="rung" x1={pct(x(r.size))} x2={pct(x(r.size))} y1={cy - 7} y2={cy + 7} />
+              <text class:list={['t-rung', l.focus && 't-rung--focus']} x={pct(x(r.size))} y={cy + 21} text-anchor={i === 0 ? 'start' : 'middle'} dx={i === 0 ? -1 : 0}>{r.unit}</text>
+              {r.factor && <text class:list={['t-factor', l.focus && 't-factor--focus']} x={pct((x(r.size) + x(rs[i - 1]!.size)) / 2)} y={cy - 9} text-anchor="middle">{fact(r.factor)}</text>}
+            </g>
+          ))}
+        </g>
+      );
+    }))}
+  </Plot>
+  <div class="plot--narrow ladder-pairs">
+    {narrow.map(({ g, h, y, decades: ds }) => (
+      <Plot height={h + 46} alt={`${g.name}. ${alt}`}>
+        <text class="t-group" x="0" y="14">{g.name}</text>
+        {ds.map((v) => <line class="grid" x1="0" x2="100%" y1={y(v)} y2={y(v)} />)}
+        {g.ladders.map((l, li) => {
+          const cx = li ? '56%' : '4%';
+          const rs = rungs(l);
+          return (
+            <g class:list={['ladder', l.focus && 'is-focus']}>
+              <line class="rail" x1={cx} x2={cx} y1={y(1)} y2={y(rs.at(-1)!.size)} />
+              {rs.map((r, i) => (
+                <g class="mark" data-tip={describe(l, r, i)}>
+                  <rect class="hit" x={li ? '52%' : '0'} width="46%" y={y(r.size) - 8} height="16" />
+                  <svg x={cx} y={y(r.size)} overflow="visible">
+                    <line class="rung" x1="-6" x2="6" y1="0" y2="0" />
+                    <text class:list={['t-rung', l.focus && 't-rung--focus']} x="13" y="4">
+                      {r.unit}
+                      {r.factor && <tspan class:list={['t-factor', l.focus && 't-factor--focus']} dx="5">{fact(r.factor)}</tspan>}
+                    </text>
+                  </svg>
+                </g>
+              ))}
+            </g>
+          );
+        })}
+      </Plot>
+    ))}
+  </div>
+</Figure>

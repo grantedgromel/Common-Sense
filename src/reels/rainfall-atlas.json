@@ -1,0 +1,42 @@
+{
+  "fact": "As of December 2026, federal rainfall estimates for 2 states still come from *a 1973 atlas*",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "is the date of the estimates for storms of 1 to 24 hours",
+      "chart": {
+        "kind": "years",
+        "from": 1973,
+        "to": 2026,
+        "marks": [
+          {
+            "at": 1973,
+            "label": "Oregon and Washington",
+            "focus": true
+          },
+          {
+            "at": 2024,
+            "label": "Idaho, Montana, Wyoming"
+          }
+        ]
+      },
+      "sources": [
+        "noaa-current",
+        "hdsc-2026"
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A national replacement, Atlas 15, is late. Final estimates for the lower 48 states are due no earlier than September 2027.",
+      "sources": [
+        "asce",
+        "atlas15"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "The reason for the delay"
+    ]
+  }
+}

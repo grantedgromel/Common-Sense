@@ -1,0 +1,35 @@
+{
+  "fact": "Federal agencies made *8.7%* of their contract spending in the last week of the year, in data for 2004 to 2009",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of contract spending fell in the last week, in data for 2004 to 2009",
+      "chart": {
+        "kind": "bars",
+        "rows": [
+          {
+            "amount": "1.9%",
+            "label": "at an even pace"
+          },
+          {
+            "amount": "8.7%",
+            "label": "in the last week",
+            "focus": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "The 2 economists who measured the rush modeled letting agencies carry money forward. That is not a measured saving.",
+      "sources": [
+        "liebman-mahoney"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "The last week’s share for a recent year"
+    ]
+  }
+}

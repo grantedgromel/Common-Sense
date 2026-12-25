@@ -1,0 +1,21 @@
+---
+/** Tonnage in 3 separate panels. Units, scopes and sources differ, so nothing shares an axis. */
+import PanelLines from '../../components/charts/PanelLines.astro';
+import { series } from './data';
+const river = series('Illinois Waterway', 1986, 2001), lakes = series('Great Lakes domestic', 1978, 2001), seaway = series('St. Lawrence Seaway', 1960, 2024);
+const peak = (d: { y: number }[]) => Math.max(...d.map((p) => p.y));
+if (series('Illinois Waterway', 2017)[0]!.y >= peak(river) || series('Great Lakes domestic', 2016)[0]!.y >= peak(lakes) || seaway.at(-1)!.y >= peak(seaway)) throw new Error('Traffic: the title no longer matches the data');
+---
+<PanelLines
+  id="traffic"
+  title="Cargo is below its peak on the river link, on the lakes and on the Seaway"
+  subtitle="Cargo a year, millions. The panels use different units and scales, and the systems overlap, so they cannot be added"
+  source="U.S. Army Corps of Engineers, Waterborne Commerce of the United States; Waterways Journal (2025); GAO (2018); St. Lawrence Seaway traffic reports"
+  note="Dots stand alone where we have no official yearly series. The 2 on the Illinois Waterway come from a trade journal, and the hollow one is our arithmetic: 40.9 million less 36%. Locks were shut for part of 2023. Lakes: cargo between U.S. lake ports. Before 1990 sand, gravel and marine products were counted elsewhere."
+  xDomain={[1958, 2026]} xTicks={[1960, 1980, 2000, 2020]}
+  panels={[
+    { name: 'Illinois Waterway', unit: 'million short tons', cite: 'wcus-1995, wcus-2001, wj-2025', run: river, points: [...series('Illinois Waterway', 2017), ...series('Illinois Waterway', 2023).map((d) => ({ ...d, estimate: true }))], label: [1994, 2017, 2023] },
+    { name: 'Great Lakes, domestic', unit: 'million short tons', cite: 'wcus-nat, gao-2018', run: lakes, points: series('Great Lakes domestic', 2016), label: [1979, 2016] },
+    { name: 'St. Lawrence Seaway', unit: 'million metric tonnes', cite: 'seaway-hist, seaway-2024', run: seaway, label: [1979, 2024], below: [2024] },
+  ]}
+/>

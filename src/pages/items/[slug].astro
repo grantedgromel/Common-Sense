@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import Contents from '../../components/Contents.astro';
+import Link from '../../components/Link.astro';
+import Scorecard from '../../components/Scorecard.astro';
+import State from '../../components/State.astro';
+import Status from '../../components/Status.astro';
+import { allArticles } from '../../lib/articles';
+import { Citations } from '../../lib/citations';
+import { href, paths } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await allArticles();
+  // The item after this one on the dashboard. The last leads back to the first.
+  return all.map((article, i) => ({
+    params: { slug: article.id },
+    props: { article, next: all.length > 1 ? all[(i + 1) % all.length] : undefined },
+  }));
+}
+const { article, next } = Astro.props;
+const { data } = article;
+Astro.locals.citations = new Citations(data.sources);
+const { Content, headings } = await render(article);
+const sections = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text })),
+  ...(data.scorecard.length ? [{ id: 'the-review', title: 'The review' }] : []),
+  ...(data.sources.length ? [{ id: 'sources', title: data.method.length ? 'Sources and method' : 'Sources' }] : []),
+];
+// An item in research answers 3 questions and stops. Its page has the same frame, with no verdicts.
+const RESEARCH = ['What appears to be wrong', 'What the fix would be', 'What the review still needs'];
+if (data.disposition === 'research') {
+  const found = headings.filter((h) => h.depth === 2).map((h) => h.text);
+  if (found.join('|') !== RESEARCH.join('|')) throw new Error(`${article.id}: an item in research has these 3 sections, in this order: ${RESEARCH.join(', ')}. Found: ${found.join(', ') || 'none'}`);
+}
+---
+<Base title={data.title} description={data.dek} noindex={data.status === 'draft'} article>
+  <article>
+    <header class="opening">
+      <h1 class="lockup sheet">
+        <span class="lockup__s">{data.subject}<span class="lockup__stop">.</span></span>{' '}
+        <span class="lockup__t">{data.title}</span>
+      </h1>
+      <div class="sheet"><div class="col">
+        <p class="dek">{data.dek}</p>
+        <State article={article} />
+        <Status article={article} />
+      </div></div>
+      {data.authority && <section class="authority sheet" aria-label="Authority">
+        <p class="authority__name" aria-hidden="true">Authority</p>
+        <div class="col">
+          <blockquote cite={data.authority.url}>
+            {data.authority.stem && <p class="authority__stem">{data.authority.stem}</p>}
+            <p class="authority__quote">{data.authority.quote}</p>
+          </blockquote>
+          <p class="authority__cite"><span class="authority__in">Authority: </span>{data.authority.url ? <a href={data.authority.url}>{data.authority.citation}</a> : data.authority.citation}</p>
+        </div>
+      </section>}
+    </header>
+
+    <div class="sheet sheet--body">
+      <Contents sections={sections} />
+      <div class="prose">
+        <ArticleBody article={article}>
+          <Content components={{ a: Link }} />
+          <Scorecard slot="test" rows={data.scorecard} closed={data.disposition === 'closed'} />
+        </ArticleBody>
+      </div>
+    </div>
+
+    <nav class="sheet turn" aria-label="More items">
+      <ul class="col" role="list">
+        <li><a href={href(paths.backlog)}>Back to the backlog</a></li>
+        {next && <li><a href={href(paths.item(next.id))}><span class="turn__s">Next: {next.data.subject}.</span> {next.data.title}</a></li>}
+      </ul>
+    </nav>
+  </article>
+</Base>

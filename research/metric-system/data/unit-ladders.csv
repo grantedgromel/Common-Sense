@@ -1,0 +1,31 @@
+system,quantity,from_unit,to_unit,factor,exact_si_value,si_unit,source_url
+US customary,length,inch,(ladder start),,0.0254,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,inch,foot,12,0.3048,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,foot,yard,3,0.9144,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,yard,rod,5.5,5.0292,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,rod,chain,4,20.1168,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,chain,furlong,10,201.168,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,length,furlong,mile,8,1609.344,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,mass,ounce (avoirdupois),(ladder start),,0.028349523125,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,mass,ounce (avoirdupois),pound,16,0.45359237,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,mass,pound,hundredweight (short),100,45.359237,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,mass,hundredweight (short),ton (short),20,907.18474,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),teaspoon,(ladder start),,0.00492892159375,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),teaspoon,tablespoon,3,0.01478676478125,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),tablespoon,fluid ounce,2,0.0295735295625,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),fluid ounce,cup,8,0.2365882365,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),cup,pint (liquid),2,0.473176473,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),pint (liquid),quart (liquid),2,0.946352946,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (liquid),quart (liquid),gallon,4,3.785411784,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (dry),pint (dry),(ladder start),,0.5506104713575,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (dry),pint (dry),quart (dry),2,1.101220942715,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (dry),quart (dry),peck,8,8.80976754172,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+US customary,volume (dry),peck,bushel,4,35.23907016688,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),length,millimeter,centimeter,10,0.01,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),length,centimeter,meter,100,1,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),length,meter,kilometer,1000,1000,m,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),mass,milligram,gram,1000,0.001,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),mass,gram,kilogram,1000,1,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),mass,kilogram,metric ton,1000,1000,kg,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),volume,milliliter,liter,1000,1,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c
+metric (SI and units accepted with it),volume,liter,cubic meter,1000,1000,L,https://www.nist.gov/document/2026-nist-handbook-44-appendix-c

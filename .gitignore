@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.DS_Store
+.env
+.claude/settings.local.json
+.claude/worktrees/
+reels/out/

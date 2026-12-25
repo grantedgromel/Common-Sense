@@ -1,0 +1,36 @@
+{
+  "fact": "By September 2026, federal flood insurance had run on *36 short-term renewals* since the end of fiscal 2017",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of the National Flood Insurance Program by September 2026",
+      "chart": {
+        "kind": "squares",
+        "columns": 9,
+        "groups": [
+          {
+            "n": 36,
+            "as": "focus"
+          }
+        ]
+      },
+      "note": "Another was signed on December 12, 2026.",
+      "sources": [
+        "crs-lapse",
+        "fema"
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The National Association of Home Builders, a trade body, asks Congress for a long-term renewal.",
+      "sources": [
+        "nahb"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "An answer to the main objection, that the deadline forces Congress to consider reform"
+    ]
+  }
+}

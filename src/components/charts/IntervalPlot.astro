@@ -1,0 +1,73 @@
+---
+/**
+ * Estimates with their uncertainty: a dot for each estimate, a line for its interval,
+ * on a log scale of ratios with a reference line at 1. FT family: deviation.
+ */
+import { scaleLog } from 'd3-scale';
+import Figure from './Figure.astro';
+import Plot from './Plot.astro';
+import { digits, figureProps, pct, tip, wrap, type FigureProps } from '../../lib/chart';
+
+interface Props extends FigureProps {
+  rows: { label: string; detail?: string; value: number; low: number; high: number; focus?: boolean }[];
+  domain: [number, number];
+  ticks: number[];
+  /** Names the reference line at 1. */
+  reference: string;
+  itemHead?: string;
+  valueHead?: string;
+  rangeHead?: string;
+}
+const { rows, domain, ticks, reference, itemHead = 'Comparison', valueHead = 'Ratio', rangeHead = '95% confidence interval' } = Astro.props;
+const props = figureProps(Astro.props);
+const alt = props.alt ?? props.title;
+const x = scaleLog(domain, [0, 100]);
+const num = (v: number) => (Math.round(v * 10) / 10 === v ? digits(1)(v) : digits(2)(v));
+const range = (r: Props['rows'][number]) => `${num(r.low)} to ${num(r.high)}`;
+const LEFT = 300, TOP = 26, ROW = 74;
+const wide = rows.map((r, i) => ({ r, cy: TOP + i * ROW + ROW / 2, lines: wrap(r.label, LEFT - 24), detail: r.detail ? wrap(r.detail, LEFT - 24, 12) : [] }));
+let y = TOP + 4;
+const narrow = rows.map((r) => {
+  const lines = wrap(r.label, 300), detail = r.detail ? wrap(r.detail, 300, 12) : [];
+  const top = y, cy = top + (lines.length + detail.length) * 16 + 30;
+  y = cy + 26;
+  return { r, lines, detail, top, cy };
+});
+const layouts = [
+  { at: 'wide' as const, height: TOP + rows.length * ROW + 26, left: LEFT, base: TOP + rows.length * ROW, items: wide.map((w) => ({ ...w, top: w.cy - ((w.lines.length + w.detail.length) * 16) / 2, tx: -LEFT })) },
+  { at: 'narrow' as const, height: y + 26, left: 0, base: y, items: narrow.map((w) => ({ ...w, tx: 0 })) },
+];
+---
+
+<Figure
+  {...props}
+  table={{
+    columns: [{ key: 'label', label: itemHead }, { key: 'detail', label: 'Study' }, { key: 'value', label: valueHead, align: 'right' }, { key: 'range', label: rangeHead, align: 'right' }],
+    rows: rows.map((r) => ({ label: r.label, detail: r.detail ?? '', value: num(r.value), range: range(r) })),
+  }}
+>
+  {layouts.map((l) => (
+    <Plot at={l.at} height={l.height} left={l.left} right={14} alt={alt}>
+      {ticks.map((t) => (
+        <g>
+          {/* Narrow labels sit in the plot, so the lines are drawn only beside the marks. */}
+          {(l.at === 'wide' ? [[TOP - 6, l.base]] : l.items.map((r) => [r.cy - 12, r.cy + 14])).map(([a, b]) => <line class={t === 1 ? 'axis' : 'grid'} x1={pct(x(t))} x2={pct(x(t))} y1={a} y2={b} />)}
+          <text class="t-tick t-tick--halo" x={pct(x(t))} y={l.base + 18} text-anchor={x(t) < 2 ? 'start' : 'middle'}>{t}</text>
+        </g>
+      ))}
+      <text class="t-note" x={l.left ? pct(x(1)) : 0} y="12" text-anchor={x(1) < 20 ? 'start' : 'middle'}>{l.left ? reference : `1 on the scale: ${reference.toLowerCase()}`}</text>
+      {l.items.map(({ r, cy, lines, detail, top, tx }) => (
+        <g class:list={['mark', r.focus && 'is-focus']} data-tip={tip(r.label, [{ label: valueHead.toLowerCase(), value: num(r.value) }, { label: rangeHead, value: range(r) }])}>
+          <rect class="hit" x={tx} width="100%" y={cy - 26} height="52" />
+          <text class="t-label t-tick--halo" y={top + 12}>
+            {lines.map((t, k) => <tspan x={tx} dy={k ? 16 : 0}>{t}</tspan>)}
+            {detail.map((t) => <tspan class="t-detail" x={tx} dy="16">{t}</tspan>)}
+          </text>
+          <line class="interval" x1={pct(x(r.low))} x2={pct(x(r.high))} y1={cy} y2={cy} />
+          <circle class="dot event" cx={pct(x(r.value))} cy={cy} r="6" />
+          <text class:list={['t-value', r.focus && 't-value--focus', 't-tick--halo']} x={pct(x(r.value))} y={cy - 12} text-anchor="middle">{num(r.value)}</text>
+        </g>
+      ))}
+    </Plot>
+  ))}
+</Figure>

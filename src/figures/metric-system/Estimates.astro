@@ -1,0 +1,26 @@
+---
+/** The U.S. cost figures the dossier and the corrections found. A ledger, because the rows cannot be compared. */
+import Ledger from '../../components/charts/Ledger.astro';
+import { digits } from '../../lib/chart';
+import { estimate } from './data';
+const m = (v: number) => (v >= 1e9 ? `$${digits(v % 1e9 ? 1 : 0)(v / 1e9)} billion` : `$${digits(v % 1e6 ? 1 : 0)(v / 1e6)} million`);
+const exact = (v: number) => `$${digits(1)(v / 1e9)} billion`;
+const mfg = estimate('B-023'), def = estimate('B-027'), dual = estimate('B-024'), gao = estimate('B-067'), sign = estimate('B-068'), nasa = estimate('B-028'), school = estimate('V21');
+---
+<Ledger
+  id="estimates"
+  title={`The last broad official estimate we found is from ${mfg.year}`}
+  subtitle="Published U.S. cost figures, dollars of the year stated, not adjusted for inflation"
+  source="Agency reports and 1 journal article, numbered in each row"
+  note="The rows measure different things and cannot be added or ranked. GAO called its 2 figures ballpark estimates; they come from 2 methods and are not the ends of 1 range. We read only the abstract of the 2021 article and did not review its method."
+  columns={[{ key: 'covers', label: 'What it covers' }, { key: 'year', label: 'Year' }, { key: 'cost', label: 'Estimate' }, { key: 'by', label: 'Made by' }, { key: 'cite', label: 'Source', cites: true }]}
+  rows={[
+    { covers: 'Converting manufacturing, over 10 years', year: mfg.year, cost: `${m(mfg.low)} to ${m(mfg.high)}`, by: 'National Bureau of Standards', cite: 'sp345' },
+    { covers: 'Converting defense, over 30 years', year: def.year, cost: m(def.low), by: 'Reported by the same study', cite: 'sp345' },
+    { covers: 'Keeping 2 sets of standard parts during a changeover, manufacturing', year: dual.year, cost: `${m(dual.low)} a year`, by: 'The same study', cite: 'sp345' },
+    { covers: 'Converting state and local road signs', year: gao.year, cost: `${m(gao.low)} or ${m(gao.high)}`, by: 'General Accounting Office', cite: 'gao-1995' },
+    { covers: 'Converting road signs, as they wear out or with dual posting', year: sign.year, cost: `${m(sign.low)} to ${m(sign.high)}`, by: 'Battelle, for the Federal Highway Administration', cite: 'crs-1997' },
+    { covers: 'Implementing metric in NASA’s Constellation program, over 7 years', year: nasa.year, cost: m(nasa.low), by: 'NASA, reported by its inspector general', cite: 'nasa-oig' },
+    { covers: 'Teaching both systems in schools, as saved by teaching metric only', year: school.year, cost: `${exact(school.low)} to ${exact(school.high)} a year`, by: 'Enderson and Selover, journal article (abstract)', cite: 'enderson-2021' },
+  ]}
+/>

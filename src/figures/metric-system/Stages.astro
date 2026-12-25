@@ -1,0 +1,21 @@
+---
+/** The proposed rollout. Years are this publication's, explained in the text. */
+import Schedule from '../../components/charts/Schedule.astro';
+---
+<Schedule
+  id="stages"
+  title="We recommend 3 stages now. The 4th waits for a count that does not exist yet"
+  subtitle="Proposed schedule, years from enactment"
+  source="This publication’s proposal. The 10 years of stage 4 follow the 1971 study’s recommendation"
+  note="The outlined bar is an option for sellers and has no end date. The dashed line is a decision by Congress. Stage 4, the dashed bar, does not start without it."
+  alt="Schedule of 4 stages. Stage 1 begins at year 0; FDA and FTC must change their rules by year 2, and the label option then runs with no end. Stages 2 and 3 run from year 0 to year 3. Stage 4 is not recommended yet. It would run from year 3 to year 13 and depends on a decision by Congress at year 3."
+  years={13} ticks={[0, 2, 3, 5, 10, 13]}
+  gate={{ at: 3, label: 'Congress decides on the count' }}
+  stages={[
+    { label: '1. Unlock the label', detail: 'Congress amends the act. FDA and FTC have until year 2 to amend their rules.', from: 0, to: 2 },
+    { label: 'Stage 1 in effect', detail: 'Metric alone is lawful on packaged goods. No one has to use it.', from: 2, to: 13, open: true },
+    { label: '2. Count the cost', detail: 'GAO reports what running 2 systems costs, and what finishing would cost.', from: 0, to: 3, focus: true },
+    { label: '3. Finish where the unit is already chosen', detail: 'Federal purchasing of new designs, and milliliters on liquid medicine.', from: 0, to: 3 },
+    { label: '4. Finish the rest, only if the count shows it pays', detail: 'Not recommended yet. 1 owner, 1 published schedule, 1 end date. Road signs last, paid for federally.', from: 3, to: 13, held: true },
+  ]}
+/>

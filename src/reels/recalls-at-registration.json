@@ -1,0 +1,25 @@
+{
+  "fact": "About *3 in 10* cars recalled in 2018 were still not repaired 15 months after a fix was available",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of passenger vehicles recalled in 2018 had been repaired 15 months after a remedy became available",
+      "chart": {
+        "kind": "percent"
+      }
+    },
+    {
+      "kind": "text",
+      "text": "Washington state law requires a check of federal recall data before a vehicle is registered. The law requires notice, not repair.",
+      "sources": [
+        "rcw"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "The number of repairs that notices add",
+      "Results from Washington state"
+    ]
+  }
+}

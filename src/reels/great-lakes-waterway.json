@@ -1,0 +1,26 @@
+{
+  "fact": "The Great Lakes have reached the Mississippi *since 1848*",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "of depth in the channel that already joins the lakes to the Mississippi",
+      "chart": {
+        "kind": "draft",
+        "channel": 9,
+        "ship": 26.5,
+        "labels": [
+          "Channel",
+          "Largest Seaway ship"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "We found no modern study supporting a ship channel, and the studies of longer barge locks disagree on whether they would pay.",
+      "sources": []
+    }
+  ],
+  "state": {
+    "note": "The 7 longer barge locks are a different project."
+  }
+}

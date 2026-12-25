@@ -1,0 +1,37 @@
+---
+/**
+ * Struck words: current U.S. Code. Inserted words, first part: NIST's December 2009 draft,
+ * verbatim. Second part: this publication's direction to the agencies.
+ */
+import Redline from '../../components/Redline.astro';
+interface Props { cite?: string }
+---
+<Redline
+  id="label-redline"
+  title="The patch lets metric stand alone on a label, and tells 2 agencies to follow by a date"
+  subtitle="Proposed change to the Fair Packaging and Labeling Act: 4 paragraphs of subsection (a) amended, and 1 direction added"
+  citation="15 U.S.C. 1453(a)"
+  source="U.S. Code, current through December 12, 2026; NIST, December 2009, pages 14 and 15"
+  cite={Astro.props.cite}
+  wording="Part 1 inserts NIST’s words, from its December 2009 draft. Part 2 is this publication’s wording. No bill in Congress is shown here."
+  note="An ellipsis marks text left out because it does not change. NIST ends paragraph (2) with a period where the Code has a semicolon, and a drafter would need to fix that. We left out 2 other parts of NIST’s draft: a public education program and a new section of limits. A lawyer should test part 2 before anyone relies on it."
+  parts={[
+    { heading: 'Part 1. Inserted words by NIST, December 2009', keep: '(2) The net quantity of contents (in terms of weight or mass, measure, or numerical count) shall be separately and accurately stated in a uniform location upon the principal display panel of' },
+    { strike: 'that label, using the most appropriate units of both the customary inch/pound system of measure, as provided in paragraph (3) of this subsection, and, except as provided in paragraph (3)(A)(ii) or paragraph (6) of this subsection, the SI metric system;' },
+    { insert: 'that label:' },
+    { sub: true, insert: '(A) using the most appropriate unit of the metric system of measurement and the inch-pound measurement equivalent, except as provided in paragraph (6) of this subsection; or' },
+    { sub: true, insert: '(B) using only the most appropriate units of the metric system of measurement.' },
+    { line: true, keep: '(3) The separate label statement of net quantity of contents appearing upon or affixed to any package … (A)' },
+    { insert: 'for those portions of the net quantity of contents statement using inch-pound units,' },
+    { keep: '… (ii) if on a random package, may be expressed in terms of pounds and decimal fractions of the pound carried out to not more than three decimal places' },
+    { strike: 'and is not required to, but may, include a statement in terms of the SI metric system carried out to not more than three decimal places' },
+    { keep: '; …' },
+    { line: true, keep: '(5) For purposes of paragraph (3)(A)(ii)' },
+    { insert: 'and paragraph (6)' },
+    { keep: 'of this subsection the term “random package” means a package which is one of a lot, shipment, or delivery of packages of the same consumer commodity with varying weights or masses, that is, packages with no fixed weight or mass pattern.' },
+    { line: true, keep: '(6)' },
+    { strike: 'The requirement of paragraph (2) that the statement of net quantity of contents include a statement in terms of the SI metric system shall not apply to foods that are packaged at the retail store level.' },
+    { insert: 'The net quantity of contents statement for foods that are packaged at the retail store level and for random packages shall be expressed using one of three possible regimes: using only the most appropriate units of the metric system, using only the most appropriate inch-pound units, or using both metric units and inch-pound units.' },
+    { heading: 'Part 2. Inserted words by this publication', insert: 'Not later than 2 years after the date of enactment, the Secretary of Health and Human Services and the Federal Trade Commission shall each amend the regulations that carry out this subsection to conform to the amendments above. From that date, a statement of net quantity that conforms to this subsection as amended satisfies those regulations, whether or not they have been amended.' },
+  ]}
+/>

@@ -1,0 +1,33 @@
+{
+  "fact": "A change to a drug’s paper leaflet could take *more than 39 months* to reach the market, a 2012 estimate found",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "or more, at the slow end",
+      "chart": {
+        "kind": "squares",
+        "columns": 12,
+        "groups": [
+          {
+            "n": 39,
+            "as": "focus"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "FDA proposed in 2014 to send it electronically. A spending law barred the agency from doing so in 2015, and the law for fiscal year 2026 does the same.",
+      "sources": [
+        "fda-2014",
+        "pl114-113",
+        "hr5371"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "A current measure of the delay"
+    ]
+  }
+}

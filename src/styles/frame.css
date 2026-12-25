@@ -1,0 +1,138 @@
+/* The sheet: a rail for numbers and marginal titles, then the column.
+   The rail exists only when there is room for it. */
+.sheet {
+  width: 100%;
+  max-width: calc(var(--measure-wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.col { min-width: 0; }
+@media (min-width: 1200px) {
+  .sheet {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, var(--measure-wide));
+    column-gap: var(--rail-gap);
+    max-width: calc(var(--rail) + var(--rail-gap) + var(--measure-wide) + 2 * var(--gutter));
+  }
+  .sheet > .col, .sheet > .prose { grid-column: 2; }
+}
+
+/* Masthead */
+.masthead__in {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-5);
+  max-width: calc(var(--rail) + var(--rail-gap) + var(--measure-wide) + 2 * var(--gutter));
+  min-height: 56px;
+  margin-inline: auto; padding: 0 var(--gutter);
+}
+@media (max-width: 1199.98px) { .masthead__in { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); } }
+.masthead { border-bottom: 1px solid var(--hairline); background: var(--ground); }
+.wordmark { font-weight: 600; line-height: 1; }
+.wordmark__name { font-size: 1.25rem; letter-spacing: -0.012em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+a.wordmark__name { display: block; padding-block: 12px; }
+.nav ul { display: flex; gap: var(--space-5); }
+@media (max-width: 479.98px) { .masthead__in { column-gap: var(--space-4); } .nav ul { gap: var(--space-4); } }
+.nav a {
+  display: block; padding: 12px 0; font: 400 var(--text-ui) / 20px var(--font-sans); white-space: nowrap;
+  color: var(--ink); text-decoration-color: transparent;
+}
+.nav a:hover { text-decoration-color: currentColor; }
+.nav a[aria-current] { text-decoration-color: var(--ink); }
+
+/* The home page sets the name large, on 1 baseline with the navigation, over an ink rule. */
+.masthead--home { border: 0; }
+.masthead--home .masthead__in { position: relative; align-items: baseline; padding-block: clamp(20px, 3vw, 40px) clamp(6px, 1.4vw, 18px); }
+.masthead--home .masthead__in::after { content: ''; position: absolute; bottom: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--ink); }
+.masthead--home .wordmark__name { font-size: var(--text-display); letter-spacing: -0.028em; line-height: 0.95; margin-left: -0.04em; }
+
+/* Title lockup: the subject runs into the title on narrow screens, as a caption
+   does in a statute, and hangs in the rail on wide ones. */
+.lockup { font-size: var(--text-headline); line-height: 1.08; letter-spacing: -0.018em; }
+.lockup__s { font-weight: 400; color: var(--ink-2); }
+@media (max-width: 1199.98px) {
+  .lockup { text-wrap: pretty; }
+}
+@media (min-width: 1200px) {
+  .lockup { align-items: baseline; }
+  .lockup__t { grid-column: 2; max-width: 800px; }
+  .lockup__s { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.012em; }
+  .lockup__stop { display: none; }
+}
+.dek {
+  max-width: var(--measure); font-size: var(--text-dek); line-height: 1.45; font-style: italic; color: var(--ink-2);
+}
+.state { max-width: 38em; font: 400 var(--text-aside) / 1.5 var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); }
+.state b { font-weight: 700; color: var(--ink); }
+.status { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font: 400 var(--text-data) / 20px var(--font-sans); color: var(--muted); }
+/* A draft among published items is the exception, so on the board it is marked. */
+.tag-draft {
+  flex: none; padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs);
+  font-weight: 700; font-size: var(--text-label); line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+}
+
+/* Home */
+.preamble { display: block; padding-block: clamp(20px, 2.4vw, 32px) clamp(36px, 4vw, 52px); }
+.preamble p { max-width: 34em; font-size: var(--text-preamble); line-height: 1.42; letter-spacing: -0.006em; }
+
+/* The dashboard: a bar that counts and filters, and a board of ruled cells. */
+.backlog { max-width: calc(var(--rail) + var(--rail-gap) + var(--measure-wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+@media (max-width: 1199.98px) { .backlog { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); } }
+.backlog__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-4); }
+.backlog__title { font-size: var(--text-section); line-height: 1.15; letter-spacing: -0.012em; }
+@media (max-width: 719.98px) { .backlog__title { flex-basis: 100%; } .filter__option span { padding-inline: 11px; } }
+.filter { display: flex; flex-wrap: wrap; min-width: 0; margin: 0; padding: 0 0 0 1px; border: 0; }
+.filter__option { position: relative; margin: 0 0 -1px -1px; cursor: pointer; }
+.filter__option input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.filter__option span {
+  display: block; padding: 11px 14px; border: 1px solid var(--series-rest); font: 400 var(--text-ui) / 20px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.filter__option:hover span { background: var(--surface-2); }
+.filter__option:active span { border-color: var(--ink); }
+.filter__option input:checked + span { position: relative; z-index: 1; background: var(--accent); border-color: var(--accent); color: var(--ground); transition: none; }
+.filter__option input:focus-visible + span { position: relative; z-index: 2; outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (forced-colors: active) { .filter__option input:checked + span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; } }
+
+/* Each tile draws its own edges and overlaps its neighbor's, so the board stays ruled whatever the
+   filter leaves, and a short last row ends where its tiles do. */
+.board { position: relative; display: grid; padding: 1px 0 0 1px; }
+.board::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 1px; background: var(--ink); }
+.tile {
+  position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0;
+  margin: -1px 0 0 -1px; padding: 18px 20px 0; border: 1px solid var(--hairline);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.tile:hover { background: var(--surface-2); }
+.tile:active { z-index: 2; border-color: var(--ink); }
+.tile:has(a:focus-visible) { z-index: 3; outline: 2px solid var(--focus); outline-offset: 2px; }
+.tile a { color: inherit; text-decoration-color: transparent; text-underline-offset: 0.14em; }
+.tile a:focus-visible { outline: none; }
+.tile a::after { content: ''; position: absolute; inset: 0; }
+.tile:hover a { text-decoration-color: var(--accent); }
+.tile__title { padding-bottom: var(--space-3); font-size: 1.375rem; line-height: 1.22; letter-spacing: -0.008em; }
+.tile__subject { font-weight: 400; color: var(--ink-2); }
+.tile__state {
+  display: flex; flex-wrap: wrap; align-content: start; align-items: center; justify-content: space-between; column-gap: var(--space-3);
+  font: 400 var(--text-ui) / 20px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2);
+}
+.tile__state p + .tile__strip + p { flex-basis: 100%; }
+.tile__state b { font-weight: 700; color: var(--ink); }
+.tile__strip { display: flex; align-items: center; gap: 4px; height: 20px; }
+.tile__key { padding-block: 14px 18px; }
+.tile__figure { display: flex; align-items: baseline; gap: 10px; }
+.tile__value { flex: none; font: 400 1.75rem / 1.1 var(--font-sans); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.01em; color: var(--ink); }
+.tile__label { min-width: 0; font: 400 var(--text-ui) / 20px var(--font-sans); font-variant-numeric: lining-nums; color: var(--ink-2); }
+.tile__label b { font-weight: 700; color: var(--ink); }
+.tile__source { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-top: 6px; font: 400 var(--text-caption) / 18px var(--font-sans); font-variant-numeric: lining-nums; color: var(--muted); }
+
+@media (min-width: 720px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.backlog:has([value='open']:checked) .tile:not([data-state='open']),
+.backlog:has([value='closed']:checked) .tile:not([data-state='closed']),
+.backlog:has([value='research']:checked) .tile:not([data-state='research']) { display: none; }
+
+/* Footer */
+.footer { margin-top: clamp(80px, 10vw, 144px); padding-bottom: var(--space-7); font-size: var(--text-body-sm); line-height: 1.55; color: var(--ink-2); }
+.footer .sheet { position: relative; padding-top: var(--space-6); }
+.footer .sheet::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--ink); }
+.footer__name { font-weight: 600; color: var(--ink); }

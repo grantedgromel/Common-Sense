@@ -1,0 +1,55 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/frame.css';
+import '../styles/article.css';
+import '../styles/charts.css';
+import '../styles/print.css';
+import serif from '../assets/fonts/cs-serif-roman.woff2?url';
+import italic from '../assets/fonts/cs-serif-italic.woff2?url';
+import sans from '../assets/fonts/fira-sans-latin-400-normal.woff2?url';
+import bold from '../assets/fonts/fira-sans-latin-700-normal.woff2?url';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { href } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+  article?: boolean;
+}
+const { title, description, home, noindex, article } = Astro.props;
+const full = home ? title : `${title} | Common Sense`;
+// Every face the first screen uses. One that is not here in time is not used on that page (fonts.css).
+const fonts = [serif, sans, bold, ...(article ? [italic] : [])];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#F4EFE4" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Common Sense" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Masthead home={home} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/enhance';
+    </script>
+  </body>
+</html>

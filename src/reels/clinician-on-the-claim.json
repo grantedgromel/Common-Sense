@@ -1,0 +1,24 @@
+{
+  "fact": "An estimated *38.9%* of Medicare office visits with nurse practitioners and similar clinicians in 2022 were billed under another number",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "billed indirectly in 2022, by 1 estimate. The claim then does not show who gave the care.",
+      "chart": {
+        "kind": "percent"
+      }
+    },
+    {
+      "kind": "text",
+      "text": "In 2019 the Medicare Payment Advisory Commission recommended that Congress require these clinicians to bill Medicare directly.",
+      "sources": [
+        "medpac-2019"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "A measured result from a payer that made the switch"
+    ]
+  }
+}

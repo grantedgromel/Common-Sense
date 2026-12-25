@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { allArticles, STATES } from '../lib/articles';
+import { href, paths } from '../lib/url';
+
+const items = await allArticles();
+const states = STATES.map((s) => ({ ...s, n: items.filter((a) => a.data.disposition === s.key).length })).filter((s) => s.n);
+// A draft is worth marking on the board only when other items are published. Each item's page says it.
+const mixed = new Set(items.map((a) => a.data.status)).size > 1;
+const description = 'Technical debt in the law, infrastructure and public systems of the United States: what it costs, what would fix it, and which fixes pass a 7-point review.';
+---
+<Base title="Common Sense" description={description} home>
+  <div class="sheet preamble">
+    <p>
+      The laws of the United States are kept in a book called the Code. Like any old codebase, it carries technical debt: decisions that made sense once and now cost more to keep than to fix.
+      We check every fix against <a href={href(paths.review)}>the same 7 points</a> before we recommend it.
+    </p>
+  </div>
+
+  <section class="backlog" id="backlog" aria-labelledby="backlog-title">
+    <div class="backlog__bar">
+      <h2 class="backlog__title" id="backlog-title">The backlog</h2>
+      {/* The counts are the filter. It is styled radio buttons and CSS, so it works without scripts. */}
+      <fieldset class="filter">
+        <legend class="visually-hidden">Show items by state</legend>
+        {[{ key: 'all', name: 'All', n: items.length }, ...states].map((s) => (
+          <label class="filter__option">
+            <input type="radio" name="state" value={s.key} checked={s.key === 'all'} />
+            <span>{s.name} {s.n}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+
+    <ul class="board" role="list">
+      {items.map((a) => <Tile article={a} tag={mixed} />)}
+    </ul>
+  </section>
+</Base>

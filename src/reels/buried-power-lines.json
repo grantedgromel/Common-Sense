@@ -1,0 +1,36 @@
+{
+  "fact": "A 2016 study put the benefits of a broad mandate to bury Texas power lines at *0.3 of the costs*",
+  "beats": [
+    {
+      "kind": "measure",
+      "label": "estimated net loss through 2050, in 2012 dollars",
+      "chart": {
+        "kind": "bars",
+        "rows": [
+          {
+            "amount": "$28.3 billion",
+            "label": "added cost"
+          },
+          {
+            "amount": "$7.3 billion",
+            "label": "added benefit",
+            "focus": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "text": "Scenic America, a group that argues for burial, claims that burying the whole national grid would pay for itself. We have not tested that estimate.",
+      "sources": [
+        "scenic"
+      ]
+    }
+  ],
+  "state": {
+    "needs": [
+      "An independent national price",
+      "Results from other places"
+    ]
+  }
+}

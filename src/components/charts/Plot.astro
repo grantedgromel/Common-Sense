@@ -1,0 +1,26 @@
+---
+/**
+ * One layout of a chart. The SVG has a fixed pixel height and a fluid width with
+ * no viewBox, so x positions are percentages and text never scales. Gutters are
+ * padding on the wrapper; labels are drawn into them with negative or >100% x.
+ */
+interface Props {
+  height: number;
+  left?: number;
+  right?: number;
+  alt: string;
+  /** Show only in a wide (560px and up) or a narrow container. Omit for both. */
+  at?: 'wide' | 'narrow';
+}
+const { height, left = 0, right = 0, alt, at } = Astro.props;
+---
+
+<div
+  class:list={['plot', at && `plot--${at}`]}
+  style={`padding-left:${Math.round(left)}px;padding-right:${Math.round(right)}px`}
+  role="group"
+  aria-label={alt}
+  data-plot
+>
+  <svg width="100%" height={Math.round(height)} role="img" aria-label={alt} focusable="false"><slot /></svg>
+</div>

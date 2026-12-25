@@ -1,0 +1,85 @@
+/* Constitutional: a variation of Night Desk on a cream ground. Values are pinned
+   in DESIGN.md. Change them there first. */
+:root {
+  color-scheme: light;
+
+  --ground: #f4efe4;
+  --surface-2: #eae4d5;
+  --ink: #1b1a17;
+  --ink-2: #44546a;
+  --muted: #59626c;
+  --hairline: #dcd5c4;
+  --grid: #d6cfbe;
+  --border-strong: #44546a;
+  --accent: #1c5080;
+  --accent-soft: #1c50801f;
+  --tag: #c8961e;
+  --series-rest: #7f868f;
+  --down: #c0241f;
+  --focus: #1c5080;
+
+  /* Categorical order. Validated together on the cream ground, see DESIGN.md. */
+  --series-1: #175488;
+  --series-2: #b17915;
+  --series-3: #5988c4;
+  --series-4: #0c7554;
+  --series-5: #55498b;
+
+  /* Opinion scale: navy for, ochre against, stone for neither. Never red and blue. */
+  --for-strong: #1c5080;
+  --for: #6c95b9;
+  --neither: #c4bba6;
+  --against: #be8b34;
+  --against-strong: #8a5c0c;
+
+  --font-serif: 'Common Sense Serif', 'Serif Fallback', 'Serif Fallback Times', Georgia, serif;
+  --font-sans: 'Fira Sans', 'Sans Fallback', Arial, sans-serif;
+
+  /* Fluid from 360px to 1200px viewports. */
+  --text-display: clamp(2.75rem, 1.55rem + 5.35vw, 5.5rem);
+  --text-headline: clamp(2.125rem, 1.53rem + 2.62vw, 3.5rem);
+  --text-section: clamp(1.625rem, 1.41rem + 0.95vw, 2.125rem);
+  --text-preamble: clamp(1.1875rem, 1.04rem + 0.64vw, 1.5rem);
+  --text-title: clamp(1.25rem, 1.14rem + 0.48vw, 1.5rem);
+  --text-dek: clamp(1.1875rem, 1.11rem + 0.36vw, 1.375rem);
+  --text-body: clamp(1.125rem, 1.1rem + 0.12vw, 1.1875rem);
+  --text-body-sm: 1rem;
+  --text-aside: 0.9375rem;
+  --text-ui: 0.875rem;
+  --text-data: 0.8125rem;
+  --text-caption: 0.75rem;
+  --text-label: 0.6875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-xs: 2px;
+  --hairline-width: 1px;
+  --rule-strong: 2px;
+
+  --measure: 640px;
+  --measure-wide: 880px;
+  --rail: 200px;
+  --rail-gap: 56px;
+  --margin-note: 208px;
+  --margin-gap: 32px;
+  --gutter: clamp(20px, 5vw, 48px);
+
+  --shadow-tooltip: 0 8px 24px #1b1a1724;
+
+  --duration-fast: 160ms;
+  --duration-slow: 1000ms;
+  --duration-stagger: 120ms;
+  --duration-draw: 4000ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-draw: cubic-bezier(0.37, 0, 0.63, 1);
+}

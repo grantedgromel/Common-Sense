@@ -1,0 +1,15 @@
+---
+/** Published results on the 7 longer barge locks, as a table with its own source in each row. Read from article-2-lock-studies.csv. */
+import Ledger from '../../components/charts/Ledger.astro';
+import { lockStudies } from './data';
+if (!['For', 'Against', 'Both ways'].every((p) => lockStudies.some((s) => s.points === p))) throw new Error('LockStudies: the title no longer matches the data');
+---
+<Ledger
+  id="lock-studies"
+  title="Published results on longer barge locks point both ways"
+  subtitle="What each review found. A ratio is dollars of benefit for each dollar of cost"
+  source="Named in each row. We read the reports cited, not always the study itself"
+  note="The studies cover different lists of works, prices and years, so the ratios are not a trend."
+  columns={[{ key: 'year', label: 'Year' }, { key: 'source', label: 'Who, and what they found', header: true, detail: 'finding', detailCite: 'cite' }, { key: 'points', label: 'Which way' }]}
+  rows={lockStudies}
+/>

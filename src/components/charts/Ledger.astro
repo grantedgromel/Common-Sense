@@ -1,0 +1,15 @@
+---
+/** A plain ledger table: for when the exact values are the story. A column's `detail` prints a second line in its cells, with its sources. */
+import Figure from './Figure.astro';
+import DataTable from './DataTable.astro';
+import { figureProps, type FigureProps, type TableData } from '../../lib/chart';
+interface Props extends FigureProps, TableData {
+  highlight?: number;
+}
+const { columns, rows, highlight } = Astro.props;
+const props = figureProps(Astro.props);
+---
+
+<Figure {...props} bare>
+  <DataTable columns={columns} rows={rows} highlight={highlight} caption={props.title} />
+</Figure>

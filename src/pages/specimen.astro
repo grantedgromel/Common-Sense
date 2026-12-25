@@ -1,0 +1,194 @@
+---
+/** Working reference for the design system. Not linked, not indexed. */
+import Base from '../layouts/Base.astro';
+import BarChart from '../components/charts/BarChart.astro';
+import LineChart from '../components/charts/LineChart.astro';
+import UnitGrid from '../components/charts/UnitGrid.astro';
+import Timeline from '../components/charts/Timeline.astro';
+import StackedBar from '../components/charts/StackedBar.astro';
+import Ledger from '../components/charts/Ledger.astro';
+import Cited from '../components/Cited.astro';
+import UnitLadders from '../figures/metric-system/UnitLadders.astro';
+import Dosing from '../figures/metric-system/Dosing.astro';
+import LabelRedline from '../figures/metric-system/LabelRedline.astro';
+import Log from '../figures/metric-system/Log.astro';
+import Polls from '../figures/metric-system/Polls.astro';
+import Sectors from '../figures/metric-system/Sectors.astro';
+import Stages from '../figures/metric-system/Stages.astro';
+import Route from '../figures/great-lakes-waterway/Route.astro';
+import Vessels from '../figures/great-lakes-waterway/Vessels.astro';
+import Traffic from '../figures/great-lakes-waterway/Traffic.astro';
+import LockCosts from '../figures/great-lakes-waterway/LockCosts.astro';
+import Comparables from '../figures/great-lakes-waterway/Comparables.astro';
+import Candidates from '../figures/great-lakes-waterway/Candidates.astro';
+import Verdict from '../components/Verdict.astro';
+import { allArticles } from '../lib/articles';
+import { digits, percent } from '../lib/chart';
+
+// The figures shown here cite the sources of the 2 items they come from.
+const shown = ['metric-system', 'great-lakes-waterway'];
+const pool = (await allArticles()).filter((a) => shown.includes(a.id)).flatMap((a) => a.data.sources);
+if (new Set(pool.map((s) => s.id)).size !== pool.length) throw new Error('Specimen: the 2 items share a source id.');
+
+const colors = [
+  ['ground', 'Page and chart background'], ['surface-2', 'Insets, bands, tooltip'], ['ink', 'Titles, body, figures'],
+  ['ink-2', 'Deks, subtitles, annotations'], ['muted', 'Axis labels, source lines'], ['hairline', 'Decorative rules'],
+  ['grid', 'Chart gridlines'], ['border-strong', 'Lines that carry meaning'], ['accent', 'The story, and links'],
+  ['tag', 'The chart tag. Never text'], ['series-rest', 'Context in a chart'], ['down', 'Negative changes, with a sign'],
+  ['series-1', 'Categorical 1'], ['series-2', 'Categorical 2'], ['series-3', 'Categorical 3'], ['series-4', 'Categorical 4'], ['series-5', 'Categorical 5'],
+];
+const type = [
+  ['--text-display', 600, 'normal', 'Display, 44 to 88px', 'Common Sense'],
+  ['--text-headline', 600, 'normal', 'Headline, 34 to 56px', 'The inch is 25.4 millimeters'],
+  ['--text-section', 600, 'normal', 'Section, 26 to 34px', '§ 1 The numbers in a ruler'],
+  ['--text-preamble', 400, 'normal', 'Preamble, 19 to 24px', 'The laws of the United States are kept in a book called the Code.'],
+  ['--text-title', 600, 'normal', 'Title, 20 to 24px', 'A gallon holds 256 tablespoons'],
+  ['--text-dek', 400, 'italic', 'Dek, 19 to 22px', 'The pound is 0.45359237 of a kilogram, also exactly.'],
+  ['--text-body', 400, 'normal', 'Body, 18 to 19px', 'Since July 1, 1959, the yard has been 0.9144 meter.'],
+];
+
+// U.S. constitutional amendments (National Archives) and states in the Union (Senate Manual).
+const run = (pairs: [number, number][], from = 0) => { let y = from; return pairs.map(([x, n]) => ({ x, y: (y += n) })); };
+const amendments = run([[1791, 10], [1795, 1], [1804, 1], [1865, 1], [1868, 1], [1870, 1], [1913, 2], [1919, 1], [1920, 1], [1933, 2], [1951, 1], [1961, 1], [1964, 1], [1967, 1], [1971, 1], [1992, 1]]);
+const states = run([[1791, 1], [1792, 1], [1796, 1], [1803, 1], [1812, 1], [1816, 1], [1817, 1], [1818, 1], [1819, 1], [1820, 1], [1821, 1], [1836, 1], [1837, 1], [1845, 2], [1846, 1], [1848, 1], [1850, 1], [1858, 1], [1859, 1], [1861, 1], [1863, 1], [1864, 1], [1867, 1], [1876, 1], [1889, 4], [1890, 2], [1896, 1], [1907, 1], [1912, 2], [1959, 2]], 13);
+if (amendments.at(-1)!.y !== 27 || states.at(-1)!.y !== 50) throw new Error('Specimen data does not add up.');
+
+const spoon = 231 * 2.54 ** 3 / 768; // 1 gallon is 231 cubic inches and 768 teaspoons
+---
+<Base title="Specimen" description="Type, tokens and chart forms." noindex article>
+  <header class="opening">
+    <h1 class="lockup sheet"><span class="lockup__t">Specimen</span></h1>
+  </header>
+  <div class="sheet sheet--body"><div class="prose specimen">
+    <h2 id="type">Type</h2>
+    <dl class="spec-type">
+      {type.map(([v, w, s, name, sample]) => (
+        <div><dt>{name}</dt><dd style={`font-size:var(${v});font-weight:${w};font-style:${s};line-height:1.15`}>{sample}</dd></div>
+      ))}
+      <div><dt>Figures</dt><dd><span>Serif text 1866, 25.4, 0.45359237</span><br /><span class="spec-sans">Sans data 1866, 25.4, 0.45359237</span></dd></div>
+      <div><dt>Small caps</dt><dd class="authority__name">U.S. Const. art. I, § 8, cl. 5</dd></div>
+      <div><dt>Verdicts</dt><dd class="spec-row"><Verdict value="met" /><Verdict value="partly" /><Verdict value="not met" /></dd></div>
+    </dl>
+
+    <h2 id="color">Color</h2>
+    <ul class="spec-color" role="list">
+      {colors.map(([name, use]) => <li><span style={`background:var(--${name})`}></span><b>{name}</b> {use}</li>)}
+    </ul>
+
+    <h2 id="charts">Charts</h2>
+    <Cited pool={pool} heading="Sources of the figures">
+      <h3>Ranking and magnitude</h3>
+      <p class="spec-forms">BarChart, Dumbbell, ScaleDrawing</p>
+      <BarChart
+        title="A U.S. cup is 236.6 milliliters, 1 part in 16 of a gallon"
+        subtitle="Volume of U.S. customary kitchen measures, milliliters, rounded to 1 decimal"
+        source="Computed from exact definitions: 1 gallon is 231 cubic inches, 1 inch is 25.4 mm. NIST Handbook 44 (2026), Appendix C"
+        highlight="Cup"
+        labelHead="Measure" valueHead="Milliliters" format={digits(1)}
+        data={[
+          { label: 'Teaspoon', value: spoon }, { label: 'Tablespoon', value: spoon * 3 }, { label: 'Fluid ounce', value: spoon * 6 },
+          { label: 'Cup', value: spoon * 48 }, { label: 'Pint', value: spoon * 96 }, { label: 'Quart', value: spoon * 192 },
+        ]}
+      />
+      <LockCosts />
+      <Vessels cite="lockport" />
+
+      <h3>Change over time</h3>
+      <p class="spec-forms">LineChart, PanelLines, Timeline, TwoSidedLog, Schedule</p>
+      <LineChart
+        title="The Constitution has been amended 27 times, and only once since 1971"
+        subtitle="Cumulative count at the end of each year with a change, 1791-1992"
+        source="National Archives, The Constitution: Amendments 11-27; Senate Manual, 112th Congress, S. Doc. 112-1"
+        note="The first 10 amendments, the Bill of Rights, were ratified together in 1791. State counts are by date of admission."
+        step xDomain={[1791, 2026]} xTicks={[1800, 1850, 1900, 1950, 2000]} xTicksNarrow={[1800, 1900, 2000]}
+        series={[{ name: 'Amendments', points: amendments, focus: true }, { name: 'States in the Union', points: states }]}
+        annotations={[{ x: 1865, text: '61 years without one end in 1865', dy: 34, side: 'right', wideOnly: true }]}
+      />
+      <Traffic />
+      <Timeline
+        title="7 federal actions in 125 years moved the country toward metric"
+        subtitle="Federal acts on weights and measures, 1866-1991"
+        source="National Bureau of Standards, FR Doc. 59-5442 (1959); NIST Letter Circular 1136 (1997)"
+        domain={[1860, 2000]} ticks={[1875, 1900, 1925, 1950, 1975, 2000]} ticksNarrow={[1875, 1900, 1925, 1950, 1975, 2000]}
+        events={[
+          { at: 1866.5, label: 'Congress makes metric legal for all uses', detail: 'Congress authorized the use of the metric system in 1866.' },
+          { at: 1875.4, label: 'United States signs the Treaty of the Meter' },
+          { at: 1893.3, label: 'Yard and pound defined from metric standards' },
+          { at: 1959.5, label: 'Inch set at exactly 25.4 mm', when: 'July 1, 1959', focus: true },
+          { at: 1975.95, end: 1982.75, label: 'U.S. Metric Board plans voluntary conversion' },
+          { at: 1988.6, label: 'Metric named the preferred system for trade' },
+          { at: 1991.56, label: 'Executive order directs agencies to use it' },
+        ]}
+      />
+      <Log />
+      <Stages />
+
+      <h3>Deviation</h3>
+      <p class="spec-forms">IntervalPlot, and StackedBar in its diverging mode</p>
+      <Dosing cite="yin-2014, yin-2016" />
+      <Polls />
+
+      <h3>Part to whole</h3>
+      <p class="spec-forms">UnitGrid, and StackedBar in its plain mode</p>
+      <UnitGrid
+        title="10 of the 27 amendments were ratified in 1 year"
+        subtitle="Each square is 1 amendment to the U.S. Constitution, in order"
+        source="National Archives, The Bill of Rights and Amendments 11-27"
+        columns={27} columnsNarrow={9} pickedLabel="Ratified in 1791" restLabel="Ratified later"
+        items={amendments.flatMap((d, i) => Array.from({ length: d.y - (amendments[i - 1]?.y ?? 0) }, (_, k) => ({ label: `Amendment ${(amendments[i - 1]?.y ?? 0) + k + 1}`, detail: `Ratified ${d.x}`, picked: d.x === 1791 })))}
+      />
+      <StackedBar
+        title="Changing the Constitution takes 3 states in every 4"
+        subtitle="Share of votes needed and share that can object, %"
+        source="U.S. Const. art. I, § 7 and art. V; Senate Rule XXII"
+        groupHead="Decision"
+        answers={[{ key: 'need', label: 'Needed', tone: 'accent' }, { key: 'rest', label: 'Can object', tone: 'neither' }]}
+        format={(v) => percent(Math.round(v))}
+        groups={[
+          { label: 'End debate in the Senate', values: { need: 60, rest: 40 } },
+          { label: 'Override a veto', values: { need: 200 / 3, rest: 100 / 3 } },
+          { label: 'Ratify an amendment', values: { need: 75, rest: 25 } },
+        ]}
+      />
+
+      <h3>Spatial, and scales</h3>
+      <p class="spec-forms">StepProfile, UnitLadder</p>
+      <Route cite="lockport, haer, wiki-miles" />
+      <UnitLadders cite="hb44-c" />
+
+      <h3>Tables and text</h3>
+      <p class="spec-forms">StatusMatrix, VerdictGrid, Ledger, Ledger with a second line in its cells, Redline</p>
+      <Sectors />
+      <Candidates />
+      <Ledger
+        title="2 definitions fix the customary lengths and weights"
+        subtitle="Exact equivalents in force since July 1, 1959"
+        source="National Bureau of Standards, FR Doc. 59-5442 (1959)"
+        columns={[{ key: 'unit', label: 'Unit' }, { key: 'value', label: 'Metric value', align: 'right' }, { key: 'how', label: 'Derivation' }]}
+        highlight={0}
+        rows={[
+          { unit: 'Inch', value: '25.4 mm', how: 'Yard / 36' }, { unit: 'Foot', value: '0.3048 m', how: 'Yard / 3' },
+          { unit: 'Yard', value: '0.9144 m', how: 'Defined' }, { unit: 'Mile', value: '1.609344 km', how: '1,760 yards' },
+          { unit: 'Pound', value: '0.45359237 kg', how: 'Defined' }, { unit: 'Short ton', value: '907.18474 kg', how: '2,000 pounds' },
+        ]}
+      />
+      <Comparables />
+      <LabelRedline cite="usc-1453, nist-2009" />
+    </Cited>
+  </div></div>
+</Base>
+<style>
+  .specimen > :global(h2)::before { content: none !important; }
+  .specimen > :global(h3) { margin-top: 4.5em; }
+  .specimen > :global(.spec-forms + figure) { margin-top: 2em; }
+  .spec-forms { font: 400 var(--text-ui) / 20px var(--font-sans); color: var(--ink-2); }
+  .spec-type { max-width: var(--measure-wide) !important; }
+  .spec-type > div { padding-block: 14px; border-top: 1px solid var(--hairline); }
+  .spec-type dt { font: 400 var(--text-caption) / 18px var(--font-sans); color: var(--muted); margin-bottom: 4px; }
+  .spec-sans { font-family: var(--font-sans); font-variant-numeric: tabular-nums lining-nums; }
+  .spec-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .spec-color { max-width: var(--measure-wide) !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 32px; font: 400 var(--text-data) / 20px var(--font-sans); color: var(--ink-2); }
+  .spec-color li { display: flex; gap: 10px; align-items: center; }
+  .spec-color span { flex: none; width: 36px; height: 24px; border: 1px solid var(--border-strong); }
+  .spec-color b { color: var(--ink); white-space: nowrap; }
+</style>

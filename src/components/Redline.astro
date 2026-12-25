@@ -1,0 +1,45 @@
+---
+/**
+ * A proposed change to statute text, shown as words struck and words inserted.
+ * Struck words carry a line through them, inserted words an underline and weight, so
+ * neither depends on color. Screen readers hear where each begins and ends. The key names
+ * only the marks that are present.
+ *   parts: { keep } | { strike } | { insert }, in reading order; `sub` starts an
+ *   indented subparagraph. `heading` starts a new set of lines and says in words whose
+ *   text follows, so a change with 2 authors does not depend on color either.
+ */
+import type { FigureProps } from '../lib/chart';
+import { figureProps } from '../lib/chart';
+import Figure from './charts/Figure.astro';
+interface Part { keep?: string; strike?: string; insert?: string; sub?: boolean; /** Starts a new line. */ line?: boolean; heading?: string }
+interface Props extends FigureProps {
+  /** For example: 15 U.S.C. 1453(a)(2) */
+  citation: string;
+  parts: Part[];
+  /** Whose words are inserted. Say so when the wording is this publication's own draft. */
+  wording: string;
+}
+const { citation, parts, wording } = Astro.props;
+const lines: Part[][] = [];
+for (const p of parts) (p.sub || p.line || p.heading || !lines.length ? lines[lines.push([]) - 1]! : lines[lines.length - 1]!).push(p);
+---
+<Figure {...figureProps(Astro.props)} bare>
+  <div class="redline">
+    <p class="redline__cite">{citation}</p>
+    {lines.map((line) => (
+      <Fragment>
+      {line[0]!.heading && <p class="redline__heading">{line[0]!.heading}</p>}
+      <p class:list={['redline__text', line[0]!.sub && 'redline__text--sub']}>
+        {line.map((p, i) => (
+          <Fragment>
+            {p.keep}
+            {p.strike && <del><span class="visually-hidden">Struck: </span>{p.strike}<span class="visually-hidden"> End struck.</span></del>}
+            {p.insert && <ins><span class="visually-hidden">Inserted: </span>{p.insert}<span class="visually-hidden"> End inserted.</span></ins>}{/* No space before closing punctuation. */ !/^[;:,.]/.test(line[i + 1]?.keep ?? '') && ' '}
+          </Fragment>
+        ))}
+      </p>
+      </Fragment>
+    ))}
+    <p class="redline__key">{parts.some((p) => p.strike) && <Fragment><del>Struck</del>{' '}</Fragment>}{parts.some((p) => p.insert) && <Fragment><ins>Inserted</ins>{' '}</Fragment>}<span>{wording}</span></p>
+  </div>
+</Figure>
