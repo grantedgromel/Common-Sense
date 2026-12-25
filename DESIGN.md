@@ -127,7 +127,7 @@ spacing:
   "8": "64px"
   "9": "96px"
 components:
-  status-tag:
+  draft-tag:
     textColor: "{colors.ink-2}"
     typography: "{typography.label}"
     rounded: "{rounded.xs}"
@@ -138,12 +138,12 @@ components:
   tile:
     textColor: "{colors.ink}"
     typography: "{typography.tile-title}"
-    padding: "18px 20px 16px"
+    padding: "18px 20px"
   tile-hover:
     backgroundColor: "{colors.surface-2}"
   filter-selected:
-    backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ground}"
     padding: "11px 14px"
   tooltip:
     backgroundColor: "{colors.surface-2}"
@@ -174,7 +174,7 @@ The publication treats the country as a codebase carrying technical debt. That i
 Navy and gilt on cream, with stone and slate for everything that is not the story.
 
 ### Primary
-- **Navy** (accent): the focus series, the highlighted mark, inserted statute text, links, focus rings.
+- **Navy** (accent): the focus series, the highlighted mark, inserted statute text, links, focus rings, the selected filter.
 
 ### Secondary
 - **Gilt** (tag): the 36 x 6px tag above every figure title. Decorative only.
@@ -209,23 +209,23 @@ The opinion scale (for, against, neither) is diverging, so the categorical light
 
 **Display and body:** Source Serif 4, shipped as "Common Sense Serif". **Labels and data:** Fira Sans 400 and 700.
 
-The serif is a renamed Latin subset of Adobe's variable font (weights 400 to 600, optical sizes 14 to 60, 124 KB roman, 103 KB italic). The common npm and Google builds drop `onum` and `smcp`; this one keeps them, along with `lnum`, `pnum`, `tnum`, `c2sc` and `sups`. The italic has no small caps. The Open Font License reserves the name "Source", which is why it is renamed. Fallback faces are metric-adjusted; measured layout shift on load is under 0.001.
+The serif is a renamed Latin subset of Adobe's variable font (weights 400 to 600, optical sizes 14 to 60, 124 KB roman, 103 KB italic). The common npm and Google builds drop `onum` and `smcp`; this one keeps them, along with `lnum`, `pnum`, `tnum`, `c2sc` and `sups`. The italic has no small caps. The Open Font License reserves the name "Source", which is why it is renamed. Fallback faces are metric-adjusted, but a paragraph can still wrap at another word, so a swap would move the page. The site uses `font-display: optional` and preloads every face the first screen needs: a font that is late is not swapped in, and that page keeps the fallback. Layout shift on load is 0, also when the fonts take 1.5 seconds. The video pages wait for their fonts instead (`reel-fonts.css`).
 
 ### Hierarchy
 - **Display** (600, 44 to 88px): the wordmark on the home page.
 - **Headline** (600, 34 to 56px): the title of a page.
 - **Section** (600, 26 to 34px): § headings and part titles in the rail.
-- **Tile title** (600, 19, 22 or 28px by the size of the backlog): fixed steps, not fluid. The subject is in regular slate.
+- **Tile title** (600, 22px): fixed, not fluid. The subject is in regular slate.
 - **Preamble** (400, 19 to 24px): the home page statement.
 - **Title** (600, 20 to 24px): figure titles, subheads. In regular weight, the authority clause.
 - **Dek** (400 italic, 19 to 22px).
-- **Body** (400, 18 to 19px, 1.6): 640px measure, about 70 characters. **Body small** (16px): evidence, sources, contents, footer.
-- **Figure** (sans 400, 28px; 44px on a roomy tile): the key figure of an item.
+- **Body** (400, 18 to 19px, 1.6): 640px measure, about 70 characters. **Body small** (16px): evidence, sources, contents on narrow screens, footer.
+- **Figure** (sans 400, 28px): the key figure of an item.
 - **Aside** (15px), **UI** (14px), **Data** (13px), **Caption** (12px), **Label** (11px, 700, uppercase): sans.
 
 ### Named Rules
 **The Figures Rule.** Serif figures are old-style and proportional. Sans figures are lining, and tabular in columns.
-**The Uppercase Rule.** Uppercase appears only in the label style: table heads, the Draft tag. Marginal titles use true small caps.
+**The Uppercase Rule.** Uppercase appears only in the label style: table heads, and the Draft tag when there is one. Marginal titles use true small caps.
 **The No Eyebrow Rule.** Nothing sits above a heading. A section number or a subject hangs beside it or runs into it.
 
 ## Layout
@@ -246,7 +246,7 @@ Flat. The only shadow is the chart tooltip (`0 8px 24px #1b1a1724`).
 
 ## Shapes
 
-Square. A 2px radius on the Draft tag, the tooltip and folded notes. Rules are 1px: hairline for division, ink for the head and foot of a page part. The 1 heavier rule is 2px ink under a table head.
+Square. A 2px radius on focus outlines, the Draft tag, the tooltip and folded notes. Rules are 1px: hairline for division, ink for the head and foot of a page part. The 1 heavier rule is 2px ink under a table head.
 
 ## Components
 
@@ -257,54 +257,48 @@ The name alone in serif 600, with the navigation on the same baseline at the far
 The subject in regular slate, the headline in semibold ink. 1 heading element, 2 layouts.
 
 ### Dashboard (`.backlog`, `.board`)
-A bar, a board and the terms. The bar holds the title, the state filter and the order menu. The filter's options carry the counts, so the summary of the backlog is also its control; it is styled radio buttons and `:has()`, and works without scripts. The order menu needs a script, appears only above 4 items, and moves the tiles in the document so that tab order follows.
+A bar and a board. The bar holds the title and the state filter, and the filter's options carry the counts, so the summary of the backlog is also its control. The selected option is filled with navy. It is styled radio buttons and `:has()`, and works without scripts.
 
-The board sets itself for the number of items:
+3 columns from 1200px, 2 from 720px, 1 on a phone. Each tile draws its own hairline edges, so the board stays ruled under any filter, and a short last row ends where its tiles do.
 
-| Items | Class | Columns from 1200px | Tile |
-| --- | --- | --- | --- |
-| 1 to 4 | `board--roomy` | 2 | 28px title, dek, 44px figure |
-| 5 to 18 | `board--board` | 3 | 22px title, 28px figure |
-| 19 and up | `board--dense` | 3 | 19px title, 28px figure, less padding |
+There is no order menu, no legend and no summary chart. The order is fixed (open, closed, in research), the filter reaches each state, and each tile says what its state means. Look at an order menu again when a reader can no longer scan the board, and at a chart when 8 or more items are open.
 
-2 columns from 720px, without the dek; 1 on a phone. Each tile draws its own hairline edges, so the board stays ruled under any filter, and a short last row ends where its tiles do.
-
-There is no summary chart. With 1 open item a chart of ages is ornament. Look at it again when 8 or more are open.
+The preamble above the board states the premise, and its last sentence links to the 7 points, which is all the board needs to explain its marks.
 
 ### Tile (`Tile`)
 3 rows, shared across the board by subgrid, in the order a reader needs them:
 1. Subject and headline, as 1 run-in heading. It is the link, and its hit area is the whole tile.
-2. A band between hairlines. Left: the state, then its age ("51 years"), "Not recommended", or "Dates from 1975". Right: the 7 marks in the order of the 7 points, never sorted, over the tally in words. An item in research says "Not yet reviewed" there and draws no marks, because an empty square means not met.
+2. The state: "**Open since 1975**", "**Closed**, not recommended" or "**In research**, not yet reviewed". A reviewed item adds its 7 marks in the order of the 7 points, never sorted, and the same result in words ("3 of 7 points met, 4 partly met"). An item in research draws no marks, because an empty square means not met.
 3. The key figure, which begins a sentence ("**300** mix-ups of pounds ..."), and its source.
 
-Hover fills the tile with Vellum and underlines the title; pressed darkens its edge to ink; focus is the 2px outline around the tile. The Draft tag shows only when some items are published and some are not; otherwise 1 line under the board says it for all.
+No rules inside a tile: the shared rows and the space do that work. Hover fills the tile with Vellum and underlines the title; pressed darkens its edge to ink; focus is the 2px outline around the tile. The outlined Draft tag shows only when some items are published and some are not.
 
 ### State (`State`)
-A bold clause and a plain one: "**Open since 1975**, when Congress began a voluntary changeover." or "**Closed after review.**" and the reason; or "**In research.**" and a line that says it has not been reviewed. The same ink, size and place for all 3, at the head of the item's page. No pill, icon or color: a closed item is a completed review and not a failure.
+A bold clause and a plain one: "**Open since 1975**, when Congress began a voluntary changeover."; "**Closed, not recommended.**" and the reason, with a link to the review; or "**In research, not yet reviewed.** We make no recommendation." The same ink, size and place for all 3, at the head of the item's page, and the same words as the tile. No pill, icon or color: a closed item is a completed review and not a failure.
 
 ### Status (`Status`)
-Publication only, 1 step quieter than the state: the outlined Draft tag with its sentence, or the dates.
+Publication only, 1 step quieter than the state, in plain text: "Draft, not yet published", or the dates. It is said here and nowhere else.
 
 ### Authority
 The clause between 2 ink rules: stem in slate, text indented in ink, citation in italic.
 
 ### Contents
-A sticky rail from 1200px. Below that, 1 line that opens, so the text starts sooner. Open by default without scripts.
+A sticky rail from 1200px. Below that, 1 line that opens, so the text starts sooner. Open by default without scripts. The current section is underlined, as in the navigation; bold would rewrap the entry and move the ones below it.
 
 ### Citations, notes, sources
-`Cite` prints a navy superscript with the source's number, a short form in the margin, and a link back from the source list. Several numbers print in rising order. `Note` is an unnumbered marginal annotation. The `method` paragraphs are printed above the list.
+`Cite` prints a navy superscript with the source's number, a short form in the margin, and a link back from the end of the source's entry: a drawn arrow for 1 citation, the arrow and a letter for each of several. Several numbers print in rising order. `Note` is an unnumbered marginal annotation. The `method` paragraphs are printed above the list.
 
 ### Redline (`Redline`)
 Statute text between 2 ink rules, citation first. Struck words are muted with a line through them; inserted words are semibold, underlined and navy. Neither depends on color, and screen readers hear where each begins and ends. The key line says whose wording it is. The key names only the marks that are present. Never green and red.
 
 ### Scorecard
-A scope paragraph when the verdicts cover less than the whole plan, a tally in words, then 7 rows. The verdict is a word with a square that is full, half or empty. On a closed item the tally adds that the proposal is not recommended.
+A scope paragraph when the verdicts cover less than the whole plan, a tally in words, then 7 rows. The verdict is a word with a square that is full, half or empty. On a closed item the tally adds "Not recommended."
 
 ### Figure
-Tag, title that states the finding, subtitle with unit and period, legend, plot, source line, note, and "Show the data". No frame. Sources that differ by row are cited in the row or in the data table, not in a run on the source line.
+Tag, title that states the finding, subtitle with unit and period, legend, plot, source line, note, and "Data table". No frame. Sources that differ by row are cited in the row or in the data table, not in a run on the source line.
 
 ### Disclosure (`.disclose`)
-A drawn arrow that turns, and an underlined label that does not change. The same for "Show the data" and the contents.
+A drawn arrow that turns, and an underlined label that names what opens, so it is right both open and shut. The whole line is the target. The same for "Data table" and the contents.
 
 ### Table (`DataTable`)
 1 table for ledgers and for the data behind a chart. Below 480px of figure width it becomes a list of labeled entries if it has more than 4 columns, 4 with words in them, or cells with a second line. A plain grid of numbers stays a grid.
@@ -336,6 +330,21 @@ A drawn arrow that turns, and an underlined label that does not change. The same
 - Tooltips add nothing that the labels or the table do not have. Each chart is 1 tab stop; arrow keys step through its marks.
 - Motion runs once, when a third of the plot is visible: a line draws over 4 seconds, bars grow over 1 second, 120ms apart. Skipped under reduced motion.
 
+## Interface rules
+
+The owner's 10 principles, as standing rules for every label, control, mark and status on the site. They govern the interface, not the reviewed text of an item. The full wording is in `docs/briefs/ui-cleanup-brief.md`.
+
+1. **No colored side borders.** No one-sided colored border or inset bar on a cell, a row or a control. Order comes from space, type and hairlines. The gilt tag above a figure is a top mark, and the only one.
+2. **Delete extra text.** Do not explain what a label or its place already says. Keep what prevents a mistake: that an item in research has no verdict, that a closed item is not recommended, a figure's source, unit and date, whose wording a redline is.
+3. **Never nest modals.** There are none. Detail opens in place.
+4. **Plain copy.** A control says what it does, a state says what it is, a link says where it goes. 1 name for 1 thing: "The review" is a section of an item, "How we review" is the page about the 7 points.
+5. **Critique it, then delete more.** Ask of each element whether it helps the reader, tells them something they need, or would be missed. Where 2 things say the same, keep the one nearer the decision.
+6. **Badges are for exceptions.** A state that applies to everything is plain text, said once. The review marks are data, not badges.
+7. **No layout shift.** 0 on load and on scroll. A control stays where it is when it is used, and only what the reader opened or filtered moves.
+8. **The full row is the target.** A row with 1 destination is 1 link, whitespace included, with hover, pressed and focus states and nothing interactive inside it. The source list is the exception: an entry has several ways out and its text is there to be copied, so its links are its title and its way back.
+9. **Study real apps.** The filter sits on the list it filters and shows its counts, the way back is in the navigation and at the end of the page, notes return to the place that cites them.
+10. **1 skeleton.** Nothing loads late, so there is none. If something ever does, it gets 1 placeholder in its final layout.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -355,8 +364,8 @@ A drawn arrow that turns, and an underlined label that does not change. The same
 
 ## Detector notes
 
-`npx impeccable detect` on source leaves 4 advisories, all intentional: the 3 metric-adjusted fallback font names in `fonts.css`, and the white page in `print.css`. On the served pages:
+`npx impeccable detect` on source leaves 9 advisories, all intentional: the white page in `print.css`, and 8 type sizes in `reel.css`, which are for 1080 x 1920 video frames. On the served pages:
 - `cream-palette`: the owner pinned the cream ground.
-- The dashboard has no other finding at 1440 or 390px, with 2, 10 or 30 tiles.
+- The dashboard has no other finding at 1440 or 390px.
 - `text-overflow` on article paragraphs: that is the marginal citation, which hangs 240px outside its paragraph and inside the 880px field.
 - On the specimen page at 390px, `tight-leading` and `straggler`: type samples, set to show the face.

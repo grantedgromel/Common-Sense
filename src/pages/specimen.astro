@@ -55,10 +55,9 @@ if (amendments.at(-1)!.y !== 27 || states.at(-1)!.y !== 50) throw new Error('Spe
 
 const spoon = 231 * 2.54 ** 3 / 768; // 1 gallon is 231 cubic inches and 768 teaspoons
 ---
-<Base title="Specimen" description="Type, tokens and chart forms." noindex>
+<Base title="Specimen" description="Type, tokens and chart forms." noindex article>
   <header class="opening">
     <h1 class="lockup sheet"><span class="lockup__t">Specimen</span></h1>
-    <div class="sheet"><div class="col"><p class="dek">Every type style, token and chart form in the system. The data is real: each figure is exact by legal definition or was read from the source printed under it.</p></div></div>
   </header>
   <div class="sheet sheet--body"><div class="prose specimen">
     <h2 id="type">Type</h2>
@@ -77,7 +76,6 @@ const spoon = 231 * 2.54 ** 3 / 768; // 1 gallon is 231 cubic inches and 768 tea
     </ul>
 
     <h2 id="charts">Charts</h2>
-    <p>Every form, under the relationship it shows. StackedBar and Ledger appear twice, once in each of their 2 modes. Figures from the articles are the components the articles use.</p>
     <Cited pool={pool} heading="Sources of the figures">
       <h3>Ranking and magnitude</h3>
       <p class="spec-forms">BarChart, Dumbbell, ScaleDrawing</p>

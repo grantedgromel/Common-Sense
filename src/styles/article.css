@@ -19,7 +19,9 @@
 .contents { max-width: var(--measure); margin-bottom: var(--space-6); font-size: var(--text-body-sm); line-height: 1.35; }
 .contents a { display: grid; grid-template-columns: 2.4em 1fr; padding-block: 7px; color: var(--ink-2); text-decoration-color: transparent; }
 .contents a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.contents a[aria-current] { color: var(--ink); font-weight: 600; }
+.contents a:active { color: var(--ink); }
+/* Underlined, as in the navigation. Bold would rewrap the entry and move the ones below it. */
+.contents a[aria-current] { color: var(--ink); text-decoration-color: var(--ink); }
 @media (min-width: 1200px) {
   .contents { position: sticky; top: 32px; align-self: start; margin: 0; max-height: calc(100vh - 64px); overflow-y: auto; font-size: var(--text-aside); }
   .contents summary { display: none; }
@@ -80,14 +82,16 @@
 .standard > li, .scorecard > li { position: relative; display: grid; grid-template-columns: 2.25rem 1fr; padding-block: var(--space-4); border-top: 1px solid var(--hairline); }
 .standard > li:first-child, .scorecard > li:first-child { border-top-color: var(--ink); }
 .standard > li:last-child, .scorecard > li:last-child { border-bottom: 1px solid var(--hairline); }
-.standard__n, .scorecard__n { grid-row: 1; line-height: 1.35; font-size: 1.1875rem; }
+.standard__n, .scorecard__n { color: var(--ink-2); font-weight: 400; grid-row: 1; line-height: 1.35; font-size: 1.1875rem; }
 .standard h3, .scorecard__point { font-size: 1.1875rem; line-height: 1.35; }
 .standard p { grid-column: 2; margin-top: 4px; }
 .scorecard__tally b { font-weight: 600; }
 .scorecard > li { grid-template-columns: 2.25rem 1fr auto; column-gap: 0; align-items: baseline; }
 .scorecard .verdict { grid-column: 3; padding-left: var(--space-4); }
 .scorecard__evidence { grid-column: 2 / -1; margin-top: 4px; font-size: var(--text-body-sm); line-height: 1.55; }
+.verdicts dt, .verdicts .verdict { font: 700 var(--text-ui) / 20px var(--font-sans); }
 .verdicts > div { display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; padding-block: var(--space-3); border-top: 1px solid var(--hairline); }
+.verdicts > div:first-child { border-top-color: var(--ink); }
 .verdicts > div:last-child { border-bottom: 1px solid var(--hairline); }
 .verdict { display: inline-flex; align-items: center; gap: 7px; font: 700 var(--text-data) / 20px var(--font-sans); color: var(--ink); white-space: nowrap; }
 @media (max-width: 519.98px) {
@@ -99,13 +103,15 @@
 .sources { font-size: var(--text-body-sm); line-height: 1.5; }
 .sources li { display: grid; grid-template-columns: 2.25rem 1fr; padding-block: var(--space-2); }
 .sources__n { font: 400 var(--text-data) / 24px var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; }
-.sources__back { display: block; font: 400 var(--text-caption) / 20px var(--font-sans); color: var(--muted); }
-.sources__back a { display: inline-block; min-width: 24px; padding-block: 2px; text-align: center; }
-.sources__back a:first-child { margin-left: 2px; }
+.sources__back { display: inline-block; margin-left: 4px; font: 400 var(--text-data) / 24px var(--font-sans); color: var(--muted); }
+.sources__back a { display: inline-block; min-width: 24px; min-height: 24px; text-align: center; text-decoration: none; }
+.sources__back a:hover { background: var(--surface-2); }
+.sources__back a:active { background: var(--accent-soft); }
 
 .turn { margin-top: var(--space-8); }
 .turn .col { max-width: var(--measure); }
-.turn li { border-top: 1px solid var(--hairline); }
-.turn a { display: block; padding-block: var(--space-4); font-size: var(--text-title); line-height: 1.3; color: var(--ink); text-decoration-color: transparent; }
-.turn a:hover { text-decoration-color: var(--accent); }
+.turn li, .turn p { border-top: 1px solid var(--hairline); }
+.turn a { display: block; padding-block: var(--space-4); font-size: var(--text-title); line-height: 1.3; color: var(--ink); }
+.turn a:hover { text-decoration-color: currentColor; }
+.turn a:active { color: var(--accent); }
 .turn__s { color: var(--ink-2); }

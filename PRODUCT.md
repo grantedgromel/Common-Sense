@@ -28,14 +28,14 @@ Every proposal goes through the same published 7-point review, and every reviewe
 
 - The home page is a dashboard of the backlog: 1 tile for each item, each opening a page of its own. The unit is called an item. Items are identified by subject and headline, and are not numbered.
 - An item is **in research** (a short sourced page, no verdicts, no recommendation), **open** (since a year, and what happened in it) or **closed** (with the reason). A closed item is a completed review: at least 1 point is not met, the proposal is not recommended, and the page stays up. It is reopened when the evidence changes.
-- That state is separate from the publication state, which is draft or published.
+- That state is separate from the publication state, which is draft or published. The page of a draft says so once, in plain text.
 - The 7 points: the defect is measured; the fix is specified; it already runs in production; the migration is priced; it pays back; the failure modes are named; it changes how, not what. Verdicts are met, partly met or not met. The wording lives in `src/lib/test.ts`.
 - An item is an MDX file whose frontmatter holds its subject, key figure, legal authority, state, method, scorecard and sources. Sections inside a page are numbered (§ 1, § 2). Every figure traces to a source a reader can open. Research dossiers and datasets live in `research/`.
 
 ## Capabilities and Constraints
 
 - The dashboard, the review, item pages, a specimen page for the design system.
-- Everything reads and works without JavaScript. The state filter is radio buttons and CSS. Scripts add the order menu, tooltips, 1 chart draw, the contents marker and a folded contents list on narrow screens.
+- Everything reads and works without JavaScript. The state filter is radio buttons and CSS. Scripts add tooltips, 1 chart draw, the contents marker and a folded contents list on narrow screens.
 - No analytics, cookies, newsletter, accounts, comments or bylines.
 - `npm run check` fails on dashes other than the hyphen, straight quotes, words that name or allude to political parties, broken links, duplicate ids and third-party requests.
 - Undecided: the domain, the host, contact and corrections channels.

@@ -20,7 +20,7 @@ const test = await Astro.slots.render('test');
 )}
 {data.sources.length > 0 && (
   <Fragment>
-    <h2 id="sources">Sources and method</h2>
+    <h2 id="sources">{data.method.length ? 'Sources and method' : 'Sources'}</h2>
     {data.method.map((t) => <p>{t}</p>)}
     <Sources sources={data.sources} />
   </Fragment>

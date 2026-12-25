@@ -26,7 +26,7 @@ const { Content, headings } = await render(article);
 const sections = [
   ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text })),
   ...(data.scorecard.length ? [{ id: 'the-review', title: 'The review' }] : []),
-  ...(data.sources.length ? [{ id: 'sources', title: 'Sources and method' }] : []),
+  ...(data.sources.length ? [{ id: 'sources', title: data.method.length ? 'Sources and method' : 'Sources' }] : []),
 ];
 // An item in research answers 3 questions and stops. Its page has the same frame, with no verdicts.
 const RESEARCH = ['What appears to be wrong', 'What the fix would be', 'What the review still needs'];
@@ -44,7 +44,7 @@ if (data.disposition === 'research') {
       </h1>
       <div class="sheet"><div class="col">
         <p class="dek">{data.dek}</p>
-        <State article={article} link />
+        <State article={article} />
         <Status article={article} />
       </div></div>
       {data.authority && <section class="authority sheet" aria-label="Authority">

@@ -7,7 +7,9 @@ import '../styles/article.css';
 import '../styles/charts.css';
 import '../styles/print.css';
 import serif from '../assets/fonts/cs-serif-roman.woff2?url';
+import italic from '../assets/fonts/cs-serif-italic.woff2?url';
 import sans from '../assets/fonts/fira-sans-latin-400-normal.woff2?url';
+import bold from '../assets/fonts/fira-sans-latin-700-normal.woff2?url';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
 import { href } from '../lib/url';
@@ -21,6 +23,8 @@ interface Props {
 }
 const { title, description, home, noindex, article } = Astro.props;
 const full = home ? title : `${title} | Common Sense`;
+// Every face the first screen uses. One that is not here in time is not used on that page (fonts.css).
+const fonts = [serif, sans, bold, ...(article ? [italic] : [])];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -37,11 +41,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Common Sense" />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to the text</a>
+    <a class="skip" href="#main">Skip to main content</a>
     <Masthead home={home} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />

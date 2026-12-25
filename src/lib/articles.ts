@@ -4,15 +4,12 @@ import { VERDICTS, type Verdict } from './test';
 export type Article = CollectionEntry<'articles'>;
 export type State = Article['data']['disposition'];
 
-/** The states of an item, in the order the dashboard shows them: what has been reviewed comes first. */
+/** The states of an item, in the order the dashboard shows them: what has been reviewed comes first. `means` is printed on the review page. */
 export const STATES: { key: State; name: string; means: string }[] = [
-  { key: 'open', name: 'Open', means: 'No point of its review failed, and the fix has not been made.' },
-  { key: 'closed', name: 'Closed', means: 'At least 1 point failed, and it is not recommended. The page stays up with the reason.' },
-  { key: 'research', name: 'In research', means: 'We are still reading. It has no verdicts, and it recommends nothing.' },
+  { key: 'open', name: 'Open', means: 'All 7 points have been checked, none is “not met”, and the fix has not been made.' },
+  { key: 'closed', name: 'Closed', means: 'At least 1 point is not met, so the fix is not recommended. The page stays up with the reason.' },
+  { key: 'research', name: 'In research', means: 'Not yet reviewed. The page has no verdicts and makes no recommendation.' },
 ];
-
-const year = new Date().getUTCFullYear();
-export const yearsOpen = (a: Article) => (a.data.open ? year - a.data.open.since : undefined);
 
 const rank = (a: Article) => STATES.findIndex((s) => s.key === a.data.disposition);
 const dated = (a: Article) => (a.data.updated ?? a.data.published)?.getTime() ?? 0;

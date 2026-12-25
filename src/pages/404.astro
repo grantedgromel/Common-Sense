@@ -4,7 +4,9 @@ import { href, paths } from '../lib/url';
 ---
 <Base title="Page not found" description="There is no page at this address." noindex>
   <header class="opening">
-    <h1 class="lockup sheet"><span class="lockup__t">There is no page at this address</span></h1>
-    <div class="sheet"><div class="col"><p class="dek">Every item is on <a href={href(paths.backlog)}>the backlog</a>, the front page of this site.</p></div></div>
+    <h1 class="lockup sheet"><span class="lockup__t">Page not found</span></h1>
   </header>
+  <div class="sheet turn">
+    <p class="col"><a href={href(paths.backlog)}>See every item in the backlog</a></p>
+  </div>
 </Base>

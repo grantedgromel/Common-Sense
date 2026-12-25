@@ -13,7 +13,7 @@ const tally = [
   n('not met') && `${n('not met')} not met`,
 ].filter(Boolean).join(', ');
 ---
-<p class="scorecard__tally"><b>{tally}.</b>{closed && ' The item is closed, and the proposal is not recommended.'}</p>
+<p class="scorecard__tally"><b>{tally}.</b>{closed && ' Not recommended.'}</p>
 <ol class="scorecard" role="list">
   {ordered.map(({ p, n, row }) => (
     <li>

@@ -1,6 +1,6 @@
 # Common Sense
 
-An editorial site that treats the United States as a codebase in production. The home page is a dashboard with 1 tile for each item of technical debt. Each tile opens a page that measures the debt, writes the patch and prints its result on a 7-point review. Product rules are in `PRODUCT.md`, design rules in `DESIGN.md`.
+An editorial site that treats the United States as a codebase in production. The home page is a dashboard with 1 tile for each item of technical debt. Each tile opens a page that measures the debt, writes the patch and prints its result on a 7-point review. Product rules are in `PRODUCT.md`, design rules in `DESIGN.md`. The interface follows the 10 rules under "Interface rules" in `DESIGN.md`.
 
 ## Run
 
@@ -31,7 +31,7 @@ Internal links in `.astro` files go through `href()` in `src/lib/url.ts`. Links 
 
 Create `src/content/articles/<slug>.mdx`. The file name is the address: `/items/<slug>/`. The dashboard, the filter counts and the links between items follow from the frontmatter, which is checked by `src/content.config.ts`.
 
-Every item is in 1 of 3 states, whatever its publication status: `open` (the default), `closed` or `research`. Every item needs `title`, `dek`, `subject` (at most 40 characters), `status`, `sources` and a key figure for its tile. `status` is `draft` or `published`; `published` needs a date. Drafts render with a Draft tag and are not indexed.
+Every item is in 1 of 3 states, whatever its publication status: `open` (the default), `closed` or `research`. Every item needs `title`, `dek`, `subject` (at most 40 characters), `status`, `sources` and a key figure for its tile. `status` is `draft` or `published`; `published` needs a date. The page of a draft says so in 1 plain line and is not indexed. The board marks drafts only when other items are published.
 
 ```yaml
 title: The defect, stated as a fact
@@ -84,7 +84,7 @@ key:
   label: of pounds and kilograms, reported by Pennsylvania hospitals in 7 years
   sources: [source-id]
 disposition: research
-open:                       # Optional: when the defect dates from. Printed as "Dates from 1975"
+open:                       # Optional: when the defect dates from. Printed as "The defect dates from 1975, when ..."
   since: 1975
   event: when Congress began a voluntary changeover
 status: draft               # Or `published`, with `published: 2027-01-15`
@@ -108,13 +108,13 @@ An opening paragraph with no heading. It leads with the number.<Cite s="source-i
 ```
 
 - The 3 headings are fixed, in that order. The build stops if they differ.
-- `scorecard` and `scope` are refused. The template prints that the item has not been reviewed and recommends nothing, and the tile says "Not yet reviewed" where the 7 marks would be.
+- `scorecard` and `scope` are refused. The template prints that the item has not been reviewed and makes no recommendation, and its tile says "In research, not yet reviewed" and has no marks.
 - `authority` and `method` are optional.
 - To move it on, write the full page, add `authority` and the `scorecard`, and change `disposition`. The address stays the same.
 
 ### Order on the dashboard
 
-Open, then closed, then in research. Inside a state: the oldest `open.since` first, then the latest page, then the subject from A to Z. The code is in `src/lib/articles.ts`. Tiles are roomy up to 4 items, 3 across up to 18, and set tighter beyond that (`src/pages/index.astro`).
+Open, then closed, then in research. Inside a state: the oldest `open.since` first, then the latest page, then the subject from A to Z. The code is in `src/lib/articles.ts`.
 
 ### The review, citations and sections
 
@@ -133,7 +133,7 @@ The paragraph it belongs to.<Cite s="source-id">Page 12, table 3</Cite>
 ## A section heading
 ```
 
-- `##` headings get their § number and their place in the contents list. The review and the sources are added at the end from the frontmatter.
+- `##` headings get their § number and their place in the contents list. The review and the sources are added at the end from the frontmatter. The last section is called "Sources and method" when there is a `method`, and "Sources" when there is not.
 - `<Cite s="a, b" />` cites by source id. The number is the source's place in `sources`, and several numbers print in rising order. Add `plain` to leave the margin empty when the same source is cited again nearby.
 - An unknown source id stops the build.
 

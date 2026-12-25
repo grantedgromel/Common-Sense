@@ -101,7 +101,7 @@
 }
 
 /* The data behind the chart */
-.fig__data { margin-top: var(--space-2); font: 400 var(--text-data) / 20px var(--font-sans); }
+.fig__data { margin-top: var(--space-1); font: 400 var(--text-data) / 20px var(--font-sans); }
 .table-scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; text-align: left; font: 400 var(--text-ui) / 20px var(--font-sans); font-variant-numeric: tabular-nums lining-nums; }
 .table thead th {

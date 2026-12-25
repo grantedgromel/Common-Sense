@@ -41,7 +41,7 @@ const id = Astro.props.id ?? slugify(title);
   </figcaption>
   {!bare && table && (
     <details class="fig__data">
-      <summary class="disclose">Show the data</summary>
+      <summary class="disclose">Data table</summary>
       <DataTable {...table} caption={title} />
     </details>
   )}

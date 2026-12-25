@@ -42,9 +42,9 @@ a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-xs); }
 main:focus { outline: none; }
 
-/* Every control that opens something reads the same: a drawn arrow that turns, and an underlined label. */
+/* Every control that opens something reads the same: a drawn arrow that turns, and an underlined label. The whole line is the target. */
 .disclose {
-  display: inline-flex; align-items: center; gap: 7px; width: fit-content; padding-block: 8px; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 7px; padding-block: 12px; cursor: pointer; list-style: none;
   font: 400 var(--text-ui) / 20px var(--font-sans); color: var(--accent);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -55,6 +55,7 @@ main:focus { outline: none; }
 }
 details[open] > .disclose::before { transform: rotate(90deg); }
 .disclose:hover { text-decoration-color: currentColor; }
+.disclose:active { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .disclose::before { transition: none; } }
 
 .visually-hidden {

@@ -124,23 +124,6 @@ document.querySelector('.sources')?.addEventListener('click', (e) => {
   if (shut) shut.open = true;
 });
 
-/* Reorder the dashboard. The tiles move in the document, so reading and tab order follow. */
-const order = document.querySelector<HTMLSelectElement>('[data-order]');
-const board = document.querySelector('.board');
-if (order && board) {
-  const tiles = [...board.querySelectorAll<HTMLElement>('.tile')];
-  const by: Record<string, (a: DOMStringMap, b: DOMStringMap) => number> = {
-    state: () => 0, // The order they were built in.
-    age: (a, b) => Number(a.since ?? 9999) - Number(b.since ?? 9999),
-    met: (a, b) => Number(b.met) - Number(a.met) || Number(b.partly) - Number(a.partly),
-    subject: (a, b) => a.subject!.localeCompare(b.subject!, 'en'),
-  };
-  const sort = () => board.append(...[...tiles].sort((a, b) => by[order.value]!(a.dataset, b.dataset)));
-  order.addEventListener('change', sort);
-  // A browser can put the last choice back when the reader returns to the page.
-  addEventListener('pageshow', sort);
-}
-
 /* The contents list is a rail on wide screens, so it has to be open there. */
 const rail = matchMedia('(min-width: 1200px)');
 rail.addEventListener('change', () => {

@@ -7,8 +7,8 @@ interface Props {
 const { home } = Astro.props;
 const here = Astro.url.pathname;
 const nav = [
-  { label: 'The backlog', to: href(paths.home), current: !!home },
-  { label: 'The review', to: href(paths.review), current: here === href(paths.review) },
+  { label: 'Backlog', to: href(paths.home), current: !!home },
+  { label: 'How we review', to: href(paths.review), current: here === href(paths.review) },
 ];
 ---
 <header class:list={['masthead', home && 'masthead--home']}>
